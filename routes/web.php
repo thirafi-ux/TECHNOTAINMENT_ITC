@@ -1,7 +1,32 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAchievementController;
+use App\Http\Controllers\Admin\AdminCompetitionController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminMediaPartnerController;
+use App\Http\Controllers\Admin\AdminSponsorController;
+use App\Http\Controllers\Admin\AdminTimelineController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/auth/login', [AuthController::class, 'create']);
+    Route::post('/auth/login', [AuthController::class, 'store'])->name('login');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+    Route::resource('events', AdminEventController::class);
+    Route::resource('competitions', AdminCompetitionController::class);
+    Route::resource('timelines', AdminTimelineController::class);
+    Route::resource('achievements', AdminAchievementController::class);
+    Route::resource('sponsors', AdminSponsorController::class);
+    Route::resource('media-partners', AdminMediaPartnerController::class);
+    Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
 });
