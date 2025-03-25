@@ -1,3 +1,3 @@
 <x-layout>
-    <h1>tes</h1>
+    <h1>Hello</h1>
 </x-layout>
