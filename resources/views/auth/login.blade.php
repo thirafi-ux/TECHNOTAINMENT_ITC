@@ -1,6 +1,6 @@
 <x-layout>
-    <section class="flex justify-center items-center w-full h-screen bg-neutral-800">
-        <main class="w-1/3 bg-neutral-700 shadow-lg rounded-lg p-5">
+    <section class="flex px-6 md:px-0 justify-center items-center w-full h-screen bg-neutral-800">
+        <main class="w-full md:w-1/3 bg-neutral-700 shadow-lg rounded-lg p-5">
             <form action="{{ route('login') }}" method="POST">
                 @csrf
                 <div class="mb-4">
@@ -10,11 +10,11 @@
                     </p>
                 </div>
                 <div class="mb-4">
-                    <label for="email" class="text-white text-md mb-1">Email</label>
+                    <label for="email" class="text-white text-md mb-2 block">Email</label>
                     <input type="email" name="email" id="email" class="w-full p-2 rounded-lg">
                 </div>
-                <div class="mb-8">
-                    <label for="password" class="text-white text-md mb-1">Password</label>
+                <div class="mb-4">
+                    <label for="password" class="text-white text-md mb-2 block">Password</label>
                     <input type="password" name="password" id="password" class="w-full p-2 rounded-lg">
                 </div>
                 <div class="mb-4">
@@ -26,12 +26,6 @@
                     type="submit">
                     Login
                 </button>
-                <div class="flex justify-center mb-4">
-                    <p class="text-white">
-                        Don't have an account?
-                        <a href="" class="text-sky-400 hover:text-sky-500">Register</a>
-                    </p>
-                </div>
             </form>
         </main>
     </section>

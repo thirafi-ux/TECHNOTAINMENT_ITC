@@ -24,8 +24,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'Admin Tecno',
-            'email' => 'admintecho@gmail.com',
+            'name' => 'Admin Techno',
+            'email' => 'admintechno@gmail.com',
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('admin123'),
             'remember_token' => Str::random(10),

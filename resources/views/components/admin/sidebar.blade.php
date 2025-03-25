@@ -46,38 +46,45 @@
 ])
 
 <aside
-    class="group flex flex-col justify-between p-5 h-screen bg-neutral-700 w-16 hover:w-80 transition-all duration-500">
+    class="group flex flex-col justify-between p-5 h-screen bg-neutral-700 w-20 hover:w-80 transition-all duration-500">
     <div class="flex flex-col gap-10">
-        <div class="flex gap-2 items-center w-40">
-            <div class="w-5 h-5 rounded-md bg-white"></div>
-            <a href="{{ route('dashboard') }}"
-                class="text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-semibold">
+        <a class="flex gap-2 items-center" href="{{ route('dashboard') }}">
+            <div class="p-2 rounded-md bg-white">
+                <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <p class="text-white  text-lg opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-semibold">
                 Technotaiment
-            </a>
-        </div>
+            </p>
+        </a>
         <div class="flex flex-col gap-4">
             @foreach ($menu as $item)
-                <div class="flex gap-2 items-center w-40">
-                    <div class="w-5 h-5 rounded-md bg-white"></div>
-                    <a href="{{ $item['link'] }}"
-                        class="text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
-                        {{ $item['name'] }}
-                    </a>
-                </div>
+                <a href="{{ $item['link'] }}"
+                    class="block hover:bg-neutral-600 hover:scale-110 duration-200 rounded-md">
+                    <div class="flex gap-2 items-center w-40">
+                        <div class="p-2 rounded-md bg-white">
+                            {!! $item['icon'] !!}
+                        </div>  
+                        <p class="text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">{{ $item['name'] }}</p>
+                    </div>
+                </a>
             @endforeach
         </div>
     </div>
     <div class="flex flex-col justify-center">
-        <div class="flex gap-2 items-center w-40">
-            <div class="w-5 h-5 rounded-md bg-white"></div>
-            <a onclick="event.preventDefault(); document.getElementById('logout').submit()"
-                class="cursor-pointer text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
-                Logout
-            </a>
+        <a onclick="event.preventDefault(); document.getElementById('logout').submit()"
+            class="block hover:bg-neutral-600 hover:scale-110 duration-200 rounded-md">
+            <div class="flex gap-2 items-center w-40">
+                <div class="p-2 rounded-md bg-white">
+                    <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out-icon lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                </div>  
+                <p class="cursor-pointer text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
+                    Logout
+                </p>
+            </div>
             <form action="{{ route('logout') }}" method="POST" id="logout">
                 @csrf
                 @method('delete')
             </form>
-        </div>
+        </a>
     </div>
 </aside>
