@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Competition;
 use App\Http\Requests\StoreCompetitionRequest;
 use App\Http\Requests\UpdateCompetitionRequest;
+use App\Http\Resources\CompetitionResource;
 
 class AdminCompetitionController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminCompetitionController extends Controller
      */
     public function index()
     {
-        return view('admin.competition');
+        $query = Competition::query();
+
+        $competitions = $query->paginate(10)->onEachSide(1);
+
+        return view('admin.competition', [
+            'competitions' => CompetitionResource::collection($competitions)
+        ]);
     }
 
     /**

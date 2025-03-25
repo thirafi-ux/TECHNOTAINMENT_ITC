@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
+use App\Http\Resources\EventResource;
 
 class AdminEventController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminEventController extends Controller
      */
     public function index()
     {
-        return view('admin.event');
+        $query = Event::query();
+
+        $events = $query->paginate(10);
+
+        return view('admin.event', [
+            'events' => EventResource::collection($events)
+        ]);
     }
 
     /**

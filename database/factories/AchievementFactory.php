@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Competition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,10 @@ class AchievementFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'achievement_name' => fake()->sentence(),
+            'achievement_price' => fake()->numberBetween(10000, 100000),
+            'achievement_logo' => fake()->imageUrl(),
+            'competition_id' => Competition::factory(),
         ];
     }
 }

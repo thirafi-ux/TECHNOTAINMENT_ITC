@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Competition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,10 @@ class TimelineFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'timeline_name' => fake()->sentence(),
+            'timeline_description' => fake()->sentence(),
+            'timeline' => fake()->date(),
+            'competition_id' => Competition::factory(),
         ];
     }
 }

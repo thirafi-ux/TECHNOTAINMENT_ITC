@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CompetitionResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'competition_id' => $this->competition_id,
+            'slug' => $this->slug,
+            'competition_name' => $this->competition_name,
+            'competition_logo' => $this->competition_logo,
+            'competition_description' => $this->competition_description,
+            'competition_information' => $this->competition_information,
+            'events' => new EventResource($this->event),
+        ];
+    }
+}
