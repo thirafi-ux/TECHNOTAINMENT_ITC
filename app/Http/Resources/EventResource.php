@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class EventResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'event_name' => $this->event_name,
+            'event_logo' => $this->event_logo,
+            'event_about' => $this->event_about,
+            'event_description' => $this->event_description,
+            'event_information' => $this->event_information,
+            'event_year' => $this->event_year,
+            'event_status' => $this->event_status
+        ];
+    }
+}
