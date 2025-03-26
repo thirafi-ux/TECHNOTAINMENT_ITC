@@ -1,7 +1,7 @@
 <x-layout>
-    <section class="flex bg-white">
+    <section class="flex bg-[#f0f0ff]">
         <x-admin.sidebar />
-        <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 flex flex-col">
+        <main class="w-full bg-[#f0f0ff] rounded-tl-3xl p-5 flex flex-col">
             <x-admin.header header="Add Sponsor" />
             <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
