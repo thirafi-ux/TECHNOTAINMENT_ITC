@@ -4,12 +4,6 @@
         <main class="w-full bg-neutral-100 md:rounded-tl-3xl p-5 flex flex-col">
             <x-admin.header header="Competition" />
             <div class="w-full bg-white shadow-lg rounded-3xl p-5">
-                <div class="flex items-center justify-end mb-5">
-                    <a href="{{ route('competitions.create') }}"
-                        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                        Create
-                    </a>
-                </div>
                 <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
                     <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                         <thead class="bg-gray-50">
@@ -41,7 +35,7 @@
                                         <span
                                             class="inline-flex items-center gap-1 rounded-full bg-{{ $competition->status === 'active' ? 'green' : 'red' }}-50 px-2 py-1 text-xs font-semibold text-{{ $competition->status === 'active' ? 'green' : 'red' }}-600">
                                             <span
-                                                class="h-1.5 w-1.5 rounded-full bg-{{ $competition->status === 'active' ? 'green' : 'red' }}-600"></span>
+                                                class="h-1.5 w-1.5 rounded-full {{ $competition->status === 'active' ? 'bg-green-600' : 'bg-red-600' }}"></span>
                                             {{ ucfirst($competition->status) }}
                                         </span>
                                     </td>
@@ -57,7 +51,8 @@
                                                 </svg>
                                                 Edit
                                             </a>
-                                            <form action="{{ route('competitions.destroy', $competition->slug) }}"
+                                            <form
+                                                action="{{ route('competitions.destroy', $competition->slug) }}"
                                                 method="POST" class="inline">
                                                 @csrf
                                                 @method('DELETE')
@@ -78,8 +73,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">No competitions found
-                                    </td>
+                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found</td>
                                 </tr>
                             @endforelse
                         </tbody>
