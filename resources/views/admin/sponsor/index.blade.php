@@ -2,8 +2,14 @@
     <section class="flex bg-neutral-100">
         <x-admin.sidebar />
         <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 flex flex-col">
-            <x-admin.header header="Media Partner" />
+            <x-admin.header header="Sponsor" />
             <div class="w-full bg-white shadow-lg rounded-3xl p-5">
+                <div class="flex items-center justify-end mb-5">
+                    <a href="{{ route('sponsors.create') }}"
+                        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        Create
+                    </a>
+                </div>
                 <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
                     <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                         <thead class="bg-gray-50">
@@ -15,21 +21,21 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                            @forelse($mediaPartners as $media_partner)
+                            @forelse($sponsors as $sponsor)
                                 <tr class="hover:bg-gray-50">
                                     <td class="px-6 py-4">
                                         <div class="flex items-center">
-                                            <div class="font-medium text-gray-900">{{ $media_partner->media_partner_id }}
+                                            <div class="font-medium text-gray-900">{{ $sponsor->sponsor_id }}
                                             </div>
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
-                                        <img class="h-10 w-10 rounded-full" src="{{ $media_partner->logo }}" alt="logo">
+                                        <img class="h-10 w-10 rounded-full" src="{{ $sponsor->logo }}" alt="logo">
                                     </td>
-                                    <td class="px-6 py-4">{{ $media_partner->media_partner_name }}</td>
+                                    <td class="px-6 py-4">{{ $sponsor->sponsor_name }}</td>
                                     <td class="px-6 py-4">
                                         <div class="flex gap-2">
-                                            <a href="{{ route('media-partners.edit', $media_partner->media_partner_id) }}"
+                                            <a href="{{ route('sponsors.edit', $sponsor->sponsor_id) }}"
                                                 class="inline-flex items-center rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 hover:bg-blue-100">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
@@ -39,7 +45,7 @@
                                                 </svg>
                                                 Edit
                                             </a>
-                                            <form action="{{ route('media-partners.destroy', $media_partner->media_partner_id) }}"
+                                            <form action="{{ route('sponsors.destroy', $sponsor->sponsor_id) }}"
                                                 method="POST" class="inline">
                                                 @csrf
                                                 @method('DELETE')
@@ -69,7 +75,7 @@
 
                 <!-- Pagination -->
                 <div class="mt-4">
-                    {{ $mediaPartners->links() }}
+                    {{ $sponsors->links() }}
                 </div>
             </div>
         </main>

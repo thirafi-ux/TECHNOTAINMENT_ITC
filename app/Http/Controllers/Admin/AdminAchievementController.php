@@ -23,7 +23,7 @@ class AdminAchievementController extends Controller
         $achievements = $achievements->paginate(10)->onEachSide(1);
         $competitions = $competitions->with('achievements')->paginate(10)->onEachSide(1);
 
-        return view('admin.achievement', [
+        return view('admin.achievement.index', [
             'achievements' => AchievementResource::collection($achievements),
             'competitions' => CompetitionResource::collection($competitions)
         ]);
@@ -34,7 +34,7 @@ class AdminAchievementController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.achievement.create');
     }
 
     /**

@@ -19,7 +19,7 @@ class AdminEventController extends Controller
 
         $events = $query->paginate(10);
 
-        return view('admin.event', [
+        return view('admin.event.index', [
             'events' => EventResource::collection($events)
         ]);
     }
@@ -29,7 +29,7 @@ class AdminEventController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.event.create');
     }
 
     /**
@@ -37,7 +37,21 @@ class AdminEventController extends Controller
      */
     public function store(StoreEventRequest $request)
     {
-        //
+        // Validate the request
+        $validated = $request->validated();
+
+        // Handle file upload
+        if ($request->hasFile('event_logo')) {
+            $logoPath = $request->file('event_logo')->store('event-logos', 'public');
+            $validated['event_logo'] = $logoPath;
+        }
+
+        // Create the event
+        $event = Event::create($validated);
+
+        // Redirect with success message
+        return redirect()->route('events.index')
+            ->with('success', 'Event created successfully.');
     }
 
     /**

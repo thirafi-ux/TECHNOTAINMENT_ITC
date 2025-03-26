@@ -4,6 +4,11 @@
         <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 flex flex-col">
             <x-admin.header header="Event" />
             <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+                <div class="flex items-center justify-end mb-5">
+                    <a href="{{ route('events.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        Create
+                    </a>
+                </div>
                 <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
                     <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                         <thead class="bg-gray-50">
@@ -25,7 +30,7 @@
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
-                                        <img class="h-10 w-10 rounded-full" src="{{ $event->logo }}" alt="logo">
+                                        <img class="h-10 w-10 rounded-full" src="{{ Storage::url($event->event_logo) }}" alt="logo">
                                     </td>
                                     <td class="px-6 py-4">{{ $event->event_name }}</td>
                                     <td class="px-6 py-4">{{ $event->event_year }}</td>

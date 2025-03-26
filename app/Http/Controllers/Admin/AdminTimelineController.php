@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Timeline;
 use App\Http\Requests\StoreTimelineRequest;
 use App\Http\Requests\UpdateTimelineRequest;
+use App\Http\Resources\CompetitionResource;
+use App\Models\Competition;
 
 class AdminTimelineController extends Controller
 {
@@ -14,7 +16,13 @@ class AdminTimelineController extends Controller
      */
     public function index()
     {
-        return view('admin.timeline');
+        $query = Competition::query();
+
+        $competitions = $query->paginate(10)->onEachSide(1);
+
+        return view('admin.timeline.index', [
+            'competitions' => CompetitionResource::collection($competitions)
+        ]);
     }
 
     /**
@@ -22,7 +30,7 @@ class AdminTimelineController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.timeline.create');
     }
 
     /**

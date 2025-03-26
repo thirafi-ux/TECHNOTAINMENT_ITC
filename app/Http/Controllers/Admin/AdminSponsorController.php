@@ -19,7 +19,7 @@ class AdminSponsorController extends Controller
 
         $sponsors = $query->paginate(10)->onEachSide(1);
 
-        return view('admin.sponsor', [
+        return view('admin.sponsor.index', [
             'sponsors' => SponsorResource::collection($sponsors)
         ]);
     }
@@ -29,7 +29,7 @@ class AdminSponsorController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.sponsor.create');
     }
 
     /**
