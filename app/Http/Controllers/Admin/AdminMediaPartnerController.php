@@ -19,7 +19,7 @@ class AdminMediaPartnerController extends Controller
 
         $mediaPartners = $query->paginate(10)->onEachSide(1);
 
-        return view('admin.media-partner', [
+        return view('admin.mediapart.index', [
             'mediaPartners' => MediaPartnerResource::collection($mediaPartners)
         ]);
     }
@@ -29,7 +29,7 @@ class AdminMediaPartnerController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.mediapart.create');
     }
 
     /**

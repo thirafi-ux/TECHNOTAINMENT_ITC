@@ -22,7 +22,12 @@ class StoreEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'event_name' => 'required|string|max:255',
+            'event_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_about' => 'required|string|max:255',
+            'event_description' => 'required|string',
+            'event_year' => 'required|string|max:4',
+            'event_status' => 'required|in:active,nonactive',
         ];
     }
 }

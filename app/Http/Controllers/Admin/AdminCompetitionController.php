@@ -19,7 +19,7 @@ class AdminCompetitionController extends Controller
 
         $competitions = $query->paginate(10)->onEachSide(1);
 
-        return view('admin.competition', [
+        return view('admin.competition.index', [
             'competitions' => CompetitionResource::collection($competitions)
         ]);
     }
@@ -29,7 +29,7 @@ class AdminCompetitionController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.competition.create');
     }
 
     /**

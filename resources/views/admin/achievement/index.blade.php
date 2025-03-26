@@ -49,7 +49,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found</td>
+                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">No competitions found</td>
                                 </tr>
                             @endforelse
                         </tbody>

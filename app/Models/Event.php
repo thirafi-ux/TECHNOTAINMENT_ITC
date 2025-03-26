@@ -11,6 +11,17 @@ class Event extends Model
     /** @use HasFactory<\Database\Factories\EventFactory> */
     use HasFactory;
 
+    protected $primaryKey = 'event_id';
+
+    protected $fillable = [
+        'event_name',
+        'event_logo',
+        'event_about',
+        'event_description',
+        'event_year',
+        'event_status',
+    ];
+
     public function competitions(): HasMany
     {
         return $this->hasMany(Competition::class);
