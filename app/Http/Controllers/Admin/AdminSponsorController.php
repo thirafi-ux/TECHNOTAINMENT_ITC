@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Sponsor;
 use App\Http\Requests\StoreSponsorRequest;
 use App\Http\Requests\UpdateSponsorRequest;
+use App\Http\Resources\SponsorResource;
 
 class AdminSponsorController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminSponsorController extends Controller
      */
     public function index()
     {
-        return view('admin.sponsor');
+        $query = Sponsor::query();
+
+        $sponsors = $query->paginate(10)->onEachSide(1);
+
+        return view('admin.sponsor', [
+            'sponsors' => SponsorResource::collection($sponsors)
+        ]);
     }
 
     /**

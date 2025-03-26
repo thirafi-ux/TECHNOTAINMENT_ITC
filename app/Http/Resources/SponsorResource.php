@@ -14,6 +14,11 @@ class SponsorResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'sponsor_id' => $this->sponsor_id,
+            'sponsor_name' => $this->sponsor_name,
+            'sponsor_logo' => $this->sponsor_logo,
+            'event' => new EventResource($this->event),
+        ];
     }
 }

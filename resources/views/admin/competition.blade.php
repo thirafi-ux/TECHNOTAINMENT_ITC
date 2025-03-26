@@ -1,5 +1,3 @@
-{{-- {{ dd($competitions) }} --}}
-
 <x-layout>
     <section class="flex bg-white">
         <x-admin.sidebar />

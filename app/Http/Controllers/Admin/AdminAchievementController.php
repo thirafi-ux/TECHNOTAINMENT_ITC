@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Http\Requests\StoreAchievementRequest;
 use App\Http\Requests\UpdateAchievementRequest;
+use App\Http\Resources\AchievementResource;
+use App\Http\Resources\CompetitionResource;
+use App\Models\Competition;
 
 class AdminAchievementController extends Controller
 {
@@ -14,7 +17,16 @@ class AdminAchievementController extends Controller
      */
     public function index()
     {
-        return view('admin.achievement');
+        $achievements = Achievement::query();
+        $competitions = Competition::query();
+
+        $achievements = $achievements->paginate(10)->onEachSide(1);
+        $competitions = $competitions->with('achievements')->paginate(10)->onEachSide(1);
+
+        return view('admin.achievement', [
+            'achievements' => AchievementResource::collection($achievements),
+            'competitions' => CompetitionResource::collection($competitions)
+        ]);
     }
 
     /**
