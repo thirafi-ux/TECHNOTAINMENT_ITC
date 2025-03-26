@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\MediaPartner;
 use App\Http\Requests\StoreMediaPartnerRequest;
 use App\Http\Requests\UpdateMediaPartnerRequest;
+use App\Http\Resources\MediaPartnerResource;
 
 class AdminMediaPartnerController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminMediaPartnerController extends Controller
      */
     public function index()
     {
-        return view('admin.media-partner');
+        $query = MediaPartner::query();
+
+        $mediaPartners = $query->paginate(10)->onEachSide(1);
+
+        return view('admin.media-partner', [
+            'mediaPartners' => MediaPartnerResource::collection($mediaPartners)
+        ]);
     }
 
     /**

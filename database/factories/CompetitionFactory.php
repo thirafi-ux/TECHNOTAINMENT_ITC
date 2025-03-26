@@ -17,7 +17,13 @@ class CompetitionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'competition_type' => fake()->randomElement(['E-Sports', 'Non-E-Sports']),
+            'slug' => fake()->slug(),
+            'competition_name' => fake()->company(),
+            'competition_logo' => fake()->imageUrl(),
+            'competition_description' => fake()->sentence(),
+            'competition_information' => fake()->sentence(),
+            'event_id' => 1,
         ];
     }
 }

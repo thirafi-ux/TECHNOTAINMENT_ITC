@@ -17,7 +17,9 @@ class SponsorFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'sponsor_name' => $this->faker->company(),
+            'sponsor_logo' => $this->faker->imageUrl(),
+            'event_id' => 1,
         ];
     }
 }

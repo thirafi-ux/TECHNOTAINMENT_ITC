@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('competition_logo');
             $table->text('competition_description');
             $table->text('competition_information');
+            $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');
             $table->foreignId('event_id')
                 ->constrained('events', 'event_id');
             $table->timestamps();

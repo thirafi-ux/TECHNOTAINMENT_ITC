@@ -17,7 +17,9 @@ class MediaPartnerFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'media_partner_name' => $this->faker->company(),
+            'media_partner_logo' => $this->faker->imageUrl(),
+            'event_id' => 1,
         ];
     }
 }
