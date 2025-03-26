@@ -7,7 +7,6 @@
     <title>Technotaiment</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <title>Technotaiment 2025</title>
 </head>
 <body>
     {{ $slot }}
