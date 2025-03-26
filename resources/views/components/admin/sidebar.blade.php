@@ -45,46 +45,74 @@
     ],
 ])
 
-<aside
-    class="group flex flex-col justify-between p-5 h-screen bg-neutral-700 w-20 hover:w-80 transition-all duration-500">
-    <div class="flex flex-col gap-10">
-        <a class="flex gap-2 items-center" href="{{ route('dashboard') }}">
-            <div class="p-2 rounded-md bg-white">
-                <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            </div>
-            <p class="text-white  text-lg opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-semibold">
-                Technotaiment
-            </p>
-        </a>
-        <div class="flex flex-col gap-4">
-            @foreach ($menu as $item)
-                <a href="{{ $item['link'] }}"
-                    class="block hover:bg-neutral-600 hover:scale-110 duration-200 rounded-md">
-                    <div class="flex gap-2 items-center w-40">
-                        <div class="p-2 rounded-md bg-white">
-                            {!! $item['icon'] !!}
-                        </div>  
-                        <p class="text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">{{ $item['name'] }}</p>
-                    </div>
-                </a>
-            @endforeach
-        </div>
-    </div>
-    <div class="flex flex-col justify-center">
-        <a onclick="event.preventDefault(); document.getElementById('logout').submit()"
-            class="block hover:bg-neutral-600 hover:scale-110 duration-200 rounded-md">
-            <div class="flex gap-2 items-center w-40">
-                <div class="p-2 rounded-md bg-white">
-                    <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out-icon lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                </div>  
-                <p class="cursor-pointer text-white opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
-                    Logout
+<button
+    class="fixed z-20 bottom-5 left-5 md:hidden group peer/toggle cursor-pointer w-12 h-12 rounded-full bg-white shadow-lg flex flex-col justify-center items-center gap-[10px]">
+    <span
+        class="w-9 group-focus:translate-x-[6px] h-[2px] transition-all duration-200 bg-black block origin-top-left group-focus:rotate-[45deg]"></span>
+    <span class="w-9 h-[2px] bg-black block group-focus:scale-0 transition-all duration-200"></span>
+    <span
+        class="w-9 group-focus:translate-x-[6px] h-[2px] transition-all duration-200 bg-black block origin-bottom-left group-focus:rotate-[-45deg]"></span>
+</button>
+
+<div class="z-30 md:z-0 group fixed peer-focus/toggle:translate-x-0 -translate-x-full md:translate-x-0 md:sticky top-0 w-80 md:w-20 md:hover:w-80 transition-all duration-500 bg-white h-fit">
+    <aside
+        class="p-5 flex flex-col justify-between h-screen bg-white w-80 md:w-20 hover:w-80">
+        <div class="flex flex-col gap-10">
+            <a class="flex gap-2 items-center" href="{{ route('dashboard') }}">
+                <div class="p-2 rounded-md bg-neutral-300">
+                    <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="lucide lucide-house-icon lucide-house">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                        <path
+                            d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                </div>
+                <p
+                    class="text-black text-lg md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-semibold">
+                    Technotaiment
                 </p>
+            </a>
+            <div class="flex flex-col gap-4">
+                @foreach ($menu as $item)
+                    <a href="{{ $item['link'] }}"
+                        class="block hover:bg-neutral-400 hover:scale-110 duration-200 rounded-md">
+                        <div class="flex gap-2 items-center w-40">
+                            <div class="p-2 rounded-md bg-neutral-300">
+                                {!! $item['icon'] !!}
+                            </div>
+                            <p
+                                class="text-black md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
+                                {{ $item['name'] }}</p>
+                        </div>
+                    </a>
+                @endforeach
             </div>
-            <form action="{{ route('logout') }}" method="POST" id="logout">
-                @csrf
-                @method('delete')
-            </form>
-        </a>
-    </div>
-</aside>
+        </div>
+        <div class="flex flex-col justify-center">
+            <a onclick="event.preventDefault(); document.getElementById('logout').submit()"
+                class="block hover:bg-neutral-400 hover:scale-110 duration-200 rounded-md">
+                <div class="flex gap-2 items-center w-40">
+                    <div class="p-2 rounded-md bg-neutral-300">
+                        <svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-log-out-icon lucide-log-out">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" x2="9" y1="12" y2="12" />
+                        </svg>
+                    </div>
+                    <p
+                        class="cursor-pointer text-black md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
+                        Logout
+                    </p>
+                </div>
+                <form action="{{ route('logout') }}" method="POST" id="logout">
+                    @csrf
+                    @method('delete')
+                </form>
+            </a>
+        </div>
+    </aside>
+</div>

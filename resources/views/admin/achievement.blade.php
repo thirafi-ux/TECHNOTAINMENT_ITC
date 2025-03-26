@@ -1,8 +1,8 @@
 <x-layout>
-    <section class="flex bg-neutral-700">
+    <section class="flex bg-neutral-100">
         <x-admin.sidebar />
-        <main class="w-full h-screen bg-neutral-800 rounded-tl-3xl p-10">
-            <h1 class="text-white text-3xl">Achievement</h1>
+        <main class="w-full h-screen bg-neutral-100 rounded-tl-3xl p-5">
+            <x-admin.header header="Achievement" />
         </main>
     </section>
 </x-layout>
