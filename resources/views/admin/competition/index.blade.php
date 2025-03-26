@@ -35,7 +35,7 @@
                                         <span
                                             class="inline-flex items-center gap-1 rounded-full bg-{{ $competition->status === 'active' ? 'green' : 'red' }}-50 px-2 py-1 text-xs font-semibold text-{{ $competition->status === 'active' ? 'green' : 'red' }}-600">
                                             <span
-                                                class="h-1.5 w-1.5 rounded-full bg-{{ $competition->status === 'active' ? 'green' : 'red' }}-600"></span>
+                                                class="h-1.5 w-1.5 rounded-full {{ $competition->status === 'active' ? 'bg-green-600' : 'bg-red-600' }}"></span>
                                             {{ ucfirst($competition->status) }}
                                         </span>
                                     </td>

@@ -19,7 +19,7 @@ class AdminCompetitionController extends Controller
 
         $competitions = $query->paginate(10)->onEachSide(1);
 
-        return view('admin.competition', [
+        return view('admin.competition.index', [
             'competitions' => CompetitionResource::collection($competitions)
         ]);
     }
@@ -51,9 +51,15 @@ class AdminCompetitionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Competition $competition)
+    public function edit($slug)
     {
-        //
+        $competition = Competition::where('slug', $slug)->firstOrFail();
+
+        
+
+        return view('admin.competition.edit', [
+            'competition' => $competition,
+        ]);
     }
 
     /**
@@ -61,7 +67,18 @@ class AdminCompetitionController extends Controller
      */
     public function update(UpdateCompetitionRequest $request, Competition $competition)
     {
-        //
+        
+
+        $request->validated();
+
+        $competition->update([
+            'competition_name' => $request->competition_name,
+            'competition_logo' => $request->competition_logo,
+            'competition_description' => $request->competition_description,
+            'competition_information' => $request->competition_information,
+        ]);
+
+        return redirect()->route('admin.competition.index');
     }
 
     /**
