@@ -21,6 +21,7 @@ class CompetitionResource extends JsonResource
             'competition_logo' => $this->competition_logo,
             'competition_description' => $this->competition_description,
             'competition_information' => $this->competition_information,
+            'competition_status' => $this->competition_status,
             'events' => new EventResource($this->event),
         ];
     }

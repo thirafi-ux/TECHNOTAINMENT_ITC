@@ -56,7 +56,7 @@
 
 <div class="z-30 md:z-0 group fixed peer-focus/toggle:translate-x-0 -translate-x-full md:translate-x-0 md:sticky top-0 w-80 md:w-20 md:hover:w-80 transition-all duration-500 bg-white h-fit">
     <aside
-        class="p-5 flex flex-col justify-between h-screen bg-white w-80 md:w-20 hover:w-80">
+        class="p-5 flex flex-col justify-between h-screen bg-white w-80 md:w-20 hover:w-80 transition-all duration-500">
         <div class="flex flex-col gap-10">
             <a class="flex gap-2 items-center" href="{{ route('dashboard') }}">
                 <div class="p-2 rounded-md bg-neutral-300">

@@ -50,9 +50,9 @@
         <x-admin.sidebar />
         <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 z-10 flex flex-col">
             <x-admin.header header="Dashboard" />
-            <div class="grid grid-cols-2 gap-4 h-1/2">
-                <div class="w-full h-full bg-white shadow-lg rounded-md"></div>
-                <div class="grid grid-cols-2 h-full gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-1/2">
+                <div class="w-full h-screen md:h-full bg-white shadow-lg rounded-md"></div>
+                <div class="grid grid-cols-2 h-screen md:h-full gap-4">
                     <div class="w-full h-full bg-white shadow-lg rounded-md"></div>
                     <div class="w-full h-full bg-white shadow-lg rounded-md"></div>
                     <div class="w-full h-full bg-white shadow-lg rounded-md"></div>
