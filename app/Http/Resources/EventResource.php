@@ -15,7 +15,7 @@ class EventResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'event_id' => $this->event_id,
             'event_name' => $this->event_name,
             'event_logo' => $this->event_logo,
             'event_about' => $this->event_about,
