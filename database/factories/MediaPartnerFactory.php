@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,7 @@ class MediaPartnerFactory extends Factory
         return [
             'media_partner_name' => $this->faker->company(),
             'media_partner_logo' => $this->faker->imageUrl(),
-            'event_id' => 1,
+            'event_id' => Event::factory(),
         ];
     }
 }
