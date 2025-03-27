@@ -3,10 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\EventResource;
 use App\Models\Competition;
 use App\Http\Requests\StoreCompetitionRequest;
 use App\Http\Requests\UpdateCompetitionRequest;
 use App\Http\Resources\CompetitionResource;
+use App\Models\Event;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class AdminCompetitionController extends Controller
 {
@@ -29,7 +34,14 @@ class AdminCompetitionController extends Controller
      */
     public function create()
     {
-        return view('admin.competition.create');
+        $query = Event::query();
+
+        $events = $query->select(['event_id', 'event_name'])->get();
+
+        return view('admin.competition.create', [
+            'events' => EventResource::collection($events),
+            'error' => null
+        ]);
     }
 
     /**
@@ -37,7 +49,27 @@ class AdminCompetitionController extends Controller
      */
     public function store(StoreCompetitionRequest $request)
     {
-        //
+        try {
+            $validated = $request->validated();
+
+            $validated['slug'] = Hash::make($validated['competition_name']);
+
+            if ($request->hasFile('competition_logo')) {
+                $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
+                $validated['competition_logo'] = $logoPath;
+            }
+
+            $competition = Competition::create($validated);
+
+            return redirect()->route('competitions.index')
+                ->with('success', 'Competition created successfully.');;
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error creating competition: ' . $e->getMessage());
+
+            return redirect()->route('competitions.create')
+                ->with('error', 'Failed to delete Competition. Please try again. ' . $e->getMessage());
+        }
     }
 
     /**
@@ -45,21 +77,22 @@ class AdminCompetitionController extends Controller
      */
     public function show(Competition $competition)
     {
-        //
+        $query = Event::query();
+
+        $events = $query->select(['event_id', 'event_name'])->get();
+
+        return view('admin.competition.edit', [
+            'competition' => new CompetitionResource($competition),
+            'events' => EventResource::collection($events)
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($slug)
+    public function edit(Competition $competition)
     {
-        $competition = Competition::where('slug', $slug)->firstOrFail();
-
-        
-
-        return view('admin.competition.edit', [
-            'competition' => $competition,
-        ]);
+        //
     }
 
     /**
@@ -67,18 +100,25 @@ class AdminCompetitionController extends Controller
      */
     public function update(UpdateCompetitionRequest $request, Competition $competition)
     {
-        
+        $validated = $request->validated();
 
-        $request->validated();
+        if ($request->hasFile('competition_logo')) {
 
-        $competition->update([
-            'competition_name' => $request->competition_name,
-            'competition_logo' => $request->competition_logo,
-            'competition_description' => $request->competition_description,
-            'competition_information' => $request->competition_information,
-        ]);
+            if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
+                Storage::disk('public')->delete($competition->competition_logo);
+            }
 
-        return redirect()->route('admin.competition.index');
+            $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
+            $validated['competition_logo'] = $logoPath;
+        } else {
+
+            unset($validated['competition_logo']);
+        }
+
+        $competition->update($validated);
+
+        return redirect()->route('competitions.index')
+            ->with('success', 'Competition updated successfully.');
     }
 
     /**

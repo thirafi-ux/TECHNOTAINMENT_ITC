@@ -1,4 +1,10 @@
 <x-admin.layout header="Competition">
+    <div class="flex items-center justify-end mb-5">
+        <a href="{{ route('competitions.create') }}"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            Create
+        </a>
+    </div>
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
             <thead class="bg-gray-50">
@@ -21,7 +27,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ $competition->logo }}" alt="logo">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $competition->slug }}</td>
@@ -37,7 +43,7 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
-                                <a href="{{ route('competitions.edit', $competition->slug) }}"
+                                <a href="{{ route('competitions.show', $competition->competition_id) }}"
                                     class="inline-flex items-center rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 hover:bg-blue-100">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">

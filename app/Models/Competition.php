@@ -12,6 +12,19 @@ class Competition extends Model
     /** @use HasFactory<\Database\Factories\CompetitionFactory> */
     use HasFactory;
 
+    protected $primaryKey = 'competition_id';
+
+    protected $fillable = [
+        'competition_name',
+        'competition_logo',
+        'competition_type',
+        'slug',
+        'competition_description',
+        'competition_information',
+        'competition_status',
+        'event_id',
+    ];
+
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);

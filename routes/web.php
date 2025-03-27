@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminMediaPartnerController;
 use App\Http\Controllers\Admin\AdminSponsorController;
+use App\Http\Controllers\Admin\AdminTeamController;
 use App\Http\Controllers\Admin\AdminTimelineController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +29,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('achievements', AdminAchievementController::class);
     Route::resource('sponsors', AdminSponsorController::class);
     Route::resource('media-partners', AdminMediaPartnerController::class);
+    Route::resource('teams', AdminTeamController::class);
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

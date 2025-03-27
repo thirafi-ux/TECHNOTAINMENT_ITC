@@ -22,7 +22,13 @@ class UpdateCompetitionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            
+            'competition_name' => 'required|string|max:20',
+            'competition_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_type' => 'required|in:E-Sports,Non-E-Sports',
+            'competition_description' => 'required|string',
+            'competition_information' => 'required|string',
+            'competition_status' => 'required|in:active,nonactive',
+            'event_id' => 'required|exists:events,event_id',
         ];
     }
 }
