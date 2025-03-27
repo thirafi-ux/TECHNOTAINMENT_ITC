@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -23,7 +24,7 @@ class CompetitionFactory extends Factory
             'competition_logo' => fake()->imageUrl(),
             'competition_description' => fake()->sentence(),
             'competition_information' => fake()->sentence(),
-            'event_id' => 1,
+            'event_id' => null,
         ];
     }
 }

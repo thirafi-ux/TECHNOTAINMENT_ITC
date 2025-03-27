@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,7 @@ class SponsorFactory extends Factory
         return [
             'sponsor_name' => $this->faker->company(),
             'sponsor_logo' => $this->faker->imageUrl(),
-            'event_id' => 1,
+            'event_id' => Event::factory(),
         ];
     }
 }
