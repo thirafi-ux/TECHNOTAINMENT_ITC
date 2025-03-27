@@ -19,8 +19,8 @@ class EventFactory extends Factory
         return [
             'event_name' => 'Technotaiment',
             'event_logo' => fake()->imageUrl(),
-            'event_about' => fake()->paragraphs(1, true),
-            'event_description' => fake()->paragraphs(3, true),
+            'event_about' => fake()->sentence(),
+            'event_description' => fake()->sentence(),
             'event_year' => '2025',
             'event_status' => 'active',
         ];
