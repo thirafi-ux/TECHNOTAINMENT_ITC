@@ -4,7 +4,8 @@
         <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 flex flex-col">
             <x-admin.header header="Add Event" />
             <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-                <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data"
+                    class="space-y-6">
                     @csrf
 
                     <!-- Event Name -->
@@ -12,7 +13,7 @@
                         <label for="event_name" class="block text-sm font-medium text-gray-700">Event Name</label>
                         <input type="text" name="event_name" id="event_name" value="{{ old('event_name') }}"
                             class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                            required>
+                            >
                         @error('event_name')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -27,7 +28,7 @@
                                 <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
                                     file</span>
                                 <input id="event_logo" name="event_logo" type="file" class="sr-only" accept="image/*"
-                                    required>
+                                    >
                             </label>
                             <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
                         </div>
@@ -45,7 +46,7 @@
                         <label for="event_about" class="block text-sm font-medium text-gray-700">Event About</label>
                         <input type="text" name="event_about" id="event_about" value="{{ old('event_about') }}"
                             class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                            required>
+                            >
                         @error('event_about')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -57,7 +58,7 @@
                             Description</label>
                         <textarea name="event_description" id="event_description" rows="4"
                             class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                            required>{{ old('event_description') }}</textarea>
+                            >{{ old('event_description') }}</textarea>
                         @error('event_description')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -68,7 +69,7 @@
                         <label for="event_year" class="block text-sm font-medium text-gray-700">Event Year</label>
                         <input type="text" name="event_year" id="event_year" value="{{ old('event_year') }}"
                             class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                            required>
+                            >
                         @error('event_year')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -107,7 +108,7 @@
 
     <script>
         // Preview image before upload
-        document.getElementById('event_logo').addEventListener('change', function(e) {
+        document.getElementById('event_logo').addEventListener('change', function (e) {
             const fileInput = e.target;
             const fileName = document.getElementById('file-name');
             const preview = document.getElementById('logo-preview');
@@ -116,7 +117,7 @@
                 fileName.textContent = fileInput.files[0].name;
 
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     preview.src = e.target.result;
                     preview.classList.remove('hidden');
                 }
