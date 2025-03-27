@@ -38,7 +38,7 @@
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
                                 <a class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-                                    href="{{ route('achievements.show', $competition->competition_id) }}">
+                                    href="{{ route('timelines.show', $competition->competition_id) }}">
                                     detail
                                 </a>
                             </div>

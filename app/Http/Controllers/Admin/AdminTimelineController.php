@@ -44,9 +44,15 @@ class AdminTimelineController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Timeline $timeline)
+    public function show(Competition $competition)
     {
-        //
+        $competition->with('timelines');
+
+        $competition->with('event');
+
+        return view('admin.timeline.show', [
+            'competition' => new CompetitionResource($competition)
+        ]);
     }
 
     /**
