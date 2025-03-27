@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Models\Event;
 use App\Models\MediaPartner;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\EventResource;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Resources\MediaPartnerResource;
 use App\Http\Requests\StoreMediaPartnerRequest;
 use App\Http\Requests\UpdateMediaPartnerRequest;
-use App\Http\Resources\MediaPartnerResource;
 
 class AdminMediaPartnerController extends Controller
 {
@@ -20,7 +24,7 @@ class AdminMediaPartnerController extends Controller
         $mediaPartners = $query->paginate(10)->onEachSide(1);
 
         return view('admin.mediapart.index', [
-            'mediaPartners' => MediaPartnerResource::collection($mediaPartners)
+            'mediaPartners' => MediaPartnerResource::collection($mediaPartners),
         ]);
     }
 
@@ -29,7 +33,7 @@ class AdminMediaPartnerController extends Controller
      */
     public function create()
     {
-        return view('admin.mediapart.create');
+        return view('admin.mediapart.create', ['events' => Event::all()]);
     }
 
     /**
@@ -37,7 +41,21 @@ class AdminMediaPartnerController extends Controller
      */
     public function store(StoreMediaPartnerRequest $request)
     {
-        //
+        // Validate the request
+        $validated = $request->validated();
+
+        // Handle file upload
+        if($request->hasFile('media_partner_logo')) {
+            $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
+            $validated['media_partner_logo'] = $logoPath;
+        }
+
+        // Create the event
+        MediaPartner::create($validated);
+
+        // Redirect with success message
+        return redirect()->route('media-partners.index')
+            ->with('success', 'Media Partner created successfully.');
     }
 
     /**
@@ -45,7 +63,14 @@ class AdminMediaPartnerController extends Controller
      */
     public function show(MediaPartner $mediaPartner)
     {
-        //
+        $query = Event::query();
+
+        $events = $query->select(['event_id', 'event_name'])->get();
+
+        return view('admin.mediapart.edit', [
+            'media_partner' => new MediaPartnerResource($mediaPartner),
+            'events' => EventResource::collection($events),
+        ]);
     }
 
     /**
@@ -61,7 +86,23 @@ class AdminMediaPartnerController extends Controller
      */
     public function update(UpdateMediaPartnerRequest $request, MediaPartner $mediaPartner)
     {
-        //
+        $validated = $request->validated();
+
+        if($request->hasFile('media_partner_logo')) {
+            if($mediaPartner->media_partner_logo && Storage::disk('public')->exists($mediaPartner->media_partner_logo)) {
+                Storage::disk('public')->delete($mediaPartner->media_partner_logo);
+            }
+
+            $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
+            $validated['media_partner_logo'] = $logoPath;
+        } else {
+            unset($validated['media_partner_logo']);
+        }
+
+        $mediaPartner->update($validated);
+
+        return redirect()->route('media-partners.index')
+            ->with('success', 'Media Partner Updated Successfully');
     }
 
     /**
@@ -69,6 +110,25 @@ class AdminMediaPartnerController extends Controller
      */
     public function destroy(MediaPartner $mediaPartner)
     {
-        //
+        try {
+            // Delete the associated image file if it exists
+            if ($mediaPartner->media_partner_logo && Storage::disk('public')->exists($mediaPartner->media_partner_logo)) {
+                Storage::disk('public')->delete($mediaPartner->media_partner_logo);
+            }
+
+            // Delete the sponsor
+            $mediaPartner->delete();
+
+            // Redirect with success message
+            return redirect()->route('media-partners.index')
+                ->with('success', 'Media Partner deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting media partner: ' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('media-partners.index')
+                ->with('error', 'Failed to delete media partner. Please try again.');
+        }
     }
 }

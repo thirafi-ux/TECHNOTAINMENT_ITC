@@ -22,7 +22,9 @@ class UpdateSponsorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'sponsor_name' => 'required|string|max:255',
+            'sponsor_logo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_id' => 'required|exists:events,event_id',
         ];
     }
 }

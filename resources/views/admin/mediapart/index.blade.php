@@ -26,12 +26,12 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ $media_partner->logo }}" alt="logo">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($media_partner->media_partner_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $media_partner->media_partner_name }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
-                                <a href="{{ route('media-partners.edit', $media_partner->media_partner_id) }}"
+                                <a href="{{ route('media-partners.show', $media_partner->media_partner_id) }}"
                                     class="inline-flex items-center rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 hover:bg-blue-100">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">

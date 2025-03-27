@@ -22,7 +22,9 @@ class StoreMediaPartnerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'media_partner_name' => 'required|string|max:255',
+            'media_partner_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_id' => 'required',
         ];
     }
 }
