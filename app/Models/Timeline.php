@@ -11,6 +11,16 @@ class Timeline extends Model
     /** @use HasFactory<\Database\Factories\TimelineFactory> */
     use HasFactory;
 
+    protected $primaryKey = 'timeline_id';
+
+    protected $fillable = [
+        'timeline_id',
+        'timeline_name',
+        'timeline_description',
+        'timeline',
+        'competition_id',
+    ];
+
     public function competition(): BelongsTo
     {
         return $this->belongsTo(Competition::class);
