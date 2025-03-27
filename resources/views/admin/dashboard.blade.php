@@ -48,7 +48,7 @@
 <x-layout>
     <section class="flex bg-white">
         <x-admin.sidebar />
-        <main class="w-full bg-neutral-100 rounded-tl-3xl p-5 z-10 flex flex-col">
+        <main class="w-full bg-[#f0f0ff] rounded-tl-3xl p-5 z-10 flex flex-col">
             <x-admin.header header="Dashboard" />
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-1/2">
                 <div class="w-full h-screen md:h-full bg-white shadow-lg rounded-md"></div>

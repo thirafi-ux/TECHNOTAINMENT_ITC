@@ -7,6 +7,8 @@ use App\Models\Event;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Http\Resources\EventResource;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class AdminEventController extends Controller
 {
@@ -59,7 +61,9 @@ class AdminEventController extends Controller
      */
     public function show(Event $event)
     {
-        //
+        return view('admin.event.edit', [
+            'event' => new EventResource($event)
+        ]);
     }
 
     /**
@@ -75,7 +79,29 @@ class AdminEventController extends Controller
      */
     public function update(UpdateEventRequest $request, Event $event)
     {
-        //
+        $validated = $request->validated();
+
+        // Handle file upload if a new file is provided
+        if ($request->hasFile('event_logo')) {
+            // Delete the old image if it exists
+            if ($event->event_logo && Storage::disk('public')->exists($event->event_logo)) {
+                Storage::disk('public')->delete($event->event_logo);
+            }
+
+            // Store the new image
+            $logoPath = $request->file('event_logo')->store('event-logos', 'public');
+            $validated['event_logo'] = $logoPath;
+        } else {
+            // If no new file is uploaded, keep the existing one
+            unset($validated['event_logo']);
+        }
+
+        // Update the event
+        $event->update($validated);
+
+        // Redirect with success message
+        return redirect()->route('events.index')
+            ->with('success', 'Event updated successfully.');
     }
 
     /**
@@ -83,6 +109,25 @@ class AdminEventController extends Controller
      */
     public function destroy(Event $event)
     {
-        //
+        try {
+            // Delete the associated image file if it exists
+            if ($event->event_logo && Storage::disk('public')->exists($event->event_logo)) {
+                Storage::disk('public')->delete($event->event_logo);
+            }
+
+            // Delete the event
+            $event->delete();
+
+            // Redirect with success message
+            return redirect()->route('events.index')
+                ->with('success', 'Event deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting event: ' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('events.index')
+                ->with('error', 'Failed to delete event. Please try again.');
+        }
     }
 }
