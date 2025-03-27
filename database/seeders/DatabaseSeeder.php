@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\MediaPartner;
 use App\Models\Sponsor;
 use App\Models\Timeline;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -17,6 +18,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
+        User::factory()->create();
+
         // Buat satu event
         $event = Event::factory()->create();
 
