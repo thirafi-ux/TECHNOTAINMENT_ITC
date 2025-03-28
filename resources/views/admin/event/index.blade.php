@@ -51,11 +51,12 @@
                                     </svg>
                                     Edit
                                 </a>
-                                <form action="{{ route('events.destroy', $event->event_id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event?')"
+                                <form id="deleteButton" action="{{ route('events.destroy', $event->event_id) }}" method="POST"
                                     class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
+                                        onclick="event.preventDefault(); alertDeleteModal({{ $event->event_id }});"
                                         class="inline-flex items-center rounded bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-700/10 hover:bg-red-100"
                                         >
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -82,4 +83,42 @@
     <div class="mt-4">
         {{ $events->links() }}
     </div>
+
+    <!-- Delete Event Modal -->
+    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600">
+                <h3 class="text-lg font-medium text-white">Delete Event</h3>
+            </div>
+            <div id="editTimelineForm" class="p-6">
+                <p class="text-gray-500">Are you sure you want to delete this event? This action cannot be undone.</p>
+                <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button"
+                            onclick="closeDeleteModal()"
+                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            onclick="document.getElementById('deleteEventData').submit()"
+                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Delete Event
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Delete Event Modal Functions
+        function alertDeleteModal(eventId) {
+            document.getElementById('deleteModal').classList.remove('hidden');
+            document.getElementById('deleteForm').action = "/events/" + eventId;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
 </x-admin.layout>

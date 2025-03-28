@@ -3,10 +3,6 @@
         <form action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
-            @error('slug')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-
             <!-- competition Name -->
             <div>
                 <label for="competition_name" class="block text-sm font-medium text-gray-700">Competition Name</label>

@@ -139,7 +139,7 @@ class AdminEventController extends Controller
             $event->delete();
             
             // Sweet alert
-            Alert::error('Success', 'Event deleted successfully.');
+            Alert::success('Success', 'Event deleted successfully.');
 
             // Redirect with success message
             return redirect()->route('events.index')
@@ -152,7 +152,7 @@ class AdminEventController extends Controller
             Alert::error('Error', 'Failed to delete event. Please try again.');
             // Redirect with error message
             return redirect()->route('events.index')
-                ->with('error', 'Failed to delete event. Please try again. ' . $e->getMessage());
+                ->with('error', 'Failed to delete event. Please try again.' . $e->getMessage());
         }
     }
 }
