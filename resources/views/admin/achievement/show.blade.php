@@ -1,17 +1,5 @@
 <x-admin.layout header="Achievement Detail">
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <!-- Success/Error Messages -->
-        @if (session('success'))
-            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
-                <p>{{ session('success') }}</p>
-            </div>
-        @endif
-
-        @if (session('error'))
-            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
-                <p>{{ session('error') }}</p>
-            </div>
-        @endif
 
         <!-- Add Achievement Button -->
         <div class="mb-6 flex justify-end">
@@ -55,7 +43,7 @@
 
                             <form action="{{ route('achievements.destroy', $achievement->achievement_id) }}"
                                 method="POST" class="inline-block"
-                                onsubmit="return confirm('Are you sure you want to delete this achievement? This action cannot be undone.');">
+                                onclick="event.preventDefault(); alertDeleteModal({{ $achievement->achievement_id }})">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
@@ -119,7 +107,7 @@
                     <label for="achievement_name" class="block text-sm font-medium text-gray-700">Achievement
                         Name</label>
                     <input type="text" name="achievement_name" id="achievement_name"
-                        class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
                 </div>
 
@@ -146,7 +134,7 @@
                     <label for="achievement_price"
                         class="block text-sm font-medium text-gray-700">Price</label>
                     <input type="number" name="achievement_price" id="achievement_price"
-                        class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
                 </div>
 
@@ -180,7 +168,7 @@
                     <label for="edit_achievement_name" class="block text-sm font-medium text-gray-700">Achievement
                         Name</label>
                     <input type="text" name="achievement_name" id="edit_achievement_name"
-                        class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
                 </div>
 
@@ -216,7 +204,7 @@
                     <label for="edit_achievement_price"
                         class="block text-sm font-medium text-gray-700">Price</label>
                     <input type="number" name="achievement_price" id="edit_achievement_price"
-                        class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
                 </div>
 
@@ -234,6 +222,31 @@
         </div>
     </div>
 
+    <!-- Delete Achievement Modal -->
+    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600">
+                <h3 class="text-lg font-medium text-white">Delete Achievement</h3>
+            </div>
+            <div id="deleteTimelineForm" class="p-6">
+                <p class="text-gray-500">Are you sure you want to delete this achievement? This action cannot be undone.</p>
+                <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button"
+                        onclick="closeDeleteModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Delete Achievement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Add Achievement Modal Functions
         function openAddModal() {
@@ -242,6 +255,15 @@
 
         function closeAddModal() {
             document.getElementById('addAchievementModal').classList.add('hidden');
+        }
+
+        function alertDeleteModal(achievementId) {
+            document.getElementById('deleteModal').classList.remove('hidden');
+            document.getElementById('deleteForm').action = "/achievements/" + achievementId;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
         }
 
         // Edit Achievement Modal Functions
@@ -319,6 +341,7 @@
         window.onclick = function(event) {
             const addModal = document.getElementById('addAchievementModal');
             const editModal = document.getElementById('editAchievementModal');
+            const deleteModal = document.getElementById('deleteModal');
 
             if (event.target === addModal) {
                 closeAddModal();
@@ -326,6 +349,10 @@
 
             if (event.target === editModal) {
                 closeEditModal();
+            }
+
+            if (event.target === deleteModal) {
+                closeDeleteModal();
             }
         }
     </script>

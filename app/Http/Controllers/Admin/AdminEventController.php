@@ -64,7 +64,7 @@ class AdminEventController extends Controller
             Log::error('Error creating event: ' . $e->getMessage());
 
             // Sweet alert
-            Alert::error('Error', 'Failed to create event. Please try again.');
+            Alert::error('Error', 'Failed to create event. Please try again.' . $e->getMessage());
 
             // Redirect with error message
             return redirect()->route('events.create')
@@ -96,32 +96,45 @@ class AdminEventController extends Controller
      */
     public function update(UpdateEventRequest $request, Event $event)
     {
-        $validated = $request->validated();
-
-        // Handle file upload if a new file is provided
-        if ($request->hasFile('event_logo')) {
-            // Delete the old image if it exists
-            if ($event->event_logo && Storage::disk('public')->exists($event->event_logo)) {
-                Storage::disk('public')->delete($event->event_logo);
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload if a new file is provided
+            if ($request->hasFile('event_logo')) {
+                // Delete the old image if it exists
+                if ($event->event_logo && Storage::disk('public')->exists($event->event_logo)) {
+                    Storage::disk('public')->delete($event->event_logo);
+                }
+    
+                // Store the new image
+                $logoPath = $request->file('event_logo')->store('event-logos', 'public');
+                $validated['event_logo'] = $logoPath;
+            } else {
+                // If no new file is uploaded, keep the existing one
+                unset($validated['event_logo']);
             }
-
-            // Store the new image
-            $logoPath = $request->file('event_logo')->store('event-logos', 'public');
-            $validated['event_logo'] = $logoPath;
-        } else {
-            // If no new file is uploaded, keep the existing one
-            unset($validated['event_logo']);
+    
+            // Update the event
+            $event->update($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Event updated successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('events.index')
+                ->with('success', 'Event updated successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating event: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to update event. Please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->route('events.index')
+                ->with('error', 'Failed to update event. Please try again. ' . $e->getMessage());
         }
-
-        // Update the event
-        $event->update($validated);
-
-        // Sweet alert
-        Alert::success('Success', 'Event updated successfully.');
-
-        // Redirect with success message
-        return redirect()->route('events.index')
-            ->with('success', 'Event updated successfully.');
     }
 
     /**
@@ -149,7 +162,7 @@ class AdminEventController extends Controller
             Log::error('Error deleting event: ' . $e->getMessage());
 
             // Sweet alert
-            Alert::error('Error', 'Failed to delete event. Please try again.');
+            Alert::error('Error', 'Failed to delete event. Please try again.' . $e->getMessage());
             // Redirect with error message
             return redirect()->route('events.index')
                 ->with('error', 'Failed to delete event. Please try again.' . $e->getMessage());

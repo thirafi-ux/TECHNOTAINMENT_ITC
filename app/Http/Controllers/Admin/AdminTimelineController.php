@@ -126,9 +126,9 @@ class AdminTimelineController extends Controller
             return redirect()->back()->with('success', 'Timeline deleted successfully.');
         } catch (\Exception $e) {
             // Sweet alert
-            Alert::error('Error', 'Error deleting timeline: ' . $e->getMessage());
+            Alert::error('Error', 'Error deleting timeline, please try again.'. $e->getMessage());
             // Log the error
-            return redirect()->back()->with('error', 'Error deleting timeline: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Error deleting timeline, please try again.'. $e->getMessage());
         }
     }
 }
