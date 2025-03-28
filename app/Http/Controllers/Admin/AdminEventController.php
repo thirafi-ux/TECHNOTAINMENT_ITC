@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Event;
-use App\Http\Requests\StoreEventRequest;
-use App\Http\Requests\UpdateEventRequest;
-use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\StoreEventRequest;
+use RealRashid\SweetAlert\Facades\Alert;
+use App\Http\Requests\UpdateEventRequest;
 
 class AdminEventController extends Controller
 {
@@ -51,9 +52,11 @@ class AdminEventController extends Controller
         // Create the event
         $event = Event::create($validated);
 
+        // Sweet alert
+        Alert::success('Success', 'Event created successfully.');
+
         // Redirect with success message
-        return redirect()->route('events.index')
-            ->with('success', 'Event created successfully.');
+        return redirect()->route('events.index');
     }
 
     /**
@@ -99,6 +102,9 @@ class AdminEventController extends Controller
         // Update the event
         $event->update($validated);
 
+        // Sweet alert
+        Alert::success('Success', 'Event updated successfully.');
+
         // Redirect with success message
         return redirect()->route('events.index')
             ->with('success', 'Event updated successfully.');
@@ -117,17 +123,20 @@ class AdminEventController extends Controller
 
             // Delete the event
             $event->delete();
+            
+            // Sweet alert
+            Alert::error('Success', 'Event deleted successfully.');
 
             // Redirect with success message
-            return redirect()->route('events.index')
-                ->with('success', 'Event deleted successfully.');
+            return redirect()->route('events.index');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error deleting event: ' . $e->getMessage());
 
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete event. Please try again.');
             // Redirect with error message
-            return redirect()->route('events.index')
-                ->with('error', 'Failed to delete event. Please try again.');
+            return redirect()->route('events.index');
         }
     }
 }

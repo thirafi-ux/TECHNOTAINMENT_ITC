@@ -1,11 +1,10 @@
 <x-admin.layout header="Events">
     <div class="flex items-center justify-between mb-5">
         <p>
-            <span class="bg-green-600 py-2 px-4 font-semibold rounded text-white">success</span>
             @if(session('success'))
-                <span class="bg-green-600 p-2 rounded text-white">{{ session('success') }}</span>
+                @include('sweetalert::alert')
             @else
-                <span class="text-red-600">{{ session('error') }}</span>
+                @include('sweetalert::alert')
             @endif
         </p>
         <a href="{{ route('events.create') }}"
