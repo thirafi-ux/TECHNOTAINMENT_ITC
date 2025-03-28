@@ -2,8 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\Achievement;
+use App\Models\Competition;
+use App\Models\Event;
+use App\Models\MediaPartner;
+use App\Models\Sponsor;
+use App\Models\Timeline;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,11 +18,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::factory()->create();
+
+        // Buat satu event
+        $event = Event::factory()->create();
+
+        // Buat 20 competition untuk event ini
+        $competitions = Competition::factory(20)->create(['event_id' => $event->event_id]);
+
+        // Buat 20 media partner untuk event ini
+        MediaPartner::factory(20)->create(['event_id' => $event->event_id]);
+
+        // Buat 20 sponsor untuk event ini
+        Sponsor::factory(20)->create(['event_id' => $event->event_id]);
+
+        // Looping setiap competition untuk menambahkan achievement & timeline
+        foreach ($competitions as $competition) {
+            // Buat 3 achievement untuk setiap competition
+            Achievement::factory(3)->create(['competition_id' => $competition->competition_id]);
+
+            // Buat 3 timeline untuk setiap competition
+            Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
+        }
     }
 }

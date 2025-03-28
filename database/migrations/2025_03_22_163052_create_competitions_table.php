@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('competitions', function (Blueprint $table) {
+            $table->id('competition_id');
+            $table->enum('competition_type', ['E-Sports', 'Non-E-Sports']);
+            $table->string('slug')->unique();
+            $table->string('competition_name');
+            $table->string('competition_logo');
+            $table->text('competition_description');
+            $table->text('competition_information');
+            $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');
+            $table->foreignId('event_id')
+                ->constrained('events', 'event_id');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('competitions');
+    }
+};

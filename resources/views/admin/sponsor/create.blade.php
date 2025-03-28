@@ -1,0 +1,85 @@
+<x-admin.layout header="Add Sponsor">
+    <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <form action="{{ route('sponsors.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            @csrf
+
+            <div>
+                <label for="sponsor_name" class="block text-sm font-medium text-gray-700">Sponsor Name</label>
+                <input type="text" name="sponsor_name" id="sponsor_name" value="{{ old('sponsor_name') }}"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    >
+                @error('sponsor_name')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="sponsor_logo" class="block text-sm font-medium text-gray-700">Sponsor Logo</label>
+                <div class="mt-1 flex items-center">
+                    <label
+                        class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
+                        <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
+                            file</span>
+                        <input id="sponsor_logo" name="sponsor_logo" type="file" class="sr-only"
+                            accept="image/*" >
+                    </label>
+                    <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
+                </div>
+                <div class="mt-2">
+                    <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
+                        alt="Logo preview">
+                </div>
+                @error('sponsor_logo')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="event_id" class="block text-sm font-medium text-gray-700">Event</label>
+                <select name="event_id" id="event_id" class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    @forelse($events as $event)
+                        <option value="{{ $event->event_id }}">{{ $event->event_name }}</option>
+                    @empty
+                        <option value="">No events found</option>
+                    @endforelse
+                </select>
+                @error('event_id')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex justify-end">
+                <a href="{{ route('competitions.index') }}"
+                    class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Save Sponsor
+                </button>
+            </div>
+        </form>
+    </div>
+    <script>
+        // Preview image before upload
+        document.getElementById('sponsor_logo').addEventListener('change', function(e) {
+            const fileInput = e.target;
+            const fileName = document.getElementById('file-name');
+            const preview = document.getElementById('logo-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+                preview.classList.add('hidden');
+            }
+        });
+    </script>
+</x-admin.layout>

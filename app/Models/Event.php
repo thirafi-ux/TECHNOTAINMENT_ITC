@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Event extends Model
+{
+    /** @use HasFactory<\Database\Factories\EventFactory> */
+    use HasFactory;
+
+    protected $primaryKey = 'event_id';
+
+    protected $fillable = [
+        'event_name',
+        'event_logo',
+        'event_about',
+        'event_description',
+        'event_year',
+        'event_status',
+    ];
+
+    public function competitions(): HasMany
+    {
+        return $this->hasMany(Competition::class, 'event_id', 'event_id');
+    }
+}
