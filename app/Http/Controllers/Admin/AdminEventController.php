@@ -43,26 +43,26 @@ class AdminEventController extends Controller
         try {
             // Validate the request
             $validated = $request->validated();
-    
+
             // Handle file upload
             if ($request->hasFile('event_logo')) {
                 $logoPath = $request->file('event_logo')->store('event-logos', 'public');
                 $validated['event_logo'] = $logoPath;
             }
-    
+
             // Create the event
             $event = Event::create($validated);
-    
+
             // Sweet alert
             Alert::success('Success', 'Event created successfully.');
-    
+
             // Redirect with success message
             return redirect()->route('events.index')
                 ->with('success', 'Event created successfully.');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error creating event: ' . $e->getMessage());
-    
+
             // Sweet alert
             Alert::error('Error', 'Failed to create event. Please try again.');
 
@@ -137,7 +137,7 @@ class AdminEventController extends Controller
 
             // Delete the event
             $event->delete();
-            
+
             // Sweet alert
             Alert::success('Success', 'Event deleted successfully.');
 

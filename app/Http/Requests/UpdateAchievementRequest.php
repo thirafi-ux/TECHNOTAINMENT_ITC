@@ -22,7 +22,9 @@ class UpdateAchievementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 }

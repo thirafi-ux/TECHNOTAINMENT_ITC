@@ -26,8 +26,6 @@ class Competition extends Model
         'event_id',
     ];
 
-    protected $with = ['event', 'achievements', 'timelines'];
-
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class, 'event_id', 'event_id');
