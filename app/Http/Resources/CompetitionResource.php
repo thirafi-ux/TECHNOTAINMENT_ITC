@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Ramsey\Uuid\Type\Time;
 
 class CompetitionResource extends JsonResource
 {
@@ -22,9 +23,9 @@ class CompetitionResource extends JsonResource
             'competition_description' => $this->competition_description,
             'competition_information' => $this->competition_information,
             'competition_status' => $this->competition_status,
-            'event' => new EventResource($this->event),
-            'achievements' => new AchievementResource($this->achievements),
-            'timelines' => new TimelineResource($this->timelines),
+            'event' => EventResource::collection($this->whenLoaded('event')),
+            'achievements' => AchievementResource::collection($this->whenLoaded('achievements')),
+            'timelines' => TimelineResource::collection($this->whenLoaded('timelines')),
         ];
     }
 }

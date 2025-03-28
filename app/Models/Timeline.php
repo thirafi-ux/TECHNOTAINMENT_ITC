@@ -14,7 +14,6 @@ class Timeline extends Model
     protected $primaryKey = 'timeline_id';
 
     protected $fillable = [
-        'timeline_id',
         'timeline_name',
         'timeline_description',
         'timeline',
@@ -23,6 +22,6 @@ class Timeline extends Model
 
     public function competition(): BelongsTo
     {
-        return $this->belongsTo(Competition::class);
+        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
     }
 }

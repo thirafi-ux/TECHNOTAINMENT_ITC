@@ -24,6 +24,6 @@ class Event extends Model
 
     public function competitions(): HasMany
     {
-        return $this->hasMany(Competition::class);
+        return $this->hasMany(Competition::class, 'event_id', 'event_id');
     }
 }

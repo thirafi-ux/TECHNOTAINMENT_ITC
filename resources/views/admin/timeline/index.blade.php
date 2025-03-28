@@ -1,3 +1,5 @@
+{{-- {{ dd($competitions) }} --}}
+
 <x-admin.layout header="Timeline">
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
@@ -21,7 +23,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ $competition->logo }}" alt="logo">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $competition->slug }}</td>

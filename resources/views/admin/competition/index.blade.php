@@ -1,3 +1,5 @@
+{{-- {{ dd($competitions) }} --}}
+
 <x-admin.layout header="Competition">
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('competitions.create') }}"

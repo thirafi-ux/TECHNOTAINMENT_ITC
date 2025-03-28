@@ -126,6 +126,22 @@ class AdminCompetitionController extends Controller
      */
     public function destroy(Competition $competition)
     {
-        //
+        try {
+
+            if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
+                Storage::disk('public')->delete($competition->competition_logo);
+            }
+
+            $competition->delete();
+
+            return redirect()->route('competitions.index')
+                ->with('success', 'Competition deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting competition: ' . $e->getMessage());
+
+            return redirect()->route('competitions.index')
+                ->with('error', 'Failed to delete Competition. Please try again.');
+        }
     }
 }

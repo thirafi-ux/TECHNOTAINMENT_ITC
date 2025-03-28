@@ -13,11 +13,11 @@ class Team extends Model
 
     public function members(): HasMany
     {
-        return $this->hasMany(MemberTeam::class);
+        return $this->hasMany(MemberTeam::class, 'team_id', 'team_id');
     }
 
     public function works(): HasMany
     {
-        return $this->hasMany(Work::class);
+        return $this->hasMany(Work::class, 'team_id', 'team_id');
     }
 }

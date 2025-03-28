@@ -13,6 +13,6 @@ class Work extends Model
 
     public function team(): BelongsTo
     {
-        return $this->belongsTo(Team::class);
+        return $this->belongsTo(Team::class, 'team_id', 'team_id');
     }
 }
