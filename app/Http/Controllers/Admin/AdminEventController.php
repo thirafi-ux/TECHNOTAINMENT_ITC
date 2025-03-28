@@ -40,23 +40,37 @@ class AdminEventController extends Controller
      */
     public function store(StoreEventRequest $request)
     {
-        // Validate the request
-        $validated = $request->validated();
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload
+            if ($request->hasFile('event_logo')) {
+                $logoPath = $request->file('event_logo')->store('event-logos', 'public');
+                $validated['event_logo'] = $logoPath;
+            }
+    
+            // Create the event
+            $event = Event::create($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Event created successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('events.index')
+                ->with('success', 'Event created successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error creating event: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to create event. Please try again.');
 
-        // Handle file upload
-        if ($request->hasFile('event_logo')) {
-            $logoPath = $request->file('event_logo')->store('event-logos', 'public');
-            $validated['event_logo'] = $logoPath;
+            // Redirect with error message
+            return redirect()->route('events.create')
+                ->with('error', 'Failed to create event. Please try again. ' . $e->getMessage());
         }
 
-        // Create the event
-        $event = Event::create($validated);
-
-        // Sweet alert
-        Alert::success('Success', 'Event created successfully.');
-
-        // Redirect with success message
-        return redirect()->route('events.index');
     }
 
     /**
@@ -128,7 +142,8 @@ class AdminEventController extends Controller
             Alert::error('Success', 'Event deleted successfully.');
 
             // Redirect with success message
-            return redirect()->route('events.index');
+            return redirect()->route('events.index')
+                ->with('success', 'Event deleted successfully.');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error deleting event: ' . $e->getMessage());
@@ -136,7 +151,8 @@ class AdminEventController extends Controller
             // Sweet alert
             Alert::error('Error', 'Failed to delete event. Please try again.');
             // Redirect with error message
-            return redirect()->route('events.index');
+            return redirect()->route('events.index')
+                ->with('error', 'Failed to delete event. Please try again. ' . $e->getMessage());
         }
     }
 }

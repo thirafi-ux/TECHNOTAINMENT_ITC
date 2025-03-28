@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Resources\EventResource;
+use App\Models\Event;
 use App\Models\Competition;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
+use App\Http\Resources\EventResource;
+use Illuminate\Support\Facades\Storage;
+use RealRashid\SweetAlert\Facades\Alert;
+use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\StoreCompetitionRequest;
 use App\Http\Requests\UpdateCompetitionRequest;
-use App\Http\Resources\CompetitionResource;
-use App\Models\Event;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 
 class AdminCompetitionController extends Controller
 {
@@ -50,10 +51,13 @@ class AdminCompetitionController extends Controller
     public function store(StoreCompetitionRequest $request)
     {
         try {
+            // Validate the request
             $validated = $request->validated();
 
+            // Generate the slug
             $validated['slug'] = Hash::make($validated['competition_name']);
 
+            // Handle file upload
             if ($request->hasFile('competition_logo')) {
                 $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
                 $validated['competition_logo'] = $logoPath;
@@ -61,14 +65,20 @@ class AdminCompetitionController extends Controller
 
             $competition = Competition::create($validated);
 
+            // Sweet alert
+            Alert::success('Success', 'Competition created successfully.');
+
+            // Redirect with success message
             return redirect()->route('competitions.index')
                 ->with('success', 'Competition created successfully.');;
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error creating competition: ' . $e->getMessage());
 
-            return redirect()->route('competitions.create')
-                ->with('error', 'Failed to delete Competition. Please try again. ' . $e->getMessage());
+            // Sweet alert
+            Alert::error('Error', 'Failed to create competition. Please try again.');
+
+            return redirect()->route('competitions.create');
         }
     }
 
@@ -100,10 +110,11 @@ class AdminCompetitionController extends Controller
      */
     public function update(UpdateCompetitionRequest $request, Competition $competition)
     {
+        // Validate the request
         $validated = $request->validated();
 
+        // Handle file upload
         if ($request->hasFile('competition_logo')) {
-
             if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
                 Storage::disk('public')->delete($competition->competition_logo);
             }
@@ -111,12 +122,16 @@ class AdminCompetitionController extends Controller
             $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
             $validated['competition_logo'] = $logoPath;
         } else {
-
             unset($validated['competition_logo']);
         }
 
+        // Update the competition
         $competition->update($validated);
 
+        // Sweet alert
+        Alert::success('Success', 'Competition updated successfully.');
+
+        // Redirect with success message
         return redirect()->route('competitions.index')
             ->with('success', 'Competition updated successfully.');
     }
@@ -126,6 +141,30 @@ class AdminCompetitionController extends Controller
      */
     public function destroy(Competition $competition)
     {
-        //
+        try {
+            // Delete the associated image file if it exists
+            if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
+                Storage::disk('public')->delete($competition->competition_logo);
+            }
+
+            // Delete the competition
+            $competition->delete();
+            
+            // Sweet alert
+            Alert::success('Success', 'Competition deleted successfully.');
+
+            // Redirect with success message
+            return redirect()->route('competitions.index')
+                ->with('success', 'Competition deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting competition: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete competition. Please try again.');
+            // Redirect with error message
+            return redirect()->route('competitions.index')
+                ->with('error', 'Failed to delete competition. Please try again. ' . $e->getMessage());
+        }
     }
 }

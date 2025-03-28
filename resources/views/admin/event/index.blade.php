@@ -1,12 +1,5 @@
 <x-admin.layout header="Events">
-    <div class="flex items-center justify-between mb-5">
-        <p>
-            @if(session('success'))
-                @include('sweetalert::alert')
-            @else
-                @include('sweetalert::alert')
-            @endif
-        </p>
+    <div class="flex items-center justify-end mb-5">
         <a href="{{ route('events.create') }}"
             class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
             Create
