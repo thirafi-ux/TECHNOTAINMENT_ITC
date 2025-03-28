@@ -3,6 +3,7 @@
 ])
 
 <x-layout>
+    @include('sweetalert::alert')
     <section class="flex bg-white">
         <x-admin.sidebar />
         <main class="w-full bg-[#f0f0ff] md:rounded-tl-3xl p-5 flex flex-col">

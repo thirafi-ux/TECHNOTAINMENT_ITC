@@ -41,21 +41,12 @@
             @forelse($competition->timelines as $timeline)
                 <div class="relative pl-20 pb-8">
                     <!-- Timeline Dot -->
-                    <div class="absolute left-7 top-5 w-2 h-2 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100"></div>
-
-                    <!-- Timeline Date -->
-                    <div class="absolute left-0 top-4 w-14 text-right text-xs font-semibold text-indigo-600">
-                        {{ \Carbon\Carbon::parse($timeline->timeline)->format('M d, Y') }}
-                    </div>
+                    <div class="absolute left-[2.1rem] top-14 w-5 h-5 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100"></div>
 
                     <!-- Timeline Content -->
                     <div class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-4">
                         <div class="flex justify-between items-start">
                             <div class="flex items-start space-x-4">
-                                <!-- Timeline Logo -->
-                                <div class="flex-shrink-0">
-                                    <img src="{{ Storage::url($timeline->timeline_logo) }}" alt="{{ $timeline->timeline_name }}" class="h-12 w-12 object-cover rounded-md">
-                                </div>
 
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-800">{{ $timeline->timeline_name }}</h3>
@@ -64,7 +55,7 @@
                             </div>
                             <div class="flex space-x-2">
                                 <button type="button"
-                                        onclick="openEditModal({{ $timeline->id }})"
+                                        onclick="openEditModal({{ $timeline->timeline_id }})"
                                         class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -121,7 +112,7 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Add New Timeline</h3>
             </div>
-            <form action="{{ route('timelines.store') }}" method="POST" enctype="multipart/form-data" class="p-6">
+            <form action="{{ route('timelines.store') }}" method="POST" class="p-6">
                 @csrf
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
 
@@ -137,20 +128,6 @@
                     <input type="date" name="timeline" id="timeline"
                            class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
-                </div>
-
-                <div class="mb-4">
-                    <label for="timeline_logo" class="block text-sm font-medium text-gray-700">Timeline Logo</label>
-                    <div class="mt-1 flex items-center">
-                        <label class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                            <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose file</span>
-                            <input id="timeline_logo" name="timeline_logo" type="file" class="sr-only" accept="image/*" required>
-                        </label>
-                        <span class="ml-3 text-sm text-gray-500" id="file-name-add">No file selected</span>
-                    </div>
-                    <div class="mt-2">
-                        <img id="logo-preview-add" class="hidden h-20 w-auto object-contain border rounded-md" alt="Logo preview">
-                    </div>
                 </div>
 
                 <div class="mb-4">
@@ -181,7 +158,7 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Edit Timeline</h3>
             </div>
-            <form id="editTimelineForm" action="" method="POST" enctype="multipart/form-data" class="p-6">
+            <form id="editTimelineForm" action="" method="POST" class="p-6">
                 @csrf
                 @method('PUT')
 
@@ -197,28 +174,6 @@
                     <input type="date" name="timeline" id="edit_timeline"
                            class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
-                </div>
-
-                <div class="mb-4">
-                    <label for="edit_timeline_logo" class="block text-sm font-medium text-gray-700">Timeline Logo</label>
-
-                    <!-- Current Image Preview -->
-                    <div class="mt-2 mb-3" id="current-logo-container">
-                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                        <img id="current-logo" src="/placeholder.svg" class="h-20 w-auto object-contain border rounded-md" alt="Current logo">
-                    </div>
-
-                    <div class="mt-1 flex items-center">
-                        <label class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                            <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose new file</span>
-                            <input id="edit_timeline_logo" name="timeline_logo" type="file" class="sr-only" accept="image/*">
-                        </label>
-                        <span class="ml-3 text-sm text-gray-500" id="file-name-edit">No file selected</span>
-                    </div>
-                    <div class="mt-2">
-                        <img id="logo-preview-edit" class="hidden h-20 w-auto object-contain border rounded-md" alt="Logo preview">
-                    </div>
-                    <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image</p>
                 </div>
 
                 <div class="mb-4">
@@ -256,7 +211,7 @@
         // Edit Timeline Modal Functions
         function openEditModal(timelineId) {
             // Fetch timeline data via AJAX
-            fetch(`/admin/timelines/${timelineId}/edit`)
+            fetch(`/timelines/${timelineId}/edit`)
                 .then(response => response.json())
                 .then(data => {
                     // Populate the form
@@ -264,11 +219,8 @@
                     document.getElementById('edit_timeline').value = data.timeline;
                     document.getElementById('edit_timeline_description').value = data.timeline_description;
 
-                    // Set the current logo
-                    document.getElementById('current-logo').src = `/storage/${data.timeline_logo}`;
-
                     // Set the form action URL
-                    document.getElementById('editTimelineForm').action = `/admin/timelines/${timelineId}`;
+                    document.getElementById('editTimelineForm').action = `/timelines/${timelineId}`;
 
                     // Show the modal
                     document.getElementById('editTimelineModal').classList.remove('hidden');
@@ -282,48 +234,6 @@
         function closeEditModal() {
             document.getElementById('editTimelineModal').classList.add('hidden');
         }
-
-        // Preview image before upload - Add form
-        document.getElementById('timeline_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.getElementById('file-name-add');
-            const preview = document.getElementById('logo-preview-add');
-
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
-
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
-
-        // Preview image before upload - Edit form
-        document.getElementById('edit_timeline_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.getElementById('file-name-edit');
-            const preview = document.getElementById('logo-preview-edit');
-
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
-
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
 
         // Close modals when clicking outside
         window.onclick = function(event) {

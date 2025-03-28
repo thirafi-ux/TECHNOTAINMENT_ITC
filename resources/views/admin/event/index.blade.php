@@ -1,7 +1,7 @@
 <x-admin.layout header="Events">
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('events.create') }}"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
             Create
         </a>
     </div>
@@ -26,7 +26,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10" src="{{ Storage::url($event->event_logo) }}" alt="logo">
+                            <img class="h-28" src="{{ Storage::url($event->event_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $event->event_name }}</td>
                         <td class="px-6 py-4">{{ $event->event_year }}</td>

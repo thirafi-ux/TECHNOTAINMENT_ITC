@@ -7,9 +7,7 @@ use App\Models\Timeline;
 use App\Http\Requests\StoreTimelineRequest;
 use App\Http\Requests\UpdateTimelineRequest;
 use App\Http\Resources\CompetitionResource;
-use App\Http\Resources\TimelineResource;
 use App\Models\Competition;
-use Illuminate\Support\Facades\Storage;
 
 class AdminTimelineController extends Controller
 {
@@ -42,12 +40,6 @@ class AdminTimelineController extends Controller
     {
         $validated = $request->validated();
 
-        // Handle file upload
-        if ($request->hasFile('timeline_logo')) {
-            $logoPath = $request->file('timeline_logo')->store('timeline-logos', 'public');
-            $validated['timeline_logo'] = $logoPath;
-        }
-
         Timeline::create($validated);
 
         return redirect()->back()->with('success', 'Timeline added successfully.');
@@ -71,7 +63,7 @@ class AdminTimelineController extends Controller
     public function edit(Timeline $timeline)
     {
         return response()->json([
-            'id' => $timeline->id,
+            'timeline_id' => $timeline->timeline_id,
             'timeline_name' => $timeline->timeline_name,
             'timeline_description' => $timeline->timeline_description,
             'timeline' => $timeline->timeline,
@@ -86,18 +78,6 @@ class AdminTimelineController extends Controller
     {
         $validated = $request->validated();
 
-        // Handle file upload if a new file is provided
-        if ($request->hasFile('timeline_logo')) {
-            // Delete the old image if it exists
-            if ($timeline->timeline_logo && Storage::disk('public')->exists($timeline->timeline_logo)) {
-                Storage::disk('public')->delete($timeline->timeline_logo);
-            }
-
-            // Store the new image
-            $logoPath = $request->file('timeline_logo')->store('timeline-logos', 'public');
-            $validated['timeline_logo'] = $logoPath;
-        }
-
         $timeline->update($validated);
 
         return redirect()->back()->with('success', 'Timeline updated successfully.');
@@ -108,11 +88,6 @@ class AdminTimelineController extends Controller
      */
     public function destroy(Timeline $timeline)
     {
-        // Delete the associated image file if it exists
-        if ($timeline->timeline_logo && Storage::disk('public')->exists($timeline->timeline_logo)) {
-            Storage::disk('public')->delete($timeline->timeline_logo);
-        }
-
         $timeline->delete();
 
         return redirect()->back()->with('success', 'Timeline deleted successfully.');

@@ -23,7 +23,6 @@ class UpdateTimelineRequest extends FormRequest
     {
         return [
             'timeline_name' => 'required|string|max:255',
-            'timeline_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'timeline_description' => 'required|string',
             'timeline' => 'required|date',
         ];
