@@ -84,7 +84,7 @@
                                 @include($item['icon'])
                             </div>
                             <p
-                                class="text-neutral-500 font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === $item['link'] ? 'text-blue-primary' : '' }}">
+                                class="text-neutral-500 font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === $item['link'] ? 'text-blue-primary' : '' }}">
                                 {{ $item['name'] }}</p>
                         </div>
                     </a>

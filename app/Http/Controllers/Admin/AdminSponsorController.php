@@ -10,6 +10,7 @@ use App\Http\Resources\SponsorResource;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreSponsorRequest;
 use App\Http\Requests\UpdateSponsorRequest;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminSponsorController extends Controller
 {
@@ -40,20 +41,35 @@ class AdminSponsorController extends Controller
      */
     public function store(StoreSponsorRequest $request)
     {
-        // Validate the request
-        $validated = $request->validated();
-
-        // Handle file upload
-        if($request->hasFile('sponsor_logo')) {
-            $logoPath = $request->file('sponsor_logo')->store('sponsor-logos', 'public');
-            $validated['sponsor_logo'] = $logoPath;
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload
+            if($request->hasFile('sponsor_logo')) {
+                $logoPath = $request->file('sponsor_logo')->store('sponsor-logos', 'public');
+                $validated['sponsor_logo'] = $logoPath;
+            }
+            // Create the event
+            Sponsor::create($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Sponsor created successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('sponsors.index')
+                ->with('success', 'Sponsor created successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error creating sponsor: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to create sponsor. Please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->route('sponsors.index')
+                ->with('error', 'Failed to create sponsor. Please try again.' . $e->getMessage());
         }
-        // Create the event
-        Sponsor::create($validated);
-
-        // Redirect with success message
-        return redirect()->route('sponsors.index')
-            ->with('success', 'Sponsor created successfully.');
     }
 
     /**
@@ -84,23 +100,42 @@ class AdminSponsorController extends Controller
      */
     public function update(UpdateSponsorRequest $request, Sponsor $sponsor)
     {
-        $validated = $request->validated();
-
-        if($request->hasFile('sponsor_logo')) {
-            if($sponsor->sponsor_logo && Storage::disk('public')->exists($sponsor->sponsor_logo)) {
-                Storage::disk('public')->delete($sponsor->sponsor_logo);
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload
+            if($request->hasFile('sponsor_logo')) {
+                if($sponsor->sponsor_logo && Storage::disk('public')->exists($sponsor->sponsor_logo)) {
+                    Storage::disk('public')->delete($sponsor->sponsor_logo);
+                }
+    
+                $logoPath = $request->file('sponsor_logo')->store('sponsor-logos', 'public');
+                $validated['sponsor_logo'] = $logoPath;
+            } else {
+                unset($validated['sponsor_logo']);
             }
-
-            $logoPath = $request->file('sponsor_logo')->store('sponsor-logos', 'public');
-            $validated['sponsor_logo'] = $logoPath;
-        } else {
-            unset($validated['sponsor_logo']);
+    
+            // Update the sponsor
+            $sponsor->update($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Sponsor Updated Successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('sponsors.index')
+                ->with('success', 'Sponsor Updated Successfully');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating sponsor: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->route('sponsors.index')
+                ->with('error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
         }
-
-        $sponsor->update($validated);
-
-        return redirect()->route('sponsors.index')
-            ->with('success', 'Sponsor Updated Successfully');
     }
 
     /**
@@ -117,6 +152,9 @@ class AdminSponsorController extends Controller
             // Delete the sponsor
             $sponsor->delete();
 
+            // Sweet alert
+            Alert::success('Success', 'Sponsor deleted successfully.');
+
             // Redirect with success message
             return redirect()->route('sponsors.index')
                 ->with('success', 'Sponsor deleted successfully.');
@@ -124,9 +162,12 @@ class AdminSponsorController extends Controller
             // Log the error
             Log::error('Error deleting sponsor: ' . $e->getMessage());
 
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete sponsor. Please try again.' . $e->getMessage());
+
             // Redirect with error message
             return redirect()->route('sponsors.index')
-                ->with('error', 'Failed to delete sponsor. Please try again.');
+                ->with('error', 'Failed to delete sponsor. Please try again.' . $e->getMessage());
         }
     }
 }
