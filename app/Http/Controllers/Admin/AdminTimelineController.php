@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Timeline;
-use App\Http\Requests\StoreTimelineRequest;
-use App\Http\Requests\UpdateTimelineRequest;
-use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
+use App\Http\Controllers\Controller;
+use RealRashid\SweetAlert\Facades\Alert;
+use App\Http\Requests\StoreTimelineRequest;
+use App\Http\Resources\CompetitionResource;
+use App\Http\Requests\UpdateTimelineRequest;
 
 class AdminTimelineController extends Controller
 {
@@ -38,11 +39,24 @@ class AdminTimelineController extends Controller
      */
     public function store(StoreTimelineRequest $request)
     {
-        $validated = $request->validated();
-
-        Timeline::create($validated);
-
-        return redirect()->back()->with('success', 'Timeline added successfully.');
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Create the timeline
+            Timeline::create($validated);
+    
+            // Sweet alert
+            Alert::success('Success' , 'Timeline added successfully.');
+    
+            // Log the success
+            return redirect()->back()->with('success', 'Timeline added successfully.');
+        } catch (\Exception $e) {
+            // Sweet alert
+            Alert::error('Error', 'Error adding timeline: ' . $e->getMessage());
+            // Log the error
+            return redirect()->back()->with('error', 'Error adding timeline: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -76,11 +90,24 @@ class AdminTimelineController extends Controller
      */
     public function update(UpdateTimelineRequest $request, Timeline $timeline)
     {
-        $validated = $request->validated();
-
-        $timeline->update($validated);
-
-        return redirect()->back()->with('success', 'Timeline updated successfully.');
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Update the timeline
+            $timeline->update($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Timeline updated successfully.');
+    
+            // Log the success
+            return redirect()->back()->with('success', 'Timeline updated successfully.');
+        } catch (\Exception $e) {
+            // Sweet alert
+            Alert::error('Error', 'Error updating timeline: ' . $e->getMessage());
+            // Log the error
+            return redirect()->back()->with('error', 'Error updating timeline: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -88,8 +115,20 @@ class AdminTimelineController extends Controller
      */
     public function destroy(Timeline $timeline)
     {
-        $timeline->delete();
-
-        return redirect()->back()->with('success', 'Timeline deleted successfully.');
+        try {
+            // Delete the timeline
+            $timeline->delete();
+    
+            // Sweet alert
+            Alert::success('Success' , 'Timeline deleted successfully.');
+    
+            // Log the success
+            return redirect()->back()->with('success', 'Timeline deleted successfully.');
+        } catch (\Exception $e) {
+            // Sweet alert
+            Alert::error('Error', 'Error deleting timeline: ' . $e->getMessage());
+            // Log the error
+            return redirect()->back()->with('error', 'Error deleting timeline: ' . $e->getMessage());
+        }
     }
 }

@@ -51,7 +51,7 @@
                                     </svg>
                                     Edit
                                 </a>
-                                <form id="deleteButton" action="{{ route('events.destroy', $event->event_id) }}" method="POST"
+                                <form action="{{ route('events.destroy', $event->event_id) }}" method="POST"
                                     class="inline">
                                     @csrf
                                     @method('DELETE')
@@ -119,6 +119,14 @@
 
         function closeDeleteModal() {
             document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const deleteModal = document.getElementById('deleteModal');
+            if (event.target === deleteModal) {
+                closeDeleteModal();
+            }
         }
     </script>
 </x-admin.layout>
