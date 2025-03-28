@@ -22,7 +22,10 @@ class StoreTimelineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'timeline_name' => 'required|string|max:255',
+            'timeline_description' => 'required|string',
+            'timeline' => 'required|date',
+            'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }
 }

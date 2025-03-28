@@ -38,20 +38,22 @@ class AdminTimelineController extends Controller
      */
     public function store(StoreTimelineRequest $request)
     {
-        //
+        $validated = $request->validated();
+
+        Timeline::create($validated);
+
+        return redirect()->back()->with('success', 'Timeline added successfully.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Competition $competition)
+    public function show(Competition $competition, $competition_id)
     {
-        $competition->with('timelines');
-
-        $competition->with('event');
+        $competition = Competition::find($competition_id);
 
         return view('admin.timeline.show', [
-            'competition' => new CompetitionResource($competition)
+            'competition' => new CompetitionResource($competition),
         ]);
     }
 
@@ -60,7 +62,13 @@ class AdminTimelineController extends Controller
      */
     public function edit(Timeline $timeline)
     {
-        //
+        return response()->json([
+            'timeline_id' => $timeline->timeline_id,
+            'timeline_name' => $timeline->timeline_name,
+            'timeline_description' => $timeline->timeline_description,
+            'timeline' => $timeline->timeline,
+            'timeline_logo' => $timeline->timeline_logo,
+        ]);
     }
 
     /**
@@ -68,7 +76,11 @@ class AdminTimelineController extends Controller
      */
     public function update(UpdateTimelineRequest $request, Timeline $timeline)
     {
-        //
+        $validated = $request->validated();
+
+        $timeline->update($validated);
+
+        return redirect()->back()->with('success', 'Timeline updated successfully.');
     }
 
     /**
@@ -76,6 +88,8 @@ class AdminTimelineController extends Controller
      */
     public function destroy(Timeline $timeline)
     {
-        //
+        $timeline->delete();
+
+        return redirect()->back()->with('success', 'Timeline deleted successfully.');
     }
 }

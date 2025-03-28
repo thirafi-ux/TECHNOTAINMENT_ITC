@@ -12,6 +12,7 @@ class Competition extends Model
     /** @use HasFactory<\Database\Factories\CompetitionFactory> */
     use HasFactory;
 
+    protected $table = 'competitions';
     protected $primaryKey = 'competition_id';
 
     protected $fillable = [
@@ -25,18 +26,20 @@ class Competition extends Model
         'event_id',
     ];
 
+    protected $with = ['event', 'achievements', 'timelines'];
+
     public function event(): BelongsTo
     {
-        return $this->belongsTo(Event::class);
+        return $this->belongsTo(Event::class, 'event_id', 'event_id');
     }
 
     public function achievements(): HasMany
     {
-        return $this->hasMany(Achievement::class);
+        return $this->hasMany(Achievement::class, 'competition_id', 'competition_id');
     }
 
     public function timelines(): HasMany
     {
-        return $this->hasMany(Timeline::class);
+        return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
     }
 }

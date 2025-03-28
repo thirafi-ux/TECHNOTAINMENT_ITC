@@ -1,4 +1,10 @@
+<<<<<<< HEAD
+{{-- {{ dd($competitions) }} --}}
+
+<x-admin.layout header="Competition">
+=======
 <x-admin.layout header="Competitions">
+>>>>>>> 13f6600fb5adc836b32a46e4b8981d114e9d373f
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('competitions.create') }}"
             class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">

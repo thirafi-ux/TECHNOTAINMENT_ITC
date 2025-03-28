@@ -13,6 +13,6 @@ class Achievement extends Model
 
     public function competition(): BelongsTo
     {
-        return $this->belongsTo(Competition::class);
+        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
     }
 }

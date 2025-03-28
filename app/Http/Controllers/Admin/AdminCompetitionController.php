@@ -149,7 +149,7 @@ class AdminCompetitionController extends Controller
 
             // Delete the competition
             $competition->delete();
-            
+
             // Sweet alert
             Alert::success('Success', 'Competition deleted successfully.');
 

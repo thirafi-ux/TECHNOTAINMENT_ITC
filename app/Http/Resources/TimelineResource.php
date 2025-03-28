@@ -14,6 +14,13 @@ class TimelineResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'timeline_id' => $this->timeline_id,
+            'timeline_name' => $this->timeline_name,
+            'timeline_logo' => $this->timeline_logo,
+            'timeline_description' => $this->timeline_description,
+            'timeline' => $this->timeline,
+            'competition' => new CompetitionResource($this->competition),
+        ];
     }
 }
