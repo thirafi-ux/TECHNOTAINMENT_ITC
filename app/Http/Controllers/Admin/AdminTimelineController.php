@@ -50,7 +50,7 @@ class AdminTimelineController extends Controller
      */
     public function show(Competition $competition, $competition_id)
     {
-        $competition = Competition::find($competition_id);
+        $competition = Competition::with(['timelines', 'event'])->find($competition_id);
 
         return view('admin.timeline.show', [
             'competition' => new CompetitionResource($competition),
