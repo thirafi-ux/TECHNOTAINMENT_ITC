@@ -4,20 +4,30 @@
             @csrf
             @method('PUT')
 
-            <!-- competition Name -->
+            <!-- Media Partner Name -->
             <div>
                 <label for="media_partner_name" class="block text-sm font-medium text-gray-700">Media Partner Name</label>
                 <input type="text" name="media_partner_name" id="media_partner_name" value="{{ $media_partner->media_partner_name }}"
                     class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    >
+                    required>
                 @error('media_partner_name')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
-            <!-- competition Logo -->
+            <!-- Media Partner Logo -->
             <div>
                 <label for="media_partner_logo" class="block text-sm font-medium text-gray-700">Media Partner Logo</label>
+
+                <!-- Current Image Preview -->
+                @if ($media_partner->media_partner_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($media_partner->media_partner_logo) }}"
+                            class="h-32 w-auto object-contain border rounded-md" alt="{{ $media_partner->media_partner_logo }} logo">
+                    </div>
+                @endif
+
                 <div class="mt-1 flex items-center">
                     <label
                         class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">

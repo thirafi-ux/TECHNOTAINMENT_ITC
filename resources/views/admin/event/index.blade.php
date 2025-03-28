@@ -1,7 +1,15 @@
 <x-admin.layout header="Events">
-    <div class="flex items-center justify-end mb-5">
+    <div class="flex items-center justify-between mb-5">
+        <p>
+            <span class="bg-green-600 py-2 px-4 font-semibold rounded text-white">success</span>
+            @if(session('success'))
+                <span class="bg-green-600 p-2 rounded text-white">{{ session('success') }}</span>
+            @else
+                <span class="text-red-600">{{ session('error') }}</span>
+            @endif
+        </p>
         <a href="{{ route('events.create') }}"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
             Create
         </a>
     </div>
@@ -26,7 +34,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10" src="{{ Storage::url($event->event_logo) }}" alt="logo">
+                            <img class="h-28" src="{{ Storage::url($event->event_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $event->event_name }}</td>
                         <td class="px-6 py-4">{{ $event->event_year }}</td>

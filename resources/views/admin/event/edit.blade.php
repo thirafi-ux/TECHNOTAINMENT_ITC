@@ -10,7 +10,7 @@
                 <label for="event_name" class="block text-sm font-medium text-gray-700">Event Name</label>
                 <input type="text" name="event_name" id="event_name"
                     value="{{ old('event_name', $event->event_name) }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>
                 @error('event_name')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -54,7 +54,7 @@
                 <label for="event_about" class="block text-sm font-medium text-gray-700">Event About</label>
                 <input type="text" name="event_about" id="event_about"
                     value="{{ old('event_about', $event->event_about) }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>
                 @error('event_about')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -66,7 +66,7 @@
                 <label for="event_description" class="block text-sm font-medium text-gray-700">Event
                     Description</label>
                 <textarea name="event_description" id="event_description" rows="4"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>{{ old('event_description', $event->event_description) }}</textarea>
                 @error('event_description')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -78,7 +78,7 @@
                 <label for="event_year" class="block text-sm font-medium text-gray-700">Event Year</label>
                 <input type="text" name="event_year" id="event_year"
                     value="{{ old('event_year', $event->event_year) }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>
                 @error('event_year')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -89,7 +89,7 @@
             <div>
                 <label for="event_status" class="block text-sm font-medium text-gray-700">Event Status</label>
                 <select name="event_status" id="event_status"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     <option value="nonactive"
                         {{ old('event_status', $event->event_status) == 'nonactive' ? 'selected' : '' }}>
                         Non-Active</option>
