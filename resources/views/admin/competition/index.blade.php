@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-{{-- {{ dd($competitions) }} --}}
-
-<x-admin.layout header="Competition">
-=======
 <x-admin.layout header="Competitions">
->>>>>>> 13f6600fb5adc836b32a46e4b8981d114e9d373f
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('competitions.create') }}"
             class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
@@ -57,13 +51,14 @@
                                     </svg>
                                     Edit
                                 </a>
-                                <form action="{{ route('competitions.destroy', $competition->competition_id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this competition?')"
+                                <form action="{{ route('competitions.destroy', $competition->competition_id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this competition?')"
                                     class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
-                                        class="inline-flex items-center rounded bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-700/10 hover:bg-red-100"
-                                        >
+                                        class="inline-flex items-center rounded bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-700/10 hover:bg-red-100">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">
                                             <path stroke-linecap="round" stroke-linejoin="round"
