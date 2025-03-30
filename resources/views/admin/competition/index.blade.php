@@ -132,6 +132,8 @@
 
             // Redirect to the filtered URL
             window.location.href = `${url.pathname}?${params.toString()}`;
+        }
+    </script>
     <!-- Delete Competition Modal -->
     <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
