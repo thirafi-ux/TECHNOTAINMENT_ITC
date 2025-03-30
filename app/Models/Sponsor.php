@@ -11,13 +11,14 @@ class Sponsor extends Model
     /** @use HasFactory<\Database\Factories\SponsorFactory> */
     use HasFactory;
 
+    protected $table = 'sponsors';
+    protected $primaryKey = 'sponsor_id';
     protected $fillable = [
         'sponsor_name',
         'sponsor_logo',
         'event_id'
     ];
 
-    protected $primaryKey = 'sponsor_id';
 
     public function event(): BelongsTo
     {

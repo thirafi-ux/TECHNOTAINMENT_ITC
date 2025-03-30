@@ -11,13 +11,15 @@ class MediaPartner extends Model
     /** @use HasFactory<\Database\Factories\MediaPartnerFactory> */
     use HasFactory;
 
+    protected $table = 'media_partners';
+    protected $primaryKey = 'media_partner_id';
+
     protected $fillable = [
         'media_partner_name',
         'media_partner_logo',
         'event_id'
     ];
 
-    protected $primaryKey = 'media_partner_id';
 
     public function event(): BelongsTo
     {

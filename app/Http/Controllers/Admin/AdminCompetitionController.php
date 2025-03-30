@@ -23,7 +23,7 @@ class AdminCompetitionController extends Controller
     {
         $query = Competition::query();
 
-        $competitions = $query->paginate(10)->onEachSide(1);
+        $competitions = $query->filter(request(['search', 'event', 'status', 'type']))->paginate(10)->onEachSide(1);
 
         return view('admin.competition.index', [
             'competitions' => CompetitionResource::collection($competitions)

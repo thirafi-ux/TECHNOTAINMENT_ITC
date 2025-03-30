@@ -20,14 +20,26 @@ class AdminAchievementController extends Controller
      */
     public function index()
     {
-        $achievements = Achievement::query();
-        $competitions = Competition::query();
+        $query = Competition::query();
 
-        $achievements = $achievements->paginate(10)->onEachSide(1);
-        $competitions = $competitions->with('achievements')->paginate(10)->onEachSide(1);
+        if (request('search')) {
+            $query
+                ->where(
+                    'competition_name',
+                    'like',
+                    '%' . request('search') . '%'
+                )
+                ->orWhereRelation(
+                    'achievements',
+                    'achievement_price',
+                    'like',
+                    '%' . request('search') . '%'
+                );
+        }
+
+        $competitions = $query->with('achievements')->paginate(10)->onEachSide(1);
 
         return view('admin.achievement.index', [
-            'achievements' => AchievementResource::collection($achievements),
             'competitions' => CompetitionResource::collection($competitions)
         ]);
     }

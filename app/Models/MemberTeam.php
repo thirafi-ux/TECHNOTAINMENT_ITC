@@ -11,6 +11,9 @@ class MemberTeam extends Model
     /** @use HasFactory<\Database\Factories\MemberTeamFactory> */
     use HasFactory;
 
+    protected $table = 'member_teams';
+    protected $primaryKey = 'member_team_id';
+
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'team_id', 'team_id');

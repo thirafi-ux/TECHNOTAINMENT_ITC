@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Team;
 use App\Http\Requests\StoreTeamRequest;
 use App\Http\Requests\UpdateTeamRequest;
+use App\Http\Resources\TeamResource;
 
 class AdminTeamController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminTeamController extends Controller
      */
     public function index()
     {
-        return view('admin.team.index');
+        $query = Team::query();
+
+        $teams = $query->with(['competition'])->paginate(10)->onEachSide(1);
+
+        return view('admin.team.index', [
+            'teams' => TeamResource::collection($teams)
+        ]);
     }
 
     /**
