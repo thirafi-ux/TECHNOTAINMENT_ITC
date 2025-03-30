@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
+use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Resources\MediaPartnerResource;
 use App\Http\Requests\StoreMediaPartnerRequest;
 use App\Http\Requests\UpdateMediaPartnerRequest;
@@ -41,21 +42,36 @@ class AdminMediaPartnerController extends Controller
      */
     public function store(StoreMediaPartnerRequest $request)
     {
-        // Validate the request
-        $validated = $request->validated();
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload
+            if($request->hasFile('media_partner_logo')) {
+                $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
+                $validated['media_partner_logo'] = $logoPath;
+            }
+    
+            // Create the event
+            MediaPartner::create($validated);
 
-        // Handle file upload
-        if($request->hasFile('media_partner_logo')) {
-            $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
-            $validated['media_partner_logo'] = $logoPath;
+            // Sweet alert
+            Alert::success('Success', 'Media Partner created successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('media-partners.index')
+                ->with('success', 'Media Partner created successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error creating media partner: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to create media partner. Please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->route('media-partners.index')
+                ->with('error', 'Failed to create media partner. Please try again.' . $e->getMessage());
         }
-
-        // Create the event
-        MediaPartner::create($validated);
-
-        // Redirect with success message
-        return redirect()->route('media-partners.index')
-            ->with('success', 'Media Partner created successfully.');
     }
 
     /**
@@ -86,23 +102,42 @@ class AdminMediaPartnerController extends Controller
      */
     public function update(UpdateMediaPartnerRequest $request, MediaPartner $mediaPartner)
     {
-        $validated = $request->validated();
-
-        if($request->hasFile('media_partner_logo')) {
-            if($mediaPartner->media_partner_logo && Storage::disk('public')->exists($mediaPartner->media_partner_logo)) {
-                Storage::disk('public')->delete($mediaPartner->media_partner_logo);
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload
+            if($request->hasFile('media_partner_logo')) {
+                if($mediaPartner->media_partner_logo && Storage::disk('public')->exists($mediaPartner->media_partner_logo)) {
+                    Storage::disk('public')->delete($mediaPartner->media_partner_logo);
+                }
+    
+                $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
+                $validated['media_partner_logo'] = $logoPath;
+            } else {
+                unset($validated['media_partner_logo']);
             }
-
-            $logoPath = $request->file('media_partner_logo')->store('media-partner-logos', 'public');
-            $validated['media_partner_logo'] = $logoPath;
-        } else {
-            unset($validated['media_partner_logo']);
+    
+            // Update the event
+            $mediaPartner->update($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Media Partner Updated Successfully.');
+    
+            // Redirect with success message
+            return redirect()->route('media-partners.index')
+                ->with('success', 'Media Partner Updated Successfully');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating media partner: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Failed to update media partner. Please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->route('media-partners.index')
+                ->with('error', 'Failed to update media partner. Please try again.' . $e->getMessage());
         }
-
-        $mediaPartner->update($validated);
-
-        return redirect()->route('media-partners.index')
-            ->with('success', 'Media Partner Updated Successfully');
     }
 
     /**
@@ -119,6 +154,9 @@ class AdminMediaPartnerController extends Controller
             // Delete the sponsor
             $mediaPartner->delete();
 
+            // Sweet alert
+            Alert::success('Success', 'Media Partner deleted successfully.');
+
             // Redirect with success message
             return redirect()->route('media-partners.index')
                 ->with('success', 'Media Partner deleted successfully.');
@@ -126,9 +164,12 @@ class AdminMediaPartnerController extends Controller
             // Log the error
             Log::error('Error deleting media partner: ' . $e->getMessage());
 
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete media partner. Please try again.' . $e->getMessage());
+
             // Redirect with error message
             return redirect()->route('media-partners.index')
-                ->with('error', 'Failed to delete media partner. Please try again.');
+                ->with('error', 'Failed to delete media partner. Please try again.' . $e->getMessage());
         }
     }
 }

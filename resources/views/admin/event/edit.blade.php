@@ -26,7 +26,7 @@
                     <div class="mt-2 mb-3">
                         <p class="text-sm text-gray-500 mb-1">Current Image:</p>
                         <img src="{{ Storage::url($event->event_logo) }}"
-                            class="h-32 w-auto object-contain border rounded-md" alt="{{ $event->event_name }} logo">
+                            class="h-32 w-auto object-contain rounded-md" alt="{{ $event->event_name }} logo">
                     </div>
                 @endif
 

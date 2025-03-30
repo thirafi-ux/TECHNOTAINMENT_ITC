@@ -76,9 +76,10 @@ class AdminCompetitionController extends Controller
             Log::error('Error creating competition: ' . $e->getMessage());
 
             // Sweet alert
-            Alert::error('Error', 'Failed to create competition. Please try again.');
+            Alert::error('Error', 'Failed to create competition. Please try again.'. $e->getMessage());
 
-            return redirect()->route('competitions.create');
+            return redirect()->route('competitions.create')
+                ->with('error', 'Failed to create competition. Please try again. ' . $e->getMessage());
         }
     }
 

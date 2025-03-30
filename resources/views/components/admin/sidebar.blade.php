@@ -79,12 +79,12 @@
                 @foreach ($menu as $item)
                     <a href="{{ $item['link'] }}"
                         class="block hover:translate-x-2 duration-200 rounded-md relative {{ request()->url() === $item['link'] ? 'bg-blue-quinary after:absolute after:rounded-lg after:-right-5 after:top-0 after:bg-blue-tertiary after:w-1 after:h-10 after:hover:-translate-x-2 after:transition-all duration-300' : '' }}">
-                        <div class="flex gap-2 items-center w-40">
+                        <div class="flex gap-2 items-center w-40 md:w-14 md:group-hover:w-40">
                             <div class="p-2 rounded-md">
                                 @include($item['icon'])
                             </div>
                             <p
-                                class="text-neutral-500 font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === $item['link'] ? 'text-blue-primary' : '' }}">
+                                class="text-neutral-500 font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === $item['link'] ? 'text-blue-primary' : '' }}">
                                 {{ $item['name'] }}</p>
                         </div>
                     </a>

@@ -58,24 +58,33 @@ class AdminAchievementController extends Controller
     public function store(StoreAchievementRequest $request)
     {
         try {
+            // Validate the request
             $validated = $request->validated();
 
+            // Handle file upload
             if ($request->hasFile('achievement_logo')) {
                 $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
                 $validated['achievement_logo'] = $logoPath;
             }
 
+            // Create the achievement
             Achievement::create($validated);
 
+            // Sweet alert
+            Alert::success('Success', 'Achievement created successfully.');
+
+            // Redirect with success message
             return redirect()->back()->with('success', 'Achievement created successfully.');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error creating achievement: ' . $e->getMessage());
 
-            Alert::error('Error', 'Failed to create achievement. Please try again.' . $e->getMessage());
+            // Sweet alert
+            Alert::error('Error', 'Failed to create achievement. Please try again.');
 
+            // Redirect with error message
             return redirect()->back()
-                ->with('error', 'Failed to create achievement. Please try again.' . $e->getMessage());
+                ->with('error', 'Failed to create achievement. Please try again.');
         }
     }
 
@@ -109,27 +118,44 @@ class AdminAchievementController extends Controller
      */
     public function update(UpdateAchievementRequest $request, Achievement $achievement)
     {
-
-        $validated = $request->validated();
-
-        // Handle file upload if a new file is provided
-        if ($request->hasFile('achievement_logo')) {
-            // Delete the old image if it exists
-            if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
-                Storage::disk('public')->delete($achievement->achievement_logo);
+        try {
+            // Validate the request
+            $validated = $request->validated();
+    
+            // Handle file upload if a new file is provided
+            if ($request->hasFile('achievement_logo')) {
+                // Delete the old image if it exists
+                if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
+                    Storage::disk('public')->delete($achievement->achievement_logo);
+                }
+    
+                // Store the new image
+                $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
+                $validated['achievement_logo'] = $logoPath;
+            } else {
+                unset($validated['achievement_logo']);
             }
-
-            // Store the new image
-            $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
-            $validated['achievement_logo'] = $logoPath;
-        } else {
-            unset($validated['achievement_logo']);
+    
+            // Update the achievement
+            $achievement->update($validated);
+    
+            // Sweet alert
+            Alert::success('Success', 'Achievement updated successfully.');
+    
+            // Redirect with success message
+            return redirect()->back()
+                ->with('success', 'Achievement updated successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating achievement: ' . $e->getMessage());
+    
+            // Sweet alert
+            Alert::error('Error', 'Error updating achievement, please try again.' . $e->getMessage());
+    
+            // Redirect with error message
+            return redirect()->back()
+                ->with('error', 'Error updating achievement, please try again.' . $e->getMessage());
         }
-
-        $achievement->update($validated);
-
-        return redirect()->route('achievements.show')
-            ->with('success', 'Achievement updated successfully.');
     }
 
     /**
@@ -137,13 +163,27 @@ class AdminAchievementController extends Controller
      */
     public function destroy(Achievement $achievement)
     {
-        // Delete the associated image file if it exists
-        if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
-            Storage::disk('public')->delete($achievement->achievement_logo);
+        try {
+            // Delete the associated image file if it exists
+            if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
+                Storage::disk('public')->delete($achievement->achievement_logo);
+            }
+    
+            // Delete the achievement
+            $achievement->delete();
+    
+            // Sweet alert
+            Alert::success('Success', 'Achievement deleted successfully.');
+            // Redirect back with a success message
+            return redirect()->back()->with('success', 'Achievement deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting achievement: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Error deleting achievement, please try again.');
+            // Redirect back with an error message
+            return redirect()->back()->with('error', 'Error deleting achievement, please try again.');
         }
-
-        $achievement->delete();
-
-        return redirect()->back()->with('success', 'Achievement deleted successfully.');
     }
 }

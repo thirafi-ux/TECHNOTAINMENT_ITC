@@ -10,7 +10,7 @@
                 <label for="competition_name" class="block text-sm font-medium text-gray-700">Competition Name</label>
                 <input type="text" name="competition_name" id="competition_name"
                     value="{{ old('competition_name', $competition->competition_name) }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>
                 @error('competition_name')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -22,7 +22,7 @@
                 <div class="mt-2 mb-3">
                     <p class="text-sm text-gray-500 mb-1">Current Image:</p>
                     <img src="{{ Storage::url($competition->competition_logo) }}"
-                        class="h-32 w-auto object-contain border rounded-md"
+                        class="h-32 w-auto object-contain rounded-md"
                         alt="{{ $competition->competition_name }} logo">
                 </div>
             @endif
@@ -55,7 +55,7 @@
                     Description</label>
                 <input type="text" name="competition_description" id="competition_description"
                     value="{{ old('competition_description', $competition->competition_description) }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>
                 @error('competition_description')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -67,7 +67,7 @@
                 <label for="competition_information" class="block text-sm font-medium text-gray-700">Competition
                     Information</label>
                 <textarea name="competition_information" id="competition_information" rows="4"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     required>{{ old('competition_information', $competition->competition_information) }}</textarea>
                 @error('competition_information')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -79,7 +79,7 @@
                 <label for="competition_status" class="block text-sm font-medium text-gray-700">Competition
                     Status</label>
                 <select name="competition_status" id="competition_status"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     <option value="nonactive"
                         {{ old('competition_status', $competition->competition_status) == 'nonactive' ? 'selected' : '' }}>
                         Non-Active</option>
@@ -97,7 +97,7 @@
             <div>
                 <label for="competition_type" class="block text-sm font-medium text-gray-700">Competition Type</label>
                 <select name="competition_type" id="competition_type"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     <option value="Non-E-Sports" {{ old('competition_type', $competition->competition_type) == 'E-Sport' ? 'selected' : '' }}>
                         Non-E-Sport</option>
                     <option value="E-Sports" {{ old('competition_type', $competition->competition_type) == 'E-Sport' ? 'selected' : '' }}>E-Sport
@@ -112,7 +112,7 @@
             <div>
                 <label for="event_id" class="block text-sm font-medium text-gray-700">Event Name</label>
                 <select name="event_id" id="event_id"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     @foreach ($events as $event)
                         <option :selected="old('event_id', $competition->event_id) == $event->event_id" value="{{ $event->event_id }}">{{ $event->event_name }}</option>
                     @endforeach

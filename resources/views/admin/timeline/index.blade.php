@@ -1,5 +1,3 @@
-{{-- {{ dd($competitions) }} --}}
-
 <x-admin.layout header="Timeline">
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
@@ -39,9 +37,9 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
-                                <a class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                                <a class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
                                     href="{{ route('timelines.show', $competition->competition_id) }}">
-                                    detail
+                                    Detail
                                 </a>
                             </div>
                         </td>

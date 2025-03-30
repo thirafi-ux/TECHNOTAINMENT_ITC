@@ -1,19 +1,5 @@
-{{-- {{ dd($competition) }} --}}
-
 <x-admin.layout header="Timeline Detail">
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <!-- Success/Error Messages -->
-        @if(session('success'))
-            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
-                <p>{{ session('success') }}</p>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
-                <p>{{ session('error') }}</p>
-            </div>
-        @endif
 
         <!-- Competition Info -->
         <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
@@ -65,11 +51,11 @@
 
                                 <form action="{{ route('timelines.destroy', $timeline->timeline_id) }}"
                                       method="POST"
-                                      class="inline-block"
-                                      onsubmit="return confirm('Are you sure you want to delete this timeline? This action cannot be undone.');">
+                                      class="inline-block">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
+                                            onclick="event.preventDefault(); alertDeleteModal({{ $timeline->timeline_id }})"
                                             class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -119,21 +105,21 @@
                 <div class="mb-4">
                     <label for="timeline_name" class="block text-sm font-medium text-gray-700">Timeline Name</label>
                     <input type="text" name="timeline_name" id="timeline_name"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                           class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
                 </div>
 
                 <div class="mb-4">
                     <label for="timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
                     <input type="date" name="timeline" id="timeline"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                           class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
                 </div>
 
                 <div class="mb-4">
                     <label for="timeline_description" class="block text-sm font-medium text-gray-700">Description</label>
                     <textarea name="timeline_description" id="timeline_description" rows="3"
-                              class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                              class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                               required></textarea>
                 </div>
 
@@ -165,21 +151,21 @@
                 <div class="mb-4">
                     <label for="edit_timeline_name" class="block text-sm font-medium text-gray-700">Timeline Name</label>
                     <input type="text" name="timeline_name" id="edit_timeline_name"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                           class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
                 </div>
 
                 <div class="mb-4">
                     <label for="edit_timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
                     <input type="date" name="timeline" id="edit_timeline"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                           class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                            required>
                 </div>
 
                 <div class="mb-4">
                     <label for="edit_timeline_description" class="block text-sm font-medium text-gray-700">Description</label>
                     <textarea name="timeline_description" id="edit_timeline_description" rows="3"
-                              class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                              class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                               required></textarea>
                 </div>
 
@@ -198,6 +184,31 @@
         </div>
     </div>
 
+    <!-- Delete Timeline Modal -->
+    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600">
+                <h3 class="text-lg font-medium text-white">Delete Timeline</h3>
+            </div>
+            <div id="deleteTimelineForm" class="p-6">
+                <p class="text-gray-500">Are you sure you want to delete this timeline? This action cannot be undone.</p>
+                <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button"
+                            onclick="closeDeleteModal()"
+                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Cancel
+                    </button>
+                    <button type="submit"
+                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Delete Timeline
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Add Timeline Modal Functions
         function openAddModal() {
@@ -206,6 +217,15 @@
 
         function closeAddModal() {
             document.getElementById('addTimelineModal').classList.add('hidden');
+        }
+
+        function alertDeleteModal(timelineId) {
+            document.getElementById('deleteModal').classList.remove('hidden');
+            document.getElementById('deleteForm').action = "/timelines/" + timelineId;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
         }
 
         // Edit Timeline Modal Functions
@@ -239,6 +259,7 @@
         window.onclick = function(event) {
             const addModal = document.getElementById('addTimelineModal');
             const editModal = document.getElementById('editTimelineModal');
+            const deleteModal = document.getElementById('deleteModal');
 
             if (event.target === addModal) {
                 closeAddModal();
@@ -246,6 +267,10 @@
 
             if (event.target === editModal) {
                 closeEditModal();
+            }
+
+            if (event.target === deleteModal) {
+                closeDeleteModal();
             }
         }
     </script>
