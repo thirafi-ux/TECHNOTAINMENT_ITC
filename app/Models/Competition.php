@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,5 +40,39 @@ class Competition extends Model
     public function timelines(): HasMany
     {
         return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
+    }
+
+    /**
+     * Scope a query search
+     */
+    public function scopeFilter(Builder $query, array $filters): void
+    {
+        $query
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $search) =>
+                $query->where('competition_name', 'like', '%' . $search . '%')
+            );
+
+        $query
+            ->when(
+                $filters['event'] ?? false,
+                fn($query, $event) =>
+                $query->whereHas('event', fn($query) => $query->where('event_name', 'like', '%' . $event . '%'))
+            );
+
+        $query
+            ->when(
+                $filters['status'] ?? false,
+                fn($query, $status) =>
+                $query->where('competition_status', $status)
+            );
+
+        $query
+            ->when(
+                $filters['type'] ?? false,
+                fn($query, $type) =>
+                $query->where('competition_type', $type)
+            );
     }
 }

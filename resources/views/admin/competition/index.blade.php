@@ -1,5 +1,27 @@
 <x-admin.layout header="Competitions">
-    <div class="flex items-center justify-end mb-5">
+    <div class="flex items-center justify-end mb-5 space-x-4">
+        <div class="flex items-center space-x-2">
+            <label for="status" class="text-sm font-medium text-gray-700">Status:</label>
+            <select name="status" id="status"
+                class="rounded-md px-2 py-1"
+                onchange="applyFilters()">
+                <option value="">All Status</option>
+                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                <option value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
+            </select>
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <label for="type" class="text-sm font-medium text-gray-700">Type:</label>
+            <select name="type" id="type"
+                class="rounded-md px-2 py-1"
+                onchange="applyFilters()">
+                <option value="">All Types</option>
+                <option value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
+                <option value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
+            </select>
+        </div>
+
         <a href="{{ route('competitions.create') }}"
             class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
             Create
@@ -13,6 +35,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">SLUG</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TYPE</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
@@ -31,6 +54,7 @@
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $competition->slug }}</td>
+                        <td class="px-6 py-4">{{ ucfirst($competition->competition_type) }}</td>
                         <td class="px-6 py-4">
                             <span
                                 class="inline-flex items-center gap-1 rounded-full {{ $competition->competition_status === 'active' ? 'bg-green-50' : 'bg-red-50' }} px-2 py-1 text-xs font-semibold {{ $competition->competition_status === 'active' ? 'text-green-600' : 'text-red-600' }}">
@@ -72,7 +96,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found</td>
+                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No competitions found</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -81,9 +105,33 @@
 
     <!-- Pagination -->
     <div class="mt-4">
-        {{ $competitions->links() }}
+        {{ $competitions->appends(request()->query())->links() }}
     </div>
 
+    <script>
+        function applyFilters() {
+            const status = document.getElementById('status').value;
+            const type = document.getElementById('type').value;
+
+            let url = new URL(window.location.href);
+            let params = new URLSearchParams(url.search);
+
+            // Update or remove status parameter
+            if (status) {
+                params.set('status', status);
+            } else {
+                params.delete('status');
+            }
+
+            // Update or remove type parameter
+            if (type) {
+                params.set('type', type);
+            } else {
+                params.delete('type');
+            }
+
+            // Redirect to the filtered URL
+            window.location.href = `${url.pathname}?${params.toString()}`;
     <!-- Delete Competition Modal -->
     <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">

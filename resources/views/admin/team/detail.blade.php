@@ -1,3 +1,3 @@
-<x-admin.layout header="Timeline">
+<x-admin.layout header="Team Detail">
 
 </x-admin.layout>
