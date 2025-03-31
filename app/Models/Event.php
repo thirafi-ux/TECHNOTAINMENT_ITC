@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,5 +26,15 @@ class Event extends Model
     public function competitions(): HasMany
     {
         return $this->hasMany(Competition::class, 'event_id', 'event_id');
+    }
+
+    public function scopeFilter(Builder $query, array $filters): void
+    {
+        $query
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $search) =>
+                $query->where('event_name', 'like', '%' . $search . '%')
+            );
     }
 }

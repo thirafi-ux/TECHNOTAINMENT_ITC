@@ -19,7 +19,10 @@ class AdminTimelineController extends Controller
     {
         $query = Competition::query();
 
-        $competitions = $query->filter(['search', 'event', 'status', 'type'])->paginate(10)->onEachSide(1);
+        $competitions = $query
+            ->filter(request(['search', 'event', 'status', 'type']))
+            ->paginate(10)
+            ->onEachSide(1);
 
         return view('admin.timeline.index', [
             'competitions' => CompetitionResource::collection($competitions)

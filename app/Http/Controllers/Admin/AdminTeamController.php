@@ -17,7 +17,11 @@ class AdminTeamController extends Controller
     {
         $query = Team::query();
 
-        $teams = $query->with(['competition'])->paginate(10)->onEachSide(1);
+        $teams = $query
+            ->filter(request(['search']))
+            ->with(['competition'])
+            ->paginate(10)
+            ->onEachSide(1);
 
         return view('admin.team.index', [
             'teams' => TeamResource::collection($teams)

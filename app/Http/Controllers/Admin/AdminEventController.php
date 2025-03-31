@@ -20,7 +20,10 @@ class AdminEventController extends Controller
     {
         $query = Event::query();
 
-        $events = $query->paginate(10);
+        $events = $query
+            ->filter(request(['search']))
+            ->paginate(10)
+            ->onEachSide(1);
 
         return view('admin.event.index', [
             'events' => EventResource::collection($events)
@@ -70,7 +73,6 @@ class AdminEventController extends Controller
             return redirect()->route('events.create')
                 ->with('error', 'Failed to create event. Please try again. ' . $e->getMessage());
         }
-
     }
 
     /**
@@ -99,14 +101,14 @@ class AdminEventController extends Controller
         try {
             // Validate the request
             $validated = $request->validated();
-    
+
             // Handle file upload if a new file is provided
             if ($request->hasFile('event_logo')) {
                 // Delete the old image if it exists
                 if ($event->event_logo && Storage::disk('public')->exists($event->event_logo)) {
                     Storage::disk('public')->delete($event->event_logo);
                 }
-    
+
                 // Store the new image
                 $logoPath = $request->file('event_logo')->store('event-logos', 'public');
                 $validated['event_logo'] = $logoPath;
@@ -114,23 +116,23 @@ class AdminEventController extends Controller
                 // If no new file is uploaded, keep the existing one
                 unset($validated['event_logo']);
             }
-    
+
             // Update the event
             $event->update($validated);
-    
+
             // Sweet alert
             Alert::success('Success', 'Event updated successfully.');
-    
+
             // Redirect with success message
             return redirect()->route('events.index')
                 ->with('success', 'Event updated successfully.');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error updating event: ' . $e->getMessage());
-    
+
             // Sweet alert
             Alert::error('Error', 'Failed to update event. Please try again.' . $e->getMessage());
-    
+
             // Redirect with error message
             return redirect()->route('events.index')
                 ->with('error', 'Failed to update event. Please try again. ' . $e->getMessage());
