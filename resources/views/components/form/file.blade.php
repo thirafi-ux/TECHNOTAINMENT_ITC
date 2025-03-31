@@ -9,6 +9,8 @@
     <label for="{{ $id }}" class="block text-sm font-medium text-gray-700">
         {{ $label }}
     </label>
+    {{-- current preview --}}
+    {{ $slot }}
     <div class="mt-1 flex items-center">
         <label
             class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
