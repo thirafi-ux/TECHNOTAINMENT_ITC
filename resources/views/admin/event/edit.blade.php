@@ -6,101 +6,34 @@
             @method('PUT')
 
             <!-- Event Name -->
-            <div>
-                <label for="event_name" class="block text-sm font-medium text-gray-700">Event Name</label>
-                <input type="text" name="event_name" id="event_name"
-                    value="{{ old('event_name', $event->event_name) }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event Name" id="event_name" name="event_name" type="text" :default="$event->event_name" required />
 
             <!-- Event Logo -->
-            <div>
-                <label for="event_logo" class="block text-sm font-medium text-gray-700">Event Logo</label>
-
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file">
                 <!-- Current Image Preview -->
                 @if ($event->event_logo)
                     <div class="mt-2 mb-3">
                         <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                        <img src="{{ Storage::url($event->event_logo) }}"
-                            class="h-32 w-auto object-contain rounded-md" alt="{{ $event->event_name }} logo">
+                        <img src="{{ Storage::url($event->event_logo) }}" class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $event->event_name }} logo">
                     </div>
                 @endif
-
-                <div class="mt-1 flex items-center">
-                    <label
-                        class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                        <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
-                            new file</span>
-                        <input id="event_logo" name="event_logo" type="file" class="sr-only" accept="image/*">
-                    </label>
-                    <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
-                </div>
-                <div class="mt-2">
-                    <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
-                        alt="Logo preview">
-                </div>
-                <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image</p>
-                @error('event_logo')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            </x-form.file>
 
             <!-- Event About -->
-            <div>
-                <label for="event_about" class="block text-sm font-medium text-gray-700">Event About</label>
-                <input type="text" name="event_about" id="event_about"
-                    value="{{ old('event_about', $event->event_about) }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_about')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event About" id="event_about" name="event_about" type="text" :default="$event->event_about" required />
 
             <!-- Event Description -->
-            <div>
-                <label for="event_description" class="block text-sm font-medium text-gray-700">Event
-                    Description</label>
-                <textarea name="event_description" id="event_description" rows="4"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>{{ old('event_description', $event->event_description) }}</textarea>
-                @error('event_description')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.textarea label="Event Description" id="event_description" name="event_description" :default="$event->event_description" required />
 
             <!-- Event Year -->
-            <div>
-                <label for="event_year" class="block text-sm font-medium text-gray-700">Event Year</label>
-                <input type="text" name="event_year" id="event_year"
-                    value="{{ old('event_year', $event->event_year) }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_year')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event Year" id="event_year" name="event_year" type="text" :default="$event->event_year" required />
 
             <!-- Event Status -->
-            <div>
-                <label for="event_status" class="block text-sm font-medium text-gray-700">Event Status</label>
-                <select name="event_status" id="event_status"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <option value="nonactive"
-                        {{ old('event_status', $event->event_status) == 'nonactive' ? 'selected' : '' }}>
-                        Non-Active</option>
-                    <option value="active"
-                        {{ old('event_status', $event->event_status) == 'active' ? 'selected' : '' }}>Active
-                    </option>
-                </select>
-                @error('event_status')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.select label="Event Status" id="event_status" name="event_status" :options="[
+                ['value' => 'nonactive', 'label' => 'Non-Active', 'default' => $event->event_status],
+                ['value' => 'active', 'label' => 'Active', 'default' => $event->event_status],
+            ]" />
 
             <!-- Submit Button -->
             <div class="flex justify-end">
