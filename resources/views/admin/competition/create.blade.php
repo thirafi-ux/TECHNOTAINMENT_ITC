@@ -1,4 +1,4 @@
-<x-admin.layout header="Add Competition">
+<x-adminx.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <form action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
@@ -142,4 +142,4 @@
             }
         });
     </script>
-</x-admin.layout>
+</x-adminx.layout>

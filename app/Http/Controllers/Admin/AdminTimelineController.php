@@ -19,7 +19,7 @@ class AdminTimelineController extends Controller
     {
         $query = Competition::query();
 
-        $competitions = $query->paginate(10)->onEachSide(1);
+        $competitions = $query->filter(['search', 'event', 'status', 'type'])->paginate(10)->onEachSide(1);
 
         return view('admin.timeline.index', [
             'competitions' => CompetitionResource::collection($competitions)
@@ -42,13 +42,13 @@ class AdminTimelineController extends Controller
         try {
             // Validate the request
             $validated = $request->validated();
-    
+
             // Create the timeline
             Timeline::create($validated);
-    
+
             // Sweet alert
-            Alert::success('Success' , 'Timeline added successfully.');
-    
+            Alert::success('Success', 'Timeline added successfully.');
+
             // Log the success
             return redirect()->back()->with('success', 'Timeline added successfully.');
         } catch (\Exception $e) {
@@ -93,13 +93,13 @@ class AdminTimelineController extends Controller
         try {
             // Validate the request
             $validated = $request->validated();
-    
+
             // Update the timeline
             $timeline->update($validated);
-    
+
             // Sweet alert
             Alert::success('Success', 'Timeline updated successfully.');
-    
+
             // Log the success
             return redirect()->back()->with('success', 'Timeline updated successfully.');
         } catch (\Exception $e) {
@@ -118,17 +118,17 @@ class AdminTimelineController extends Controller
         try {
             // Delete the timeline
             $timeline->delete();
-    
+
             // Sweet alert
-            Alert::success('Success' , 'Timeline deleted successfully.');
-    
+            Alert::success('Success', 'Timeline deleted successfully.');
+
             // Log the success
             return redirect()->back()->with('success', 'Timeline deleted successfully.');
         } catch (\Exception $e) {
             // Sweet alert
-            Alert::error('Error', 'Error deleting timeline, please try again.'. $e->getMessage());
+            Alert::error('Error', 'Error deleting timeline, please try again.' . $e->getMessage());
             // Log the error
-            return redirect()->back()->with('error', 'Error deleting timeline, please try again.'. $e->getMessage());
+            return redirect()->back()->with('error', 'Error deleting timeline, please try again.' . $e->getMessage());
         }
     }
 }
