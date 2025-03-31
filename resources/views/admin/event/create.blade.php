@@ -4,86 +4,23 @@
             @csrf
 
             <!-- Event Name -->
-            <div>
-                <label for="event_name" class="block text-sm font-medium text-gray-700">Event Name</label>
-                <input type="text" name="event_name" id="event_name" value="{{ old('event_name') }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event Name" id="event_name" name="event_name" type="text" required />
 
             <!-- Event Logo -->
-            <div>
-                <label for="event_logo" class="block text-sm font-medium text-gray-700">Event Logo</label>
-                <div class="mt-1 flex items-center">
-                    <label
-                        class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                        <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
-                            file</span>
-                        <input id="event_logo" name="event_logo" type="file" class="sr-only" accept="image/*"
-                            required>
-                    </label>
-                    <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
-                </div>
-                <div class="mt-2">
-                    <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
-                        alt="Logo preview">
-                </div>
-                @error('event_logo')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" required />
 
             <!-- Event About -->
-            <div>
-                <label for="event_about" class="block text-sm font-medium text-gray-700">Event About</label>
-                <input type="text" name="event_about" id="event_about" value="{{ old('event_about') }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_about')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event About" id="event_about" name="event_about" type="text" required />
 
             <!-- Event Description -->
-            <div>
-                <label for="event_description" class="block text-sm font-medium text-gray-700">Event
-                    Description</label>
-                <textarea name="event_description" id="event_description" rows="4"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>{{ old('event_description') }}</textarea>
-                @error('event_description')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.textarea label="Event Description" id="event_description" name="event_description" type="text"
+                required />
 
             <!-- Event Year -->
-            <div>
-                <label for="event_year" class="block text-sm font-medium text-gray-700">Event Year</label>
-                <input type="text" name="event_year" id="event_year" value="{{ old('event_year') }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('event_year')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Event Year" id="event_year" name="event_year" type="text" required />
 
             <!-- Event Status -->
-            <div>
-                <label for="event_status" class="block text-sm font-medium text-gray-700">Event Status</label>
-                <select name="event_status" id="event_status"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <option value="nonactive" {{ old('event_status') == 'nonactive' ? 'selected' : '' }}>
-                        Non-Active</option>
-                    <option value="active" {{ old('event_status') == 'active' ? 'selected' : '' }}>Active
-                    </option>
-                </select>
-                @error('event_status')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.select label="Event Status" id="event_status" name="event_status" :options="[['value' => 'nonactive', 'label' => 'Non-Active'], ['value' => 'active', 'label' => 'Active']]" />
 
             <!-- Submit Button -->
             <div class="flex justify-end">
@@ -101,7 +38,7 @@
 
     <script>
         // Preview image before upload
-        document.getElementById('event_logo').addEventListener('change', function (e) {
+        document.getElementById('event_logo').addEventListener('change', function(e) {
             const fileInput = e.target;
             const fileName = document.getElementById('file-name');
             const preview = document.getElementById('logo-preview');
@@ -110,7 +47,7 @@
                 fileName.textContent = fileInput.files[0].name;
 
                 const reader = new FileReader();
-                reader.onload = function (e) {
+                reader.onload = function(e) {
                     preview.src = e.target.result;
                     preview.classList.remove('hidden');
                 }
