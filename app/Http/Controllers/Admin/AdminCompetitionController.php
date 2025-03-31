@@ -79,7 +79,7 @@ class AdminCompetitionController extends Controller
             Log::error('Error creating competition: ' . $e->getMessage());
 
             // Sweet alert
-            Alert::error('Error', 'Failed to create competition. Please try again.'. $e->getMessage());
+            Alert::error('Error', 'Failed to create competition. Please try again.' . $e->getMessage());
 
             return redirect()->route('competitions.create')
                 ->with('error', 'Failed to create competition. Please try again. ' . $e->getMessage());
@@ -91,6 +91,14 @@ class AdminCompetitionController extends Controller
      */
     public function show(Competition $competition)
     {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Competition $competition)
+    {
         $query = Event::query();
 
         $events = $query->select(['event_id', 'event_name'])->get();
@@ -99,14 +107,6 @@ class AdminCompetitionController extends Controller
             'competition' => new CompetitionResource($competition),
             'events' => EventResource::collection($events)
         ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Competition $competition)
-    {
-        //
     }
 
     /**

@@ -49,7 +49,7 @@ class AdminEventController extends Controller
 
             // Handle file upload
             if ($request->hasFile('event_logo')) {
-                $logoPath = $request->file('event_logo')->store('event-logos', 'public');
+                $logoPath = $request->file('event_logo')->store('event-logos', options: 'public');
                 $validated['event_logo'] = $logoPath;
             }
 
@@ -80,9 +80,7 @@ class AdminEventController extends Controller
      */
     public function show(Event $event)
     {
-        return view('admin.event.edit', [
-            'event' => new EventResource($event)
-        ]);
+        //
     }
 
     /**
@@ -90,7 +88,9 @@ class AdminEventController extends Controller
      */
     public function edit(Event $event)
     {
-        //
+        return view('admin.event.edit', [
+            'event' => new EventResource($event)
+        ]);
     }
 
     /**

@@ -7,6 +7,10 @@ use App\Models\Team;
 use App\Http\Requests\StoreTeamRequest;
 use App\Http\Requests\UpdateTeamRequest;
 use App\Http\Resources\TeamResource;
+use App\Models\MemberTeam;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminTeamController extends Controller
 {
@@ -49,7 +53,11 @@ class AdminTeamController extends Controller
      */
     public function show(Team $team)
     {
-        return view('admin.team.detail', compact('team'));
+        $team->load(['members', 'competition']);
+
+        return view('admin.team.show', [
+            'team' => new TeamResource($team)
+        ]);
     }
 
     /**
@@ -73,6 +81,31 @@ class AdminTeamController extends Controller
      */
     public function destroy(Team $team)
     {
-        //
+        try {
+            // Delete the associated image file if it exists
+            if ($team->team_logo && Storage::disk('public')->exists($team->team_logo)) {
+                Storage::disk('public')->delete($team->team_logo);
+            }
+
+            // Delete the team
+            $team->delete();
+
+            // Sweet alert
+            Alert::success('Success', 'Team deleted successfully.');
+
+            // Redirect with success message
+            return redirect()->route('teams.index')
+                ->with('success', 'Team deleted successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting team: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete team. Please try again.' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('teams.index')
+                ->with('error', 'Failed to delete team. Please try again.' . $e->getMessage());
+        }
     }
 }

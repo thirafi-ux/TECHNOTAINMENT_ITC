@@ -4,10 +4,10 @@
             <thead class="bg-gray-50">
                 <tr>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">LOGO</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TYPE</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">STATUS</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION LOGO</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION TYPE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
             </thead>
@@ -21,7 +21,8 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}"
+                                alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $competition->competition_type }}</td>
@@ -37,16 +38,18 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
-                                <a class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
-                                    href="{{ route('timelines.show', $competition->competition_id) }}">
-                                    Detail
-                                </a>
+                                <x-button.action icon="components.icons.info"
+                                    href="{{ route('timelines.show', $competition->competition_id) }}"
+                                    class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
+                                    Details
+                                </x-button.action>
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No competitions found
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+                            No competitions found
                         </td>
                     </tr>
                 @endforelse

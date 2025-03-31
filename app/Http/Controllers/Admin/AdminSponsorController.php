@@ -80,6 +80,14 @@ class AdminSponsorController extends Controller
      */
     public function show(Sponsor $sponsor)
     {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Sponsor $sponsor)
+    {
         $events = Event::query();
 
         $events = $events->select(['event_id', 'event_name'])->get();
@@ -88,14 +96,6 @@ class AdminSponsorController extends Controller
             'sponsor' => new SponsorResource($sponsor),
             'events' => $events,
         ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Sponsor $sponsor)
-    {
-        //
     }
 
     /**

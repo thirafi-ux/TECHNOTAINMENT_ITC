@@ -82,6 +82,14 @@ class AdminMediaPartnerController extends Controller
      */
     public function show(MediaPartner $mediaPartner)
     {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(MediaPartner $mediaPartner)
+    {
         $query = Event::query();
 
         $events = $query->select(['event_id', 'event_name'])->get();
@@ -90,14 +98,6 @@ class AdminMediaPartnerController extends Controller
             'media_partner' => new MediaPartnerResource($mediaPartner),
             'events' => EventResource::collection($events),
         ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(MediaPartner $mediaPartner)
-    {
-        //
     }
 
     /**

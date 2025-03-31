@@ -34,7 +34,7 @@ class AdminTimelineController extends Controller
      */
     public function create()
     {
-        return view('admin.timeline.create');
+        // create from modal
     }
 
     /**
