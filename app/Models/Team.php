@@ -29,4 +29,14 @@ class Team extends Model
     {
         return $this->hasMany(Work::class, 'team_id', 'team_id');
     }
+
+    public function scopeFilter($query, array $filters): void
+    {
+        $query
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $search) =>
+                $query->where('team_name', 'like', '%' . $search . '%')
+            );
+    }
 }

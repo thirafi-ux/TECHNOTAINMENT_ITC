@@ -21,7 +21,11 @@ class AdminAchievementController extends Controller
     {
         $query = Competition::query();
 
-        $competitions = $query->filter(['search', 'event', 'status', 'type'])->with('achievements')->paginate(10)->onEachSide(1);
+        $competitions = $query
+            ->filter(request(['search', 'event', 'status', 'type']))
+            ->with('achievements')
+            ->paginate(10)
+            ->onEachSide(1);
 
         return view('admin.achievement.index', [
             'competitions' => CompetitionResource::collection($competitions)
