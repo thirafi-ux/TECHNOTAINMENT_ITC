@@ -4,10 +4,11 @@
             <thead class="bg-gray-50">
                 <tr>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">LOGO</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TYPE</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">STATUS</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION LOGO</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 1</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 2</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 3</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
             </thead>
@@ -21,26 +22,20 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}"
+                                alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
-                        <td class="px-6 py-4">{{ $competition->competition_type }}</td>
-                        <td class="px-6 py-4">
-                            <span
-                                class="inline-flex items-center gap-1 rounded-full {{ $competition->competition_status === 'active' ? 'bg-green-50' : 'bg-red-50' }} px-2 py-1 text-xs font-semibold {{ $competition->competition_status === 'active' ? 'text-green-600' : 'text-red-600' }}">
-                                <span
-                                    class="h-1.5 w-1.5 rounded-full {{ $competition->competition_status === 'active' ? 'bg-green-600' : 'bg-red-600' }}">
-
-                                </span>
-                                {{ ucfirst($competition->competition_status) }}
-                            </span>
-                        </td>
+                        <td class="px-6 py-4">{{ $competition->achievements[0]->achievement_price ?? '-' }}</td>
+                        <td class="px-6 py-4">{{ $competition->achievements[1]->achievement_price ?? '-' }}</td>
+                        <td class="px-6 py-4">{{ $competition->achievements[2]->achievement_price ?? '-' }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
-                                <a class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
-                                    href="{{ route('achievements.show', $competition->competition_id) }}">
-                                    Detail
-                                </a>
+                                <x-button.action icon="components.icons.info"
+                                    href="{{ route('achievements.show', $competition->competition_id) }}"
+                                    class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
+                                    Details
+                                </x-button.action>
                             </div>
                         </td>
                     </tr>

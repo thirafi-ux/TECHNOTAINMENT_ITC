@@ -37,7 +37,7 @@ class AdminAchievementController extends Controller
      */
     public function create()
     {
-        return view('admin.achievement.create');
+        // create from modal
     }
 
     /**

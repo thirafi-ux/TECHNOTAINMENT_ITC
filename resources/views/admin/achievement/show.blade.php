@@ -1,4 +1,4 @@
-<x-admin.layout header="Achievement Detail">
+<x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
         <!-- Add Achievement Button -->
@@ -14,74 +14,60 @@
             </button>
         </div>
 
-        <!-- Achievements Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @forelse($competition->achievements as $achievement)
-                <div
-                    class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-                    <!-- Achievement Image -->
-                    <div class="w-full h-48 bg-gray-100 overflow-hidden">
-                        <img src="{{ Storage::url($achievement->achievement_logo) }}"
-                            alt="{{ $achievement->achievement_name }}" class="w-full h-full object-cover">
-                    </div>
-
-                    <!-- Achievement Content -->
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ $achievement->achievement_name }}</h3>
-
-                        <!-- Action Buttons -->
-                        <div class="flex justify-end space-x-2 mt-2">
-                            <button type="button" onclick="openEditModal({{ $achievement->achievement_id }})"
-                                class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                </svg>
-                                Edit
-                            </button>
-
-                            <form action="{{ route('achievements.destroy', $achievement->achievement_id) }}"
-                                method="POST" class="inline-block"
-                                onclick="event.preventDefault(); alertDeleteModal({{ $achievement->achievement_id }})">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                    class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                    </svg>
-                                    Delete
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <div class="col-span-full text-center py-10">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                    </svg>
-                    <h3 class="mt-2 text-sm font-medium text-gray-900">No achievements yet</h3>
-                    <p class="mt-1 text-sm text-gray-500">Get started by creating a new achievement.</p>
-                    <div class="mt-6">
-                        <button type="button" onclick="openAddModal()"
-                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                            </svg>
-                            Add Achievement
-                        </button>
-                    </div>
-                </div>
-            @endforelse
-        </div>
+        <!-- Achievements table -->
+        <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">achievement LOGO</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">achievement NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT PRICE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 border-t border-gray-100">
+                @forelse($competition->achievements as $achievement)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="font-medium text-gray-900">{{ $achievement->achievement_id }}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($achievement->achievement_logo) }}"
+                                alt="logo">
+                        </td>
+                        <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
+                        <td class="px-6 py-4">{{ $achievement->achievement_price }}</td>
+                        <td class="px-6 py-4">
+                            <div class="flex gap-2">
+                                <x-button.action as="button" type="button" icon="components.icons.edit"
+                                    onclick="openEditModal({{ $achievement->achievement_id }})"
+                                    class="bg-indigo-50 text-indigo-700 ring-indigo-700/10 hover:bg-indigo-100">
+                                    Edit
+                                </x-button.action>
+                                <form action="{{ route('achievements.destroy', $achievement->achievement_id) }}"
+                                    method="POST" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-button.action as="button" type="submit"
+                                        onclick="event.preventDefault(); alertDeleteModal({{ $achievement->achievement_id }});"
+                                        icon="components.icons.delete"
+                                        class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
+                                        Delete
+                                    </x-button.action>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No a$achievements found</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
 
         <!-- Pagination if needed -->
         @if (isset($achievements) && $achievements->hasPages())
@@ -101,7 +87,7 @@
             <form action="{{ route('achievements.store') }}" method="POST" enctype="multipart/form-data"
                 class="p-6">
                 @csrf
-                <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
+                <input type="hidden" name="achievement_id" value="{{ $achievement->achievement_id }}">
 
                 <div class="mb-4">
                     <label for="achievement_name" class="block text-sm font-medium text-gray-700">Achievement
@@ -131,8 +117,7 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="achievement_price"
-                        class="block text-sm font-medium text-gray-700">Price</label>
+                    <label for="achievement_price" class="block text-sm font-medium text-gray-700">Price</label>
                     <input type="number" name="achievement_price" id="achievement_price"
                         class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
@@ -201,8 +186,7 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="edit_achievement_price"
-                        class="block text-sm font-medium text-gray-700">Price</label>
+                    <label for="edit_achievement_price" class="block text-sm font-medium text-gray-700">Price</label>
                     <input type="number" name="achievement_price" id="edit_achievement_price"
                         class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         required>
@@ -223,18 +207,19 @@
     </div>
 
     <!-- Delete Achievement Modal -->
-    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="deleteModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Achievement</h3>
             </div>
             <div id="deleteTimelineForm" class="p-6">
-                <p class="text-gray-500">Are you sure you want to delete this achievement? This action cannot be undone.</p>
+                <p class="text-gray-500">Are you sure you want to delete this achievement? This action cannot be
+                    undone.</p>
                 <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
                     @csrf
                     @method('DELETE')
-                    <button type="button"
-                        onclick="closeDeleteModal()"
+                    <button type="button" onclick="closeDeleteModal()"
                         class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                         Cancel
                     </button>
