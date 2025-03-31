@@ -1,0 +1,28 @@
+@props([
+    'id' => null,
+    'name' => null,
+    'label' => 'Label Input',
+    'type' => 'file',
+])
+
+<div>
+    <label for="{{ $id }}" class="block text-sm font-medium text-gray-700">
+        {{ $label }}
+    </label>
+    <div class="mt-1 flex items-center">
+        <label
+            class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
+            <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
+                file</span>
+            <input id="{{ $id }}" name="{{ $name }}" type="file" class="sr-only" accept="image/*"
+                {{ $attributes }}>
+        </label>
+        <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
+    </div>
+    <div class="mt-2">
+        <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md" alt="Logo preview">
+    </div>
+    @error($name)
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+</div>
