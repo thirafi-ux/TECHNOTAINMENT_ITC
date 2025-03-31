@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Achievement;
 use App\Http\Requests\StoreAchievementRequest;
 use App\Http\Requests\UpdateAchievementRequest;
-use App\Http\Resources\AchievementResource;
 use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
@@ -22,22 +21,7 @@ class AdminAchievementController extends Controller
     {
         $query = Competition::query();
 
-        if (request('search')) {
-            $query
-                ->where(
-                    'competition_name',
-                    'like',
-                    '%' . request('search') . '%'
-                )
-                ->orWhereRelation(
-                    'achievements',
-                    'achievement_price',
-                    'like',
-                    '%' . request('search') . '%'
-                );
-        }
-
-        $competitions = $query->with('achievements')->paginate(10)->onEachSide(1);
+        $competitions = $query->filter(['search', 'event', 'status', 'type'])->with('achievements')->paginate(10)->onEachSide(1);
 
         return view('admin.achievement.index', [
             'competitions' => CompetitionResource::collection($competitions)
@@ -121,37 +105,37 @@ class AdminAchievementController extends Controller
         try {
             // Validate the request
             $validated = $request->validated();
-    
+
             // Handle file upload if a new file is provided
             if ($request->hasFile('achievement_logo')) {
                 // Delete the old image if it exists
                 if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
                     Storage::disk('public')->delete($achievement->achievement_logo);
                 }
-    
+
                 // Store the new image
                 $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
                 $validated['achievement_logo'] = $logoPath;
             } else {
                 unset($validated['achievement_logo']);
             }
-    
+
             // Update the achievement
             $achievement->update($validated);
-    
+
             // Sweet alert
             Alert::success('Success', 'Achievement updated successfully.');
-    
+
             // Redirect with success message
             return redirect()->back()
                 ->with('success', 'Achievement updated successfully.');
         } catch (\Exception $e) {
             // Log the error
             Log::error('Error updating achievement: ' . $e->getMessage());
-    
+
             // Sweet alert
             Alert::error('Error', 'Error updating achievement, please try again.' . $e->getMessage());
-    
+
             // Redirect with error message
             return redirect()->back()
                 ->with('error', 'Error updating achievement, please try again.' . $e->getMessage());
@@ -168,10 +152,10 @@ class AdminAchievementController extends Controller
             if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
                 Storage::disk('public')->delete($achievement->achievement_logo);
             }
-    
+
             // Delete the achievement
             $achievement->delete();
-    
+
             // Sweet alert
             Alert::success('Success', 'Achievement deleted successfully.');
             // Redirect back with a success message

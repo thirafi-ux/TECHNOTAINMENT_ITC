@@ -2,28 +2,55 @@
     <div class="flex items-center justify-end mb-5 space-x-4">
         <div class="flex items-center space-x-2">
             <label for="status" class="text-sm font-medium text-gray-700">Status:</label>
-            <select name="status" id="status"
-                class="rounded-md px-2 py-1"
-                onchange="applyFilters()">
-                <option value="">All Status</option>
-                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                <option value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
-            </select>
+            <div class="relative">
+                <select name="status" id="status"
+                    class="appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    onchange="applyFilters()">
+                    <option value="">All Status</option>
+                    <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                    <option value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive
+                    </option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
         </div>
 
         <div class="flex items-center space-x-2">
             <label for="type" class="text-sm font-medium text-gray-700">Type:</label>
-            <select name="type" id="type"
-                class="rounded-md px-2 py-1"
-                onchange="applyFilters()">
-                <option value="">All Types</option>
-                <option value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
-                <option value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
-            </select>
+            <div class="relative">
+                <select name="type" id="type"
+                    class="appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    onchange="applyFilters()">
+                    <option value="">All Types</option>
+                    <option value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
+                    <option value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports
+                    </option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
         </div>
 
         <a href="{{ route('competitions.create') }}"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
             Create
         </a>
     </div>
@@ -34,7 +61,6 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">SLUG</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TYPE</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
@@ -53,7 +79,6 @@
                             <img class="h-28" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
-                        <td class="px-6 py-4">{{ $competition->slug }}</td>
                         <td class="px-6 py-4">{{ ucfirst($competition->competition_type) }}</td>
                         <td class="px-6 py-4">
                             <span
@@ -76,8 +101,7 @@
                                     Edit
                                 </a>
                                 <form action="{{ route('competitions.destroy', $competition->competition_id) }}"
-                                    method="POST"
-                                    class="inline">
+                                    method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
@@ -135,7 +159,8 @@
         }
     </script>
     <!-- Delete Competition Modal -->
-    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="deleteModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Competition</h3>
@@ -145,15 +170,13 @@
                 <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
                     @csrf
                     @method('DELETE')
-                    <button type="button"
-                            onclick="closeDeleteModal()"
-                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <button type="button" onclick="closeDeleteModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                         Cancel
                     </button>
-                    <button type="submit"
-                            onclick="document.getElementById('deleteEventData').submit()"
-                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            Delete Competition
+                    <button type="submit" onclick="document.getElementById('deleteEventData').submit()"
+                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Delete Competition
                     </button>
                 </form>
             </div>
@@ -179,4 +202,17 @@
             }
         }
     </script>
+
+    <style>
+        /* Custom styles for select dropdowns */
+        select option {
+            background-color: white;
+            color: #1e3a8a;
+            padding: 8px;
+        }
+
+        select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+    </style>
 </x-admin.layout>

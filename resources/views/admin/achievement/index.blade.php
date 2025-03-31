@@ -6,7 +6,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">SLUG</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TYPE</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
@@ -24,7 +24,7 @@
                             <img class="h-10 w-10 rounded-full" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
-                        <td class="px-6 py-4">{{ $competition->slug }}</td>
+                        <td class="px-6 py-4">{{ $competition->competition_type }}</td>
                         <td class="px-6 py-4">
                             <span
                                 class="inline-flex items-center gap-1 rounded-full {{ $competition->competition_status === 'active' ? 'bg-green-50' : 'bg-red-50' }} px-2 py-1 text-xs font-semibold {{ $competition->competition_status === 'active' ? 'text-green-600' : 'text-red-600' }}">

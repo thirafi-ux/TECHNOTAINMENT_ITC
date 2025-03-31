@@ -1,4 +1,4 @@
-<x-admin.layout header="Add Sponsor">
+<x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <form action="{{ route('sponsors.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
