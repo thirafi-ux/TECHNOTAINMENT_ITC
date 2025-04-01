@@ -13,6 +13,12 @@ class MemberTeam extends Model
 
     protected $table = 'member_teams';
     protected $primaryKey = 'member_team_id';
+    protected $fillable = [
+        'member_team_name',
+        'member_team_identity',
+        'member_team_role',
+        'team_id'
+    ];
 
     public function team(): BelongsTo
     {

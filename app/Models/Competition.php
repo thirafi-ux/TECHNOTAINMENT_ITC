@@ -15,7 +15,6 @@ class Competition extends Model
 
     protected $table = 'competitions';
     protected $primaryKey = 'competition_id';
-
     protected $fillable = [
         'competition_name',
         'competition_logo',
