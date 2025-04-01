@@ -1,5 +1,3 @@
-{{-- {{ dd($member) }} --}}
-
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <form action="{{ route('members.update', $member->member_team_id) }}" method="POST" enctype="multipart/form-data"

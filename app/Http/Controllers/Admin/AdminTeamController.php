@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Team;
-use App\Http\Requests\StoreTeamRequest;
-use App\Http\Requests\UpdateTeamRequest;
-use App\Http\Resources\TeamResource;
 use App\Models\MemberTeam;
+use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\TeamResource;
+use App\Http\Requests\StoreTeamRequest;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\UpdateTeamRequest;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminTeamController extends Controller
@@ -66,7 +67,8 @@ class AdminTeamController extends Controller
     public function edit(Team $team)
     {
         return view('admin.team.team-edit', [
-            'team' => new TeamResource($team)
+            'team' => new TeamResource($team),
+            'competitions' => Competition::all(),
         ]);
     }
 
@@ -75,7 +77,42 @@ class AdminTeamController extends Controller
      */
     public function update(UpdateTeamRequest $request, Team $team)
     {
-        //
+        try {
+            // Validate the request
+            $validated = $request->validated();
+
+            // Handle file upload
+            if ($request->hasFile('team_logo')) {
+                if ($team->team_logo && Storage::disk('public')->exists($team->team_logo)) {
+                    Storage::disk('public')->delete($team->team_logo);
+                }
+
+                $logoPath = $request->file('team_logo')->store('team-logos', 'public');
+                $validated['team_logo'] = $logoPath;
+            } else {
+                unset($validated['team_logo']);
+            }
+
+            // Update the team
+            $team->update($validated);
+
+            // Sweet alert
+            Alert::success('Success', 'Team updated successfully.');
+
+            // Redirect with success message
+            return redirect()->route('teams.index')
+                ->with('success', 'Team updated successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating team: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to update team. Please try again.' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('teams.index')
+                ->with('error', 'Failed to update team. Please try again.' . $e->getMessage());
+        }
     }
 
     /**

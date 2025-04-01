@@ -14,10 +14,12 @@ use App\Models\Competition;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $markdown = Competition::find(42);
+    $markdown = Competition::find(26);
 
-    return view('welcome', [
+    return view('welcome', $markdown !== null ? [
         'markdown' => $markdown->competition_description
+    ] : [
+        'markdown' => 'not found'
     ]);
 });
 
