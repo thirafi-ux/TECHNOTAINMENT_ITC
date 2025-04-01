@@ -1,3 +1,6 @@
-<x-layout>
-    <h1>Hello</h1>
-</x-layout>
+@extends('components.apps.layout')
+
+@section('content')
+    <x-apps.hero />
+    <x-apps.about />
+@endsection
