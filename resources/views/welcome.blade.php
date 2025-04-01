@@ -1,3 +1,7 @@
 <x-layout>
-    <h1>Hello</h1>
+    <div class="prose prose-neutral">
+        <x-markdown>
+            {!! $markdown !!}
+        </x-markdown>
+    </div>
 </x-layout>

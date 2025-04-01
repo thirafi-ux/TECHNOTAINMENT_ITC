@@ -13,5 +13,12 @@
         "postcss": "^8.4.47",
         "tailwindcss": "^3.4.13",
         "vite": "^6.0.11"
+    },
+    "dependencies": {
+        "@rollup/rollup-win32-x64-msvc": "^4.38.0",
+        "@tailwindcss/typography": "^0.5.16",
+        "@toast-ui/editor": "^3.2.2",
+        "codemirror": "^6.0.1",
+        "shiki": "^3.2.1"
     }
 }
