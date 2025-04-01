@@ -65,7 +65,7 @@ class AdminTeamController extends Controller
      */
     public function edit(Team $team)
     {
-        return view('admin.team.edit', [
+        return view('admin.team.team-edit', [
             'team' => new TeamResource($team)
         ]);
     }

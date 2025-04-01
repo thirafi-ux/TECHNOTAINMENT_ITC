@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\MemberTeam;
 use App\Http\Requests\StoreMemberTeamRequest;
 use App\Http\Requests\UpdateMemberTeamRequest;
+use App\Http\Resources\MemberTeamResource;
 
 class AdminMemberTeam extends Controller
 {
@@ -46,7 +47,11 @@ class AdminMemberTeam extends Controller
      */
     public function edit(MemberTeam $memberTeam)
     {
-        //
+        dd($memberTeam);
+
+        return view('admin.team.member-edit', [
+            'member' => new MemberTeamResource($memberTeam)
+        ]);
     }
 
     /**
