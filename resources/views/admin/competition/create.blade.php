@@ -1,6 +1,7 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form id="createPostForm" action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
 
             <!-- competition Name -->
@@ -11,12 +12,12 @@
                 required />
 
             <!-- competition description -->
-            <x-form.input label="Competition Description" id="competition_description" name="competition_description"
-                type="text" required />
+            <x-form.editor editorId="editor_competition_description" label="Competition Description"
+                id="competition_description" name="competition_description" required />
 
             <!-- competition information -->
-            <x-form.textarea label="Competition Information" id="competition_information" name="competition_information"
-                required />
+            <x-form.editor editorId="editor_competition_information" label="Competition Information"
+                id="competition_information" name="competition_information" required />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">
@@ -78,5 +79,19 @@
                 preview.classList.add('hidden');
             }
         });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const editorCompetition_description = createEditor('#editor_competition_description');
+            const editorCompetition_information = createEditor('#editor_competition_information');
+
+            document.querySelector('#createPostForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.querySelector('#competition_description').value = editorCompetition_description
+                    .getMarkdown();
+                document.querySelector('#competition_information').value = editorCompetition_information
+                    .getMarkdown();
+                e.target.submit();
+            });
+        })
     </script>
 </x-admin.layout>

@@ -10,10 +10,15 @@ use App\Http\Controllers\Admin\AdminMemberTeam;
 use App\Http\Controllers\Admin\AdminSponsorController;
 use App\Http\Controllers\Admin\AdminTeamController;
 use App\Http\Controllers\Admin\AdminTimelineController;
+use App\Models\Competition;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $markdown = Competition::find(42);
+
+    return view('welcome', [
+        'markdown' => $markdown->competition_description
+    ]);
 });
 
 Route::middleware('guest')->group(function () {
