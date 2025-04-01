@@ -103,27 +103,17 @@
                 @csrf
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
 
-                <div class="mb-4">
-                    <label for="timeline_name" class="block text-sm font-medium text-gray-700">Timeline Name</label>
-                    <input type="text" name="timeline_name" id="timeline_name"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Timeline name -->
+                <x-form.input class="mb-4" label="Timeline Name" id="timeline_name" name="timeline_name"
+                    type="text" required />
 
-                <div class="mb-4">
-                    <label for="timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
-                    <input type="date" name="timeline" id="timeline"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Timeline date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline" type="date"
+                    required />
 
-                <div class="mb-4">
-                    <label for="timeline_description"
-                        class="block text-sm font-medium text-gray-700">Description</label>
-                    <textarea name="timeline_description" id="timeline_description" rows="3"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required></textarea>
-                </div>
+                <!-- Timeline descriptions -->
+                <x-form.textarea class="mb-4" label="Timeline Description" id="timeline_description"
+                    name="timeline_description" required />
 
                 <div class="flex justify-end space-x-3 mt-6">
                     <button type="button" onclick="closeAddModal()"
@@ -150,28 +140,17 @@
                 @csrf
                 @method('PUT')
 
-                <div class="mb-4">
-                    <label for="edit_timeline_name" class="block text-sm font-medium text-gray-700">Timeline
-                        Name</label>
-                    <input type="text" name="timeline_name" id="edit_timeline_name"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Timeline name -->
+                <x-form.input class="mb-4" label="Timeline Name" id="edit_timeline_name" name="timeline_name"
+                    type="text" required />
 
-                <div class="mb-4">
-                    <label for="edit_timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
-                    <input type="date" name="timeline" id="edit_timeline"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Timeline date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline"
+                    type="date" required />
 
-                <div class="mb-4">
-                    <label for="edit_timeline_description"
-                        class="block text-sm font-medium text-gray-700">Description</label>
-                    <textarea name="timeline_description" id="edit_timeline_description" rows="3"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required></textarea>
-                </div>
+                <!-- Timeline descriptions -->
+                <x-form.textarea class="mb-4" label="Timeline Description" id="edit_timeline_description"
+                    name="timeline_description" required />
 
                 <div class="flex justify-end space-x-3 mt-6">
                     <button type="button" onclick="closeEditModal()"

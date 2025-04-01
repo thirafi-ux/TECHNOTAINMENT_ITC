@@ -9,7 +9,7 @@
             <x-form.input label="Event Name" id="event_name" name="event_name" type="text" :default="$event->event_name" required />
 
             <!-- Event Logo -->
-            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file">
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" mode="edit">
                 <!-- Current Image Preview -->
                 @if ($event->event_logo)
                     <div class="mt-2 mb-3">
@@ -21,19 +21,28 @@
             </x-form.file>
 
             <!-- Event About -->
-            <x-form.input label="Event About" id="event_about" name="event_about" type="text" :default="$event->event_about" required />
+            <x-form.input label="Event About" id="event_about" name="event_about" type="text" :default="$event->event_about"
+                required />
 
             <!-- Event Description -->
-            <x-form.textarea label="Event Description" id="event_description" name="event_description" :default="$event->event_description" required />
+            <x-form.textarea label="Event Description" id="event_description" name="event_description" :default="$event->event_description"
+                required />
 
             <!-- Event Year -->
-            <x-form.input label="Event Year" id="event_year" name="event_year" type="text" :default="$event->event_year" required />
+            <x-form.input label="Event Year" id="event_year" name="event_year" type="text" :default="$event->event_year"
+                required />
 
             <!-- Event Status -->
-            <x-form.select label="Event Status" id="event_status" name="event_status" :options="[
-                ['value' => 'nonactive', 'label' => 'Non-Active', 'default' => $event->event_status],
-                ['value' => 'active', 'label' => 'Active', 'default' => $event->event_status],
-            ]" />
+            <x-form.select label="Event Status" id="event_status" name="event_status">
+                <option value="nonactive"
+                    {{ old('event_status', $event->event_status) == 'nonactive' ? 'selected' : '' }}>
+                    Non-Active
+                </option>
+                <option value="active"
+                    {{ old('event_status', $event->event_status) == 'active' ? 'selected' : '' }}>
+                    Active
+                </option>
+            </x-form.select>
 
             <!-- Submit Button -->
             <div class="flex justify-end">

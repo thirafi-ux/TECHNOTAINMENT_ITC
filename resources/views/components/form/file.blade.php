@@ -3,9 +3,11 @@
     'name' => null,
     'label' => 'Label Input',
     'type' => 'file',
+    'class' => null,
+    'mode' => 'add',
 ])
 
-<div>
+<div class="{{ $class }}">
     <label for="{{ $id }}" class="block text-sm font-medium text-gray-700">
         {{ $label }}
     </label>
@@ -24,6 +26,9 @@
     <div class="mt-2">
         <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md" alt="Logo preview">
     </div>
+    @if ($mode == 'edit')
+        <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image</p>
+    @endif
     @error($name)
         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
