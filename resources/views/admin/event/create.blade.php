@@ -20,7 +20,15 @@
             <x-form.input label="Event Year" id="event_year" name="event_year" type="text" required />
 
             <!-- Event Status -->
-            <x-form.select label="Event Status" id="event_status" name="event_status" :options="[['value' => 'nonactive', 'label' => 'Non-Active'], ['value' => 'active', 'label' => 'Active']]" />
+            <x-form.select label="Event Status" id="event_status" name="event_status">
+                <option value="nonactive"
+                    {{ old('competition_status', $competition->competition_status) == 'nonactive' ? 'selected' : '' }}>
+                    Non-Active</option>
+                <option value="active"
+                    {{ old('competition_status', $competition->competition_status) == 'active' ? 'selected' : '' }}>
+                    Active
+                </option>
+            </x-form.select>
 
             <!-- Submit Button -->
             <div class="flex justify-end">

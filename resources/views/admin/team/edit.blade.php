@@ -1,0 +1,67 @@
+<x-admin.layout>
+    <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+
+        <!-- Team Info -->
+        <div class="mb-6 bg-indigo-50 p-4 flex gap-3">
+            <img src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
+            <h2 class="text-xl font-semibold text-indigo-800">{{ $team->team_name }}</h2>
+        </div>
+
+        <form action="{{ route('teams.update', $team->team_id) }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
+            @csrf
+            @method('PUT')
+
+            <!-- Team Name -->
+            <x-form.input label="team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
+
+            <!-- Team Logo -->
+            <x-form.file label="team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
+                <!-- Current Image Preview -->
+                @if ($team->team_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($team->team_logo) }}" class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $team->team_name }} logo">
+                    </div>
+                @endif
+            </x-form.file>
+
+            <!-- Team Email -->
+            <x-form.input label="Team Email" id="team_email" name="team_email" type="email" :default="$team->team_email"
+                required />
+
+            <!-- Team Contact -->
+            <x-form.input label="Team Contact" id="team_contact" name="team_contact" type="text" :default="$team->team_contact"
+                required />
+
+            <!-- Team Instance -->
+            <x-form.select label="Team Instance" id="team_instance" name="team_instance" required>
+                <option value="NO" {{ old('team_instance', $team->team_instance) == 'NO' ? 'selected' : '' }}>
+                    No
+                </option>
+                <option value="YES" {{ old('team_instance', $team->team_instance) == 'YES' ? 'selected' : '' }}>
+                    Yes
+                </option>
+            </x-form.select>
+
+            <!-- Team Instance Name -->
+            @if ($team->team_instance == 'YES')
+                <x-form.input label="Team Instance Name" id="team_instance" name="team_instance_name" :default="$team->team_instance_name"
+                    required />
+            @endif
+
+            <!-- Submit Button -->
+            <div class="flex justify-end">
+                <a href="{{ route('teams.index') }}"
+                    class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Update team
+                </button>
+            </div>
+        </form>
+    </div>
+</x-admin.layout>

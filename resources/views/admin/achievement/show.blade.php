@@ -89,39 +89,16 @@
                 @csrf
                 <input type="hidden" name="achievement_id" value="{{ $achievement->achievement_id }}">
 
-                <div class="mb-4">
-                    <label for="achievement_name" class="block text-sm font-medium text-gray-700">Achievement
-                        Name</label>
-                    <input type="text" name="achievement_name" id="achievement_name"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Achievement name -->
+                <x-form.input label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
+                    required />
+                <!-- Achievement logo -->
+                <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
+                    required />
 
-                <div class="mb-4">
-                    <label for="achievement_logo" class="block text-sm font-medium text-gray-700">Achievement
-                        Image</label>
-                    <div class="mt-1 flex items-center">
-                        <label
-                            class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                            <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
-                                file</span>
-                            <input id="achievement_logo" name="achievement_logo" type="file" class="sr-only"
-                                accept="image/*" required>
-                        </label>
-                        <span class="ml-3 text-sm text-gray-500" id="file-name-add">No file selected</span>
-                    </div>
-                    <div class="mt-2">
-                        <img id="logo-preview-add" class="hidden h-32 w-auto object-contain border rounded-md"
-                            alt="Image preview">
-                    </div>
-                </div>
-
-                <div class="mb-4">
-                    <label for="achievement_price" class="block text-sm font-medium text-gray-700">Price</label>
-                    <input type="number" name="achievement_price" id="achievement_price"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Achievement price -->
+                <x-form.input label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
+                    required />
 
                 <div class="flex justify-end space-x-3 mt-6">
                     <button type="button" onclick="closeAddModal()"
@@ -144,53 +121,28 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Edit Achievement</h3>
             </div>
-            <form id="editAchievementForm" action="" method="POST" enctype="multipart/form-data"
-                class="p-6">
+            <form id="editAchievementForm" action="" method="POST" enctype="multipart/form-data" class="p-6">
                 @csrf
                 @method('PUT')
 
-                <div class="mb-4">
-                    <label for="edit_achievement_name" class="block text-sm font-medium text-gray-700">Achievement
-                        Name</label>
-                    <input type="text" name="achievement_name" id="edit_achievement_name"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Achievement Name -->
+                <x-form.input class="mb-4" label="Achievement Name" id="edit_achievement_name"
+                    name="achievement_name" type="text" required />
 
-                <div class="mb-4">
-                    <label for="edit_achievement_logo" class="block text-sm font-medium text-gray-700">Achievement
-                        Image</label>
-
+                <!-- Achievement Logo -->
+                <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo"
+                    name="achievement_logo" type="file" mode="edit">
                     <!-- Current Image Preview -->
                     <div class="mt-2 mb-3" id="current-logo-container">
                         <p class="text-sm text-gray-500 mb-1">Current Image:</p>
                         <img id="current-logo" src="/placeholder.svg"
                             class="h-32 w-auto object-contain border rounded-md" alt="Current image">
                     </div>
+                </x-form.file>
 
-                    <div class="mt-1 flex items-center">
-                        <label
-                            class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                            <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose new
-                                file</span>
-                            <input id="edit_achievement_logo" name="achievement_logo" type="file" class="sr-only"
-                                accept="image/*">
-                        </label>
-                        <span class="ml-3 text-sm text-gray-500" id="file-name-edit">No file selected</span>
-                    </div>
-                    <div class="mt-2">
-                        <img id="logo-preview-edit" class="hidden h-32 w-auto object-contain border rounded-md"
-                            alt="Image preview">
-                    </div>
-                    <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image</p>
-                </div>
-
-                <div class="mb-4">
-                    <label for="edit_achievement_price" class="block text-sm font-medium text-gray-700">Price</label>
-                    <input type="number" name="achievement_price" id="edit_achievement_price"
-                        class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        required>
-                </div>
+                <!-- Achievement Price -->
+                <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
+                    type="number" required />
 
                 <div class="flex justify-end space-x-3 mt-6">
                     <button type="button" onclick="closeEditModal()"
