@@ -1,10 +1,10 @@
 <x-layout>
     <!-- Header -->
-    @include('components.apps.navbar')
+    <x-apps.navbar />
 
     <!-- Main Content -->
     <main>
-        @yield('content')
+        {{ $slot }}
     </main>
 
     <!-- Footer -->

@@ -21,10 +21,10 @@
             <input id="{{ $id }}" name="{{ $name }}" type="file" class="sr-only" accept="image/*"
                 {{ $attributes }}>
         </label>
-        <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
+        <span class="ml-3 text-sm text-gray-500 file-name-{{ $mode }}" id="file-name">No file selected</span>
     </div>
     <div class="mt-2">
-        <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md" alt="Logo preview">
+        <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md logo-preview-{{ $mode }}" alt="Logo preview">
     </div>
     @if ($mode == 'edit')
         <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image</p>

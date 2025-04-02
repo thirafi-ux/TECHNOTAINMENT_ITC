@@ -1,7 +1,7 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form id="updateCompetitionForm" action="{{ route('competitions.update', $competition->competition_id) }}" method="POST"
-            enctype="multipart/form-data" class="space-y-6">
+        <form id="updateCompetitionForm" action="{{ route('competitions.update', $competition->competition_id) }}"
+            method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
 
@@ -9,30 +9,28 @@
             <x-form.input label="Competition Name" id="competition_name" name="competition_name" type="text"
                 :default="$competition->competition_name" required />
 
-            <!-- Current Image Preview -->
-            @if ($competition->competition_logo)
-                <div class="mt-2 mb-3">
-                    <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                    <img src="{{ Storage::url($competition->competition_logo) }}"
-                        class="h-32 w-auto object-contain rounded-md" alt="{{ $competition->competition_name }} logo">
-                </div>
-            @endif
 
             <!-- competition Logo -->
-            <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file" mode="edit">
+            <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
+                mode="edit">
+                <!-- Current Image Preview -->
                 @if ($competition->competition_logo)
-                    <div class="mt-2">
-                        <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
-                            alt="Logo preview">
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($competition->competition_logo) }}"
+                            class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $competition->competition_name }} logo">
                     </div>
                 @endif
             </x-form.file>
 
             <!-- competition description -->
-            <x-form.editor editorId="editor_competition_description" label="Competition Description" id="competition_description" name="competition_description" :default="$competition->competition_description" required />
+            <x-form.editor editorId="editor_competition_description" label="Competition Description"
+                id="competition_description" name="competition_description" :default="$competition->competition_description" required />
 
             <!-- competition information -->
-            <x-form.editor editorId="editor_competition_information" label="Competition Information" id="competition_information" name="competition_information" :default="$competition->competition_information" required />
+            <x-form.editor editorId="editor_competition_information" label="Competition Information"
+                id="competition_information" name="competition_information" :default="$competition->competition_information" required />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">
