@@ -235,8 +235,11 @@
         // Preview image before upload - Add form
         document.getElementById('achievement_logo').addEventListener('change', function(e) {
             const fileInput = e.target;
-            const fileName = document.getElementById('file-name-add');
-            const preview = document.getElementById('logo-preview-add');
+            const fileName = document.querySelector('.file-name-add');
+            const preview = document.querySelector('.logo-preview-add');
+
+            console.log(fileName);
+            console.log(preview);
 
             if (fileInput.files && fileInput.files[0]) {
                 fileName.textContent = fileInput.files[0].name;
@@ -256,8 +259,11 @@
         // Preview image before upload - Edit form
         document.getElementById('edit_achievement_logo').addEventListener('change', function(e) {
             const fileInput = e.target;
-            const fileName = document.getElementById('file-name-edit');
-            const preview = document.getElementById('logo-preview-edit');
+            const fileName = document.querySelector('.file-name-edit');
+            const preview = document.querySelector('.logo-preview-edit');
+
+            console.log(fileName);
+            console.log(preview);
 
             if (fileInput.files && fileInput.files[0]) {
                 fileName.textContent = fileInput.files[0].name;
