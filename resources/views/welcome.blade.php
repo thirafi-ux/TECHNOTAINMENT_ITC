@@ -1,7 +1,6 @@
-<x-layout>
-    <div class="prose prose-neutral">
-        <x-markdown>
-            {!! $markdown !!}
-        </x-markdown>
-    </div>
-</x-layout>
+@extends('components.apps.layout')
+
+@section('content')
+    <x-apps.hero />
+    <x-apps.about />
+@endsection

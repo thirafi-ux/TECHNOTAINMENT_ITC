@@ -30,9 +30,27 @@ export default {
                 "blue-tertiary": "#5790ab",
                 "blue-quaternary": "#9ccddb",
                 "blue-quinary": "#d0d7e1",
+                primary: "#072d44",
+                secondary: "#064469",
+                tertiary: "#5790ab",
+                quaternary: "#9ccddb",
+                quinary: "#d0d7e1",
             },
             fontFamily: {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
+            },
+            animation: {
+                float: "float 6s ease-in-out infinite",
+                "float-delay": "float 6s ease-in-out 3s infinite",
+                "spin-slow": "spin 8s linear infinite",
+                "spin-slow-reverse": "spin 8s linear infinite reverse",
+                "pulse-slow": "pulse 4s ease-in-out infinite",
+            },
+            keyframes: {
+                float: {
+                    "0%, 100%": { transform: "translateY(0)" },
+                    "50%": { transform: "translateY(-20px)" },
+                },
             },
         },
     },
