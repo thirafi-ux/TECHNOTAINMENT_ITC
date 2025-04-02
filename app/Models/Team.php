@@ -15,6 +15,16 @@ class Team extends Model
     protected $table = 'teams';
     protected $primaryKey = 'team_id';
 
+    protected $fillable = [
+        'team_name',
+        'team_logo',
+        'team_email',
+        'team_contact',
+        'team_instance',
+        'team_instance_name',
+        'competition_id',
+    ];
+
     public function competition(): BelongsTo
     {
         return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');

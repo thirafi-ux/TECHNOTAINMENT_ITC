@@ -1,6 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('competitions.update', $competition->competition_id) }}" method="POST"
+        <form id="updateCompetitionForm" action="{{ route('competitions.update', $competition->competition_id) }}" method="POST"
             enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
@@ -29,12 +29,10 @@
             </x-form.file>
 
             <!-- competition description -->
-            <x-form.input label="Competition Description" id="competition_description" name="competition_description"
-                type="text" :default="$competition->competition_description" required />
+            <x-form.editor editorId="editor_competition_description" label="Competition Description" id="competition_description" name="competition_description" :default="$competition->competition_description" required />
 
             <!-- competition information -->
-            <x-form.textarea label="Competition Information" id="competition_information" name="competition_information"
-                :default="$competition->competition_information" required />
+            <x-form.editor editorId="editor_competition_information" label="Competition Information" id="competition_information" name="competition_information" :default="$competition->competition_information" required />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">
@@ -83,6 +81,23 @@
     </div>
 
     <script>
+        // Preview image before upload
+        document.addEventListener("DOMContentLoaded", function() {
+            const editorCompetitionDescription = createEditor('#editor_competition_description');
+            const editorCompetitionInformation = createEditor('#editor_competition_information');
+
+            editorCompetitionDescription.insertText(document.querySelector('#competition_description').value);
+            editorCompetitionInformation.insertText(document.querySelector('#competition_information').value);
+
+            document.querySelector('#updateCompetitionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.querySelector('#competition_description').value = editorCompetitionDescription
+                    .getMarkdown();
+                document.querySelector('#competition_information').value = editorCompetitionInformation
+                    .getMarkdown();
+                e.target.submit();
+            })
+        })
         // Preview image before upload
         document.getElementById('competition_logo').addEventListener('change', function(e) {
             const fileInput = e.target;

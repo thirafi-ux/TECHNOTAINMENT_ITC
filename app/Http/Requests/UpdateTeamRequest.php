@@ -26,7 +26,7 @@ class UpdateTeamRequest extends FormRequest
             'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'team_email' => 'required|string|email',
             'team_contact' => 'required|string',
-            'team_instance' => 'required|in:YES,NO',
+            'team_instance' => 'in:YES,NO',
             'team_instance_name' => 'nullable|string',
         ];
     }

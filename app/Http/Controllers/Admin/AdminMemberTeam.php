@@ -15,7 +15,7 @@ class AdminMemberTeam extends Controller
      */
     public function index()
     {
-        //
+
     }
 
     /**
@@ -47,11 +47,13 @@ class AdminMemberTeam extends Controller
      */
     public function edit(MemberTeam $memberTeam)
     {
-        dd($memberTeam);
+        // $memberTeam = $memberTeam::where('team_id', $memberTeam->team_id)->get();
 
-        return view('admin.team.member-edit', [
-            'member' => new MemberTeamResource($memberTeam)
-        ]);
+        dd($memberTeam);
+        
+        // return view('admin.team.member-edit', [
+        //     'member' => MemberTeamResource::collection($memberTeam)
+        // ]);
     }
 
     /**
