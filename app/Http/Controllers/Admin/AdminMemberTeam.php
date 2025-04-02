@@ -6,17 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\MemberTeam;
 use App\Http\Requests\StoreMemberTeamRequest;
 use App\Http\Requests\UpdateMemberTeamRequest;
-use App\Http\Resources\MemberTeamResource;
+use Illuminate\Support\Facades\Log;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminMemberTeam extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-
-    }
+    public function index() {}
 
     /**
      * Show the form for creating a new resource.
@@ -45,30 +43,77 @@ class AdminMemberTeam extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(MemberTeam $memberTeam)
+    public function edit($member_team_id)
     {
-        // $memberTeam = $memberTeam::where('team_id', $memberTeam->team_id)->get();
+        try {
+            $memberTeam = MemberTeam::findOrFail($member_team_id);
 
-        dd($memberTeam);
-        
-        // return view('admin.team.member-edit', [
-        //     'member' => MemberTeamResource::collection($memberTeam)
-        // ]);
+            return response()->json([
+                'member_team_id' => $memberTeam->member_team_id,
+                'member_name' => $memberTeam->member_team_name,
+                'member_identity' => $memberTeam->member_team_identity,
+                'member_team_role' => $memberTeam->member_team_role,
+                'team_id' => $memberTeam->team_id
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error fetching member data: ' . $e->getMessage());
+            return response()->json(['error' => 'Member not found'], 404);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateMemberTeamRequest $request, MemberTeam $memberTeam)
+    public function update(UpdateMemberTeamRequest $request, $member_team_id)
     {
-        //
+        try {
+            $memberTeam = MemberTeam::findOrFail($member_team_id);
+
+            $validated = $request->validated();
+
+            // Map form field names to database field names
+            $dataToUpdate = [
+                'member_team_name' => $validated['member_name'],
+                'member_team_identity' => $validated['member_identity'],
+                'member_team_role' => $validated['member_team_role'],
+            ];
+
+            $memberTeam->update($dataToUpdate);
+
+            Alert::success('Success', 'Member updated successfully');
+
+            return redirect()->back()
+                ->with('success', 'Member updated successfully');
+        } catch (\Exception $e) {
+            Log::error('Error updating member: ' . $e->getMessage());
+
+            Alert::error('Error', 'Failed to update member. Please try again.');
+
+            return redirect()->back()
+                ->with('error', 'Failed to update member. Please try again.');
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(MemberTeam $memberTeam)
+    public function destroy($member_team_id)
     {
-        //
+        try {
+            $memberTeam = MemberTeam::findOrFail($member_team_id);
+            $memberTeam->delete();
+
+            Alert::success('Success', 'Member deleted successfully');
+
+            return redirect()->back()
+                ->with('success', 'Member deleted successfully');
+        } catch (\Exception $e) {
+            Log::error('Error deleting member: ' . $e->getMessage());
+
+            Alert::error('Error', 'Failed to delete member. Please try again.');
+
+            return redirect()->back()
+                ->with('error', 'Failed to delete member. Please try again.');
+        }
     }
 }
