@@ -2,9 +2,9 @@
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
         <!-- Team Info -->
-        <div class="mb-6 bg-indigo-50 p-4 flex gap-3">
-            <img src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
-            <h2 class="text-xl font-semibold text-indigo-800">{{ $team->team_name }}</h2>
+        <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
+            <img class="w-28" src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
+            <h2 class="text-3xl font-semibold text-indigo-800">{{ $team->team_name }}</h2>
         </div>
 
         <form action="{{ route('teams.update', $team->team_id) }}" method="POST" enctype="multipart/form-data"
@@ -13,10 +13,10 @@
             @method('PUT')
 
             <!-- Team Name -->
-            <x-form.input label="team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
+            <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
 
             <!-- Team Logo -->
-            <x-form.file label="team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
+            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
                 <!-- Current Image Preview -->
                 @if ($team->team_logo)
                     <div class="mt-2 mb-3">
@@ -51,17 +51,43 @@
                     required />
             @endif
 
+            <!-- Team Competition -->
+            <x-form.select label="Team Competition" id="team_competition" name="competition_id" required>
+                @foreach ($competitions as $competition)
+                    <option value="{{ $competition->competition_id }}"
+                        {{ old('team_competition', $team->competition_id) == $competition->competition_id ? 'selected' : '' }}>
+                        {{ $competition->competition_name }}
+                    </option>
+                @endforeach
+            </x-form.select>
+
             <!-- Submit Button -->
-            <div class="flex justify-end">
-                <a href="{{ route('teams.index') }}"
-                    class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
-                    Cancel
-                </a>
-                <button type="submit"
-                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Update team
-                </button>
-            </div>
+            <x-form.submit redirect="{{ route('teams.index') }}">
+                Update team
+            </x-form.submit>
         </form>
     </div>
+
+    <script>
+        // Preview image before upload
+        document.getElementById('team_logo').addEventListener('change', function(e) {
+            const fileInput = e.target;
+            const fileName = document.getElementById('file-name');
+            const preview = document.getElementById('logo-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+                preview.classList.add('hidden');
+            }
+        });
+    </script>
 </x-admin.layout>

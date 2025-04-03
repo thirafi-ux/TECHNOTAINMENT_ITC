@@ -45,7 +45,7 @@
         </div>
 
         <a href="{{ route('competitions.create') }}"
-            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd"
                     d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
@@ -76,7 +76,8 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-28" src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
+                                src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ ucfirst($competition->competition_type) }}</td>
@@ -150,26 +151,18 @@
         }
     </script>
     <!-- Delete Competition Modal -->
-    <div id="deleteModal"
-        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Competition</h3>
             </div>
             <div id="editTimelineForm" class="p-6">
                 <p class="text-gray-500">Are you sure you want to delete this event? This action cannot be undone.</p>
-                <form id="deleteForm" class="flex justify-end space-x-3 mt-6" method="POST" action="">
-                    @csrf
-                    @method('DELETE')
-                    <button type="button" onclick="closeDeleteModal()"
-                        class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Cancel
-                    </button>
-                    <button type="submit" onclick="document.getElementById('deleteEventData').submit()"
-                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Delete Competition
-                    </button>
-                </form>
+                <!-- Submit button -->
+                <x-form.submit as="button" onclick="closeDeleteModal()" mode="delete" formId="deleteForm"
+                    class="flex justify-end space-x-3 mt-6">
+                    Delete Competition
+                </x-form.submit>
             </div>
         </div>
     </div>

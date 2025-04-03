@@ -11,7 +11,7 @@ class UpdateMemberTeamRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,9 @@ class UpdateMemberTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'member_name' => 'required|string|max:255',
+            'member_identity' => 'required|string',
+            'member_team_role' => 'required|string|in:Leader,Member,backup',
         ];
     }
 }
