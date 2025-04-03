@@ -1,4 +1,5 @@
-<x-apps.layout>
-    <x-apps.hero />
-    <x-apps.about />
-</x-apps.layout>
+<x-layout>
+    <x-web.navbar />
+    <x-web.pages.hero />
+    <x-web.pages.about />
+</x-layout>

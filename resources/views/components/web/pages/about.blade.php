@@ -1,4 +1,4 @@
-<div class="relative py-20 bg-gradient-to-b from-secondary to-primary overflow-x-hidden">
+<div id="about" class="relative py-20 bg-gradient-to-b from-secondary to-primary overflow-x-hidden">
     <!-- Gradient Elements -->
     <div class="absolute inset-0 overflow-hidden">
         <div
@@ -12,11 +12,11 @@
     <div class="relative container mx-auto px-4">
         <div class="text-center mb-20 relative">
             <span
-                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl text-tertiary/5 font-black">ABOUT</span>
-            <h2 class="text-tertiary font-bold text-4xl md:text-5xl mb-6">About Technotaiment 2025</h2>
+                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl text-tertiary/5 select-none font-black">ABOUT</span>
+            <h2 class="text-tertiary font-bold text-4xl md:text-5xl mb-6">About Technotaiment</h2>
             <div class="w-24 h-1 bg-gradient-to-r from-tertiary to-quaternary mx-auto mb-6"></div>
-            <p class="text-quinary text-lg max-w-2xl mx-auto">Join the biggest technology and entertainment festival that
-                brings together innovation, creativity, and entertainment in one spectacular event.</p>
+            <p class="text-quinary text-lg max-w-2xl mx-auto">Join the biggest technology and entertainment festival
+                that brings together innovation, creativity, and entertainment in one spectacular event.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-20">
@@ -49,5 +49,5 @@
             </div>
         </div>
     </div>
-    <x-apps.competition />
+    <x-web.pages.competition />
 </div>
