@@ -1,6 +1,5 @@
-@extends('components.apps.layout')
-
-@section('content')
-    <x-apps.hero />
-    <x-apps.about />
-@endsection
+<x-layout>
+    <x-web.navbar />
+    <x-web.pages.hero />
+    <x-web.pages.about />
+</x-layout>
