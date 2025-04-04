@@ -1,8 +1,16 @@
 <x-admin.layout>
     <!-- Competition Info -->
     <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
-        <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
-        <p class="text-indigo-600">{{ $team->team_name }}</p>
+        <div>
+            <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
+            <p class="text-indigo-600">{{ $team->team_name }}</p>
+        </div>
+        <div class="flex items-center justify-end mb-5">
+            <a href="/members/create?id={{ $team->team_id }}"
+                class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+                Create Member
+            </a>
+        </div>
     </div>
 
     <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
