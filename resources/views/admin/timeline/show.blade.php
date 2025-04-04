@@ -4,7 +4,11 @@
         <!-- Competition Info -->
         <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
             <h2 class="text-xl font-semibold text-indigo-800">{{ $competition->competition_name }}</h2>
-            <x-markdown>{{ Str::markdown($competition->competition_description) }}</x-markdown>
+            <div class="prose">
+                <x-markdown>
+                    {!! $competition->competition_description !!}
+                </x-markdown>
+            </div>
         </div>
 
         <!-- Add Timeline Button -->
