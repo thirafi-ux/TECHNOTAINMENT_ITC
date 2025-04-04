@@ -99,6 +99,10 @@ class AdminEventController extends Controller
     public function update(UpdateEventRequest $request, Event $event)
     {
         try {
+            if($request->event_status == 'active') {
+                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+            }
+
             // Validate the request
             $validated = $request->validated();
 

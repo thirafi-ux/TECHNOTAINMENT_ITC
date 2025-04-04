@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\Achievement;
-use App\Models\Competition;
+use App\Models\Team;
 use App\Models\Event;
-use App\Models\MediaPartner;
 use App\Models\Sponsor;
 use App\Models\Timeline;
+use App\Models\Competition;
+use App\Models\MediaPartner;
+use App\Http\Controllers\Controller;
 
 class AdminDashboardController extends Controller
 {
@@ -17,19 +17,19 @@ class AdminDashboardController extends Controller
         // Get counts from your database
         $eventCount = Event::count();
         $competitionCount = Competition::count();
-        $achievementCount = Achievement::count();
+        $teamCount = Team::count();
         $sponsorCount = Sponsor::count();
         $mediaPartnerCount = MediaPartner::count();
         $timelineCount = Timeline::count();
 
         // Calculate total for percentage calculation
-        $total = $eventCount + $competitionCount + $achievementCount +
+        $total = $eventCount + $competitionCount + $teamCount +
             $sponsorCount + $mediaPartnerCount + $timelineCount;
 
         // Calculate percentages (avoid division by zero)
         $eventPercentage = $total > 0 ? round(($eventCount / $total) * 100) : 0;
         $competitionPercentage = $total > 0 ? round(($competitionCount / $total) * 100) : 0;
-        $achievementPercentage = $total > 0 ? round(($achievementCount / $total) * 100) : 0;
+        $teamPercentage = $total > 0 ? round(($teamCount / $total) * 100) : 0;
         $sponsorPercentage = $total > 0 ? round(($sponsorCount / $total) * 100) : 0;
         $mediaPartnerPercentage = $total > 0 ? round(($mediaPartnerCount / $total) * 100) : 0;
         $timelinePercentage = $total > 0 ? round(($timelineCount / $total) * 100) : 0;
@@ -113,11 +113,11 @@ class AdminDashboardController extends Controller
                 'percentage' => $competitionPercentage,
             ],
             [
-                'icon' => 'components.icons.achievement',
-                'title' => 'Achievements',
-                'value' => $achievementCount,
-                'trend' => ($achievementPercentage > 0 ? '+' : '') . $achievementPercentage . '%',
-                'trend_up' => $achievementPercentage >= 0,
+                'icon' => 'components.icons.team',
+                'title' => 'Team',
+                'value' => $teamCount,
+                'trend' => ($teamPercentage > 0 ? '+' : '') . $teamPercentage . '%',
+                'trend_up' => $teamPercentage >= 0,
                 'colors' => [
                     'bg-50' => 'bg-green-50',
                     'bg-100' => 'bg-green-100',
@@ -126,7 +126,7 @@ class AdminDashboardController extends Controller
                     'bg-up' => 'bg-green-500',
                     'bg-down' => 'bg-green-300',
                 ],
-                'percentage' => $achievementPercentage,
+                'percentage' => $teamPercentage,
             ],
             [
                 'icon' => 'components.icons.sponsor',
