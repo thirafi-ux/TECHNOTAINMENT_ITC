@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold mb-4">Edit Team</h1>
 
         <!-- Team Info -->
         <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">

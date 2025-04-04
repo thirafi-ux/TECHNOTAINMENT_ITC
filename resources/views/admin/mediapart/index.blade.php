@@ -1,7 +1,12 @@
 <x-admin.layout header="Media Partners">
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('media-partners.create') }}"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
             Create
         </a>
     </div>
@@ -26,7 +31,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full"
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
                                 src="{{ Storage::url($media_partner->media_partner_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $media_partner->media_partner_name }}</td>
