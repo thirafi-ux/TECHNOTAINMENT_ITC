@@ -21,13 +21,8 @@
 
             <!-- Event Status -->
             <x-form.select label="Event Status" id="event_status" name="event_status">
-                <option value="nonactive"
-                    {{ old('competition_status', $competition->competition_status) == 'nonactive' ? 'selected' : '' }}>
-                    Non-Active</option>
-                <option value="active"
-                    {{ old('competition_status', $competition->competition_status) == 'active' ? 'selected' : '' }}>
-                    Active
-                </option>
+                <option value="nonactive">Non-Active</option>
+                <option value="active">Active</option>
             </x-form.select>
 
             <!-- Submit Button -->
