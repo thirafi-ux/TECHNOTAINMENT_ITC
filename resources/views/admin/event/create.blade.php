@@ -1,6 +1,7 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <h1 class="text-3xl font-semibold">Add Event</h1>
+        <form id="createEventForm" action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
             <!-- Event Name -->
@@ -10,11 +11,10 @@
             <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" required />
 
             <!-- Event About -->
-            <x-form.input label="Event About" id="event_about" name="event_about" type="text" required />
+            <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" name="event_about" />
 
             <!-- Event Description -->
-            <x-form.textarea label="Event Description" id="event_description" name="event_description" type="text"
-                required />
+            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description" name="event_description" />
 
             <!-- Event Year -->
             <x-form.input label="Event Year" id="event_year" name="event_year" type="text" required />
@@ -59,6 +59,31 @@
                 fileName.textContent = 'No file selected';
                 preview.classList.add('hidden');
             }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const editorEventAbout = createEditor('#editor_event_about');
+            const editorEventDescription = createEditor('#editor_event_description');
+
+            const eventAboutField = document.querySelector('#event_about');
+            const eventDescriptionField = document.querySelector('#event_description');
+
+            if(eventDescriptionField.value) {
+                editorEventDescription.insertText(eventDescriptionField.value);
+            }
+
+            if(eventAboutField.value) {
+                editorEventAbout.insertText(eventAboutField.value);
+            }
+
+            document.querySelector('#createEventForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                eventDescriptionField.value = editorEventDescription
+                    .getMarkdown();
+                eventAboutField.value = editorEventAbout
+                    .getMarkdown();
+                e.target.submit();
+            });
         });
     </script>
 </x-admin.layout>
