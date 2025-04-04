@@ -1,3 +1,5 @@
 <x-layout>
-    <h1>Hello</h1>
+    <x-web.navbar />
+    <x-web.pages.hero />
+    <x-web.pages.about />
 </x-layout>

@@ -11,7 +11,7 @@ class UpdateTeamRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,12 @@ class UpdateTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'team_name' => 'required|string',
+            'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'team_email' => 'required|string|email',
+            'team_contact' => 'required|string',
+            'team_instance' => 'in:YES,NO',
+            'team_instance_name' => 'nullable|string',
         ];
     }
 }

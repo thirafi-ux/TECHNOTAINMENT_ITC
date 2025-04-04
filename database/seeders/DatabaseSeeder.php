@@ -6,7 +6,9 @@ use App\Models\Achievement;
 use App\Models\Competition;
 use App\Models\Event;
 use App\Models\MediaPartner;
+use App\Models\MemberTeam;
 use App\Models\Sponsor;
+use App\Models\Team;
 use App\Models\Timeline;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -40,6 +42,12 @@ class DatabaseSeeder extends Seeder
 
             // Buat 3 timeline untuk setiap competition
             Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
+
+            $teams = Team::factory(3)->create(['competition_id' => $competition->competition_id]);
+
+            foreach ($teams as $team) {
+                MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
+            }
         }
     }
 }

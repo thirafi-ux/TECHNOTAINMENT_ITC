@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Competition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,13 @@ class TeamFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'team_name' => fake()->name(),
+            'team_logo' => fake()->imageUrl(),
+            'team_email' => fake()->email(),
+            'team_contact' => fake()->phoneNumber(),
+            'team_instance' => fake()->randomElement(['YES', 'NO']),
+            'team_instance_name' => fake()->company(),
+            'competition_id' => Competition::factory(),
         ];
     }
 }

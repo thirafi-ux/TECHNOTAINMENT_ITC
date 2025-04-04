@@ -4,12 +4,31 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
 {
     /** @use HasFactory<\Database\Factories\TeamFactory> */
     use HasFactory;
+
+    protected $table = 'teams';
+    protected $primaryKey = 'team_id';
+
+    protected $fillable = [
+        'team_name',
+        'team_logo',
+        'team_email',
+        'team_contact',
+        'team_instance',
+        'team_instance_name',
+        'competition_id',
+    ];
+
+    public function competition(): BelongsTo
+    {
+        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
+    }
 
     public function members(): HasMany
     {
@@ -19,5 +38,15 @@ class Team extends Model
     public function works(): HasMany
     {
         return $this->hasMany(Work::class, 'team_id', 'team_id');
+    }
+
+    public function scopeFilter($query, array $filters): void
+    {
+        $query
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $search) =>
+                $query->where('team_name', 'like', '%' . $search . '%')
+            );
     }
 }

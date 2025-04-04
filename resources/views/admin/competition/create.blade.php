@@ -1,114 +1,48 @@
-<x-admin.layout header="Add Competition">
+<x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form id="createPostForm" action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
 
-            @error('slug')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-
             <!-- competition Name -->
-            <div>
-                <label for="competition_name" class="block text-sm font-medium text-gray-700">Competition Name</label>
-                <input type="text" name="competition_name" id="competition_name" value="{{ old('competition_name') }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('competition_name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.input label="Competition Name" id="competition_name" name="competition_name" type="text" required />
 
             <!-- competition Logo -->
-            <div>
-                <label for="competition_logo" class="block text-sm font-medium text-gray-700">Competition Logo</label>
-                <div class="mt-1 flex items-center">
-                    <label
-                        class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                        <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
-                            file</span>
-                        <input id="competition_logo" name="competition_logo" type="file" class="sr-only"
-                            accept="image/*" required>
-                    </label>
-                    <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
-                </div>
-                <div class="mt-2">
-                    <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
-                        alt="Logo preview">
-                </div>
-                @error('competition_logo')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
+                required />
 
             <!-- competition description -->
-            <div>
-                <label for="competition_description" class="block text-sm font-medium text-gray-700">Competition
-                    Description</label>
-                <input type="text" name="competition_description" id="competition_description"
-                    value="{{ old('competition_description') }}"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>
-                @error('competition_description')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.editor editorId="editor_competition_description" label="Competition Description"
+                id="competition_description" name="competition_description" required />
 
             <!-- competition information -->
-            <div>
-                <label for="competition_information" class="block text-sm font-medium text-gray-700">Competition
-                    Information</label>
-                <textarea name="competition_information" id="competition_information" rows="4"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    required>{{ old('competition_information') }}</textarea>
-                @error('competition_information')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.editor editorId="editor_competition_information" label="Competition Information"
+                id="competition_information" name="competition_information" required />
 
             <!-- competition Status -->
-            <div>
-                <label for="competition_status" class="block text-sm font-medium text-gray-700">Competition
-                    Status</label>
-                <select name="competition_status" id="competition_status"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <option value="nonactive" {{ old('competition_status"') == 'nonactive' ? 'selected' : '' }}>
-                        Non-Active</option>
-                    <option value="active" {{ old('competition_status"') == 'active' ? 'selected' : '' }}>Active
-                    </option>
-                </select>
-                @error('competition_status')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.select label="Competition Status" id="competition_status" name="competition_status">
+                <option value="nonactive" {{ old('competition_status') == 'nonactive' ? 'selected' : '' }}>
+                    Non-Active</option>
+                <option value="active" {{ old('competition_status') == 'active' ? 'selected' : '' }}>
+                    Active
+                </option>
+            </x-form.select>
 
             <!-- competition type -->
-            <div>
-                <label for="competition_type" class="block text-sm font-medium text-gray-700">Competition Type</label>
-                <select name="competition_type" id="competition_type"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <option value="Non-E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>
-                        Non-E-Sport</option>
-                    <option value="E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>E-Sport
-                    </option>
-                </select>
-                @error('competition_type')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.select label="Competition Type" id="competition_type" name="competition_type">
+                <option value="Non-E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>
+                    Non-E-Sport</option>
+                <option value="E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>
+                    E-Sport
+                </option>
+            </x-form.select>
 
             <!-- event id -->
-            <div>
-                <label for="event_id" class="block text-sm font-medium text-gray-700">Event Name</label>
-                <select name="event_id" id="event_id"
-                    class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    @foreach ($events as $event)
-                        <option value="{{ $event->event_id }}">{{ $event->event_name }}</option>
-                    @endforeach
-                </select>
-                @error('event_id')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <x-form.select label="Event Name" id="event_id" name="event_id">
+                @foreach ($events as $event)
+                    <option value="{{ $event->event_id }}">{{ $event->event_name }}</option>
+                @endforeach
+            </x-form.select>
 
             <!-- Submit Button -->
             <div class="flex justify-end">
@@ -145,5 +79,19 @@
                 preview.classList.add('hidden');
             }
         });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const editorCompetition_description = createEditor('#editor_competition_description');
+            const editorCompetition_information = createEditor('#editor_competition_information');
+
+            document.querySelector('#createPostForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.querySelector('#competition_description').value = editorCompetition_description
+                    .getMarkdown();
+                document.querySelector('#competition_information').value = editorCompetition_information
+                    .getMarkdown();
+                e.target.submit();
+            });
+        })
     </script>
 </x-admin.layout>

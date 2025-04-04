@@ -1,0 +1,93 @@
+<x-admin.layout>
+    <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+
+        <!-- Team Info -->
+        <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
+            <img class="w-28" src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
+            <h2 class="text-3xl font-semibold text-indigo-800">{{ $team->team_name }}</h2>
+        </div>
+
+        <form action="{{ route('teams.update', $team->team_id) }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
+            @csrf
+            @method('PUT')
+
+            <!-- Team Name -->
+            <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
+
+            <!-- Team Logo -->
+            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
+                <!-- Current Image Preview -->
+                @if ($team->team_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($team->team_logo) }}" class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $team->team_name }} logo">
+                    </div>
+                @endif
+            </x-form.file>
+
+            <!-- Team Email -->
+            <x-form.input label="Team Email" id="team_email" name="team_email" type="email" :default="$team->team_email"
+                required />
+
+            <!-- Team Contact -->
+            <x-form.input label="Team Contact" id="team_contact" name="team_contact" type="text" :default="$team->team_contact"
+                required />
+
+            <!-- Team Instance -->
+            <x-form.select label="Team Instance" id="team_instance" name="team_instance" required>
+                <option value="NO" {{ old('team_instance', $team->team_instance) == 'NO' ? 'selected' : '' }}>
+                    No
+                </option>
+                <option value="YES" {{ old('team_instance', $team->team_instance) == 'YES' ? 'selected' : '' }}>
+                    Yes
+                </option>
+            </x-form.select>
+
+            <!-- Team Instance Name -->
+            @if ($team->team_instance == 'YES')
+                <x-form.input label="Team Instance Name" id="team_instance" name="team_instance_name" :default="$team->team_instance_name"
+                    required />
+            @endif
+
+            <!-- Team Competition -->
+            <x-form.select label="Team Competition" id="team_competition" name="competition_id" required>
+                @foreach ($competitions as $competition)
+                    <option value="{{ $competition->competition_id }}"
+                        {{ old('team_competition', $team->competition_id) == $competition->competition_id ? 'selected' : '' }}>
+                        {{ $competition->competition_name }}
+                    </option>
+                @endforeach
+            </x-form.select>
+
+            <!-- Submit Button -->
+            <x-form.submit redirect="{{ route('teams.index') }}">
+                Update team
+            </x-form.submit>
+        </form>
+    </div>
+
+    <script>
+        // Preview image before upload
+        document.getElementById('team_logo').addEventListener('change', function(e) {
+            const fileInput = e.target;
+            const fileName = document.getElementById('file-name');
+            const preview = document.getElementById('logo-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+                preview.classList.add('hidden');
+            }
+        });
+    </script>
+</x-admin.layout>

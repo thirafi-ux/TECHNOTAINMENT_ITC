@@ -1,53 +1,35 @@
-<x-admin.layout header="Edit Sponsor">
+<x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('sponsors.update', $sponsor->sponsor_id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form action="{{ route('sponsors.update', $sponsor->sponsor_id) }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
             @method('PUT')
 
-            <div>
-                <label for="sponsor_name" class="block text-sm font-medium text-gray-700">Sponsor Name</label>
-                <input type="text" name="sponsor_name" id="sponsor_name" value="{{ $sponsor->sponsor_name }}"
-                    class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    >
-                @error('sponsor_name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <!-- Sponsor Name -->
+            <x-form.input label="Sponsor Name" id="sponsor_name" name="sponsor_name" type="text" :default="$sponsor->sponsor_name"
+                required />
 
-            <div>
-                <label for="sponsor_logo" class="block text-sm font-medium text-gray-700">Sponsor Logo</label>
-                <div class="mt-1 flex items-center">
-                    <label
-                        class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
-                        <span class="block px-4 py-2 border border-gray-300 rounded-md shadow-sm">Choose
-                            file</span>
-                        <input id="sponsor_logo" name="sponsor_logo" type="file" class="sr-only"
-                            accept="image/*" >
-                    </label>
-                    <span class="ml-3 text-sm text-gray-500" id="file-name">No file selected</span>
-                </div>
-                <div class="mt-2">
-                    <img id="logo-preview" class="hidden h-32 w-auto object-contain border rounded-md"
-                        alt="Logo preview">
-                </div>
-                @error('sponsor_logo')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <!-- Sponsor Logo -->
+            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" mode="edit">
+                <!-- Current Image Preview -->
+                @if ($sponsor->sponsor_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($sponsor->sponsor_logo) }}"
+                            class="h-32 w-auto object-contain border rounded-md"
+                            alt="{{ $sponsor->sponsor_logo }} logo">
+                    </div>
+                @endif
+            </x-form.file>
 
-            <div>
-                <label for="event_id" class="block text-sm font-medium text-gray-700">Event</label>
-                <select name="event_id" id="event_id" class="border mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    @forelse($events as $event)
-                        <option value="{{ $event->event_id }}">{{ $event->event_name }}</option>
-                    @empty
-                        <option value="">No events found</option>
-                    @endforelse
-                </select>
-                @error('event_id')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <!-- Sponsor Event -->
+            <x-form.select label="Event Name" id="event_id" name="event_id" required>
+                @forelse($events as $event)
+                    <option value="{{ $event->event_id }}">{{ $event->event_name }}</option>
+                @empty
+                    <option value="">No events found</option>
+                @endforelse
+            </x-form.select>
 
             <div class="flex justify-end">
                 <a href="{{ route('competitions.index') }}"

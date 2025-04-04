@@ -1,19 +1,5 @@
-{{-- {{ dd($competition) }} --}}
-
-<x-admin.layout header="Timeline Detail">
+<x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <!-- Success/Error Messages -->
-        @if(session('success'))
-            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
-                <p>{{ session('success') }}</p>
-            </div>
-        @endif
-
-        @if(session('error'))
-            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
-                <p>{{ session('error') }}</p>
-            </div>
-        @endif
 
         <!-- Competition Info -->
         <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
@@ -23,11 +9,12 @@
 
         <!-- Add Timeline Button -->
         <div class="mb-6 flex justify-end">
-            <button type="button"
-                   onclick="openAddModal()"
-                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            <button type="button" onclick="openAddModal()"
+                class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
                 Add Timeline
             </button>
@@ -41,41 +28,37 @@
             @forelse($competition->timelines as $timeline)
                 <div class="relative pl-20 pb-8">
                     <!-- Timeline Dot -->
-                    <div class="absolute left-[2.1rem] top-14 w-5 h-5 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100"></div>
+                    <div
+                        class="absolute left-[2.1rem] top-14 w-5 h-5 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100">
+                    </div>
 
                     <!-- Timeline Content -->
-                    <div class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-4">
+                    <div
+                        class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-4">
                         <div class="flex justify-between items-start">
                             <div class="flex items-start space-x-4">
 
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-800">{{ $timeline->timeline_name }}</h3>
-                                    <p class="text-sm text-gray-500">{{ \Carbon\Carbon::parse($timeline->timeline)->format('F d, Y') }}</p>
+                                    <p class="text-sm text-gray-500">
+                                        {{ \Carbon\Carbon::parse($timeline->timeline)->format('F d, Y') }}</p>
                                 </div>
                             </div>
                             <div class="flex space-x-2">
-                                <button type="button"
-                                        onclick="openEditModal({{ $timeline->timeline_id }})"
-                                        class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                    </svg>
-                                    <span class="ml-1">Edit</span>
-                                </button>
-
-                                <form action="{{ route('timelines.destroy', $timeline->timeline_id) }}"
-                                      method="POST"
-                                      class="inline-block"
-                                      onsubmit="return confirm('Are you sure you want to delete this timeline? This action cannot be undone.');">
+                                <x-button.action as="button" type="button" icon="components.icons.edit"
+                                    onclick="openEditModal({{ $timeline->timeline_id }})"
+                                    class="bg-indigo-50 text-indigo-700 ring-indigo-700/10 hover:bg-indigo-100">
+                                    Edit
+                                </x-button.action>
+                                <form action="{{ route('timelines.destroy', $timeline->timeline_id) }}" method="POST"
+                                    class="inline-block">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit"
-                                            class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                        </svg>
-                                        <span class="ml-1">Delete</span>
-                                    </button>
+                                    <x-button.action as="button" type="submit" icon="components.icons.delete"
+                                        onclick="event.preventDefault(); alertDeleteModal({{ $timeline->timeline_id }});"
+                                        class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
+                                        Delete
+                                    </x-button.action>
                                 </form>
                             </div>
                         </div>
@@ -86,17 +69,20 @@
                 </div>
             @empty
                 <div class="text-center py-10">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <h3 class="mt-2 text-sm font-medium text-gray-900">No timelines yet</h3>
                     <p class="mt-1 text-sm text-gray-500">Get started by creating a new timeline.</p>
                     <div class="mt-6">
-                        <button type="button"
-                                onclick="openAddModal()"
-                                class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        <button type="button" onclick="openAddModal()"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                             </svg>
                             Add Timeline
                         </button>
@@ -107,7 +93,8 @@
     </div>
 
     <!-- Add Timeline Modal -->
-    <div id="addTimelineModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="addTimelineModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Add New Timeline</h3>
@@ -116,44 +103,29 @@
                 @csrf
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
 
-                <div class="mb-4">
-                    <label for="timeline_name" class="block text-sm font-medium text-gray-700">Timeline Name</label>
-                    <input type="text" name="timeline_name" id="timeline_name"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                           required>
-                </div>
+                <!-- Timeline name -->
+                <x-form.input class="mb-4" label="Timeline Name" id="timeline_name" name="timeline_name"
+                    type="text" required />
 
-                <div class="mb-4">
-                    <label for="timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
-                    <input type="date" name="timeline" id="timeline"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                           required>
-                </div>
+                <!-- Timeline date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline" type="date"
+                    required />
 
-                <div class="mb-4">
-                    <label for="timeline_description" class="block text-sm font-medium text-gray-700">Description</label>
-                    <textarea name="timeline_description" id="timeline_description" rows="3"
-                              class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                              required></textarea>
-                </div>
+                <!-- Timeline descriptions -->
+                <x-form.textarea class="mb-4" label="Timeline Description" id="timeline_description"
+                    name="timeline_description" required />
 
-                <div class="flex justify-end space-x-3 mt-6">
-                    <button type="button"
-                            onclick="closeAddModal()"
-                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Cancel
-                    </button>
-                    <button type="submit"
-                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Save Timeline
-                    </button>
-                </div>
+                <!-- Submit button -->
+                <x-form.submit class="space-x-3 mt-6" as="button" onclick="closeAddModal()">
+                    Save Timeline
+                </x-form.submit>
             </form>
         </div>
     </div>
 
     <!-- Edit Timeline Modal -->
-    <div id="editTimelineModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="editTimelineModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Edit Timeline</h3>
@@ -162,39 +134,41 @@
                 @csrf
                 @method('PUT')
 
-                <div class="mb-4">
-                    <label for="edit_timeline_name" class="block text-sm font-medium text-gray-700">Timeline Name</label>
-                    <input type="text" name="timeline_name" id="edit_timeline_name"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                           required>
-                </div>
+                <!-- Timeline name -->
+                <x-form.input class="mb-4" label="Timeline Name" id="edit_timeline_name" name="timeline_name"
+                    type="text" required />
 
-                <div class="mb-4">
-                    <label for="edit_timeline" class="block text-sm font-medium text-gray-700">Timeline Date</label>
-                    <input type="date" name="timeline" id="edit_timeline"
-                           class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                           required>
-                </div>
+                <!-- Timeline date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline"
+                    type="date" required />
 
-                <div class="mb-4">
-                    <label for="edit_timeline_description" class="block text-sm font-medium text-gray-700">Description</label>
-                    <textarea name="timeline_description" id="edit_timeline_description" rows="3"
-                              class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                              required></textarea>
-                </div>
+                <!-- Timeline descriptions -->
+                <x-form.textarea class="mb-4" label="Timeline Description" id="edit_timeline_description"
+                    name="timeline_description" required />
 
-                <div class="flex justify-end space-x-3 mt-6">
-                    <button type="button"
-                            onclick="closeEditModal()"
-                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Cancel
-                    </button>
-                    <button type="submit"
-                            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Update Timeline
-                    </button>
-                </div>
+                <!-- Submit button -->
+                <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
+                    Update Timeline
+                </x-form.submit>
             </form>
+        </div>
+    </div>
+
+    <!-- Delete Timeline Modal -->
+    <div id="deleteModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600">
+                <h3 class="text-lg font-medium text-white">Delete Timeline</h3>
+            </div>
+            <div id="deleteTimelineForm" class="p-6">
+                <p class="text-gray-500">Are you sure you want to delete this timeline? This action cannot be undone.
+                </p>
+                <x-form.submit as="button" onclick="closeDeleteModal()" mode="delete" formId="deleteForm"
+                    class="flex justify-end space-x-3 mt-6">
+                    Delete Timeline
+                </x-form.submit>
+            </div>
         </div>
     </div>
 
@@ -206,6 +180,15 @@
 
         function closeAddModal() {
             document.getElementById('addTimelineModal').classList.add('hidden');
+        }
+
+        function alertDeleteModal(timelineId) {
+            document.getElementById('deleteModal').classList.remove('hidden');
+            document.getElementById('deleteForm').action = "/timelines/" + timelineId;
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
         }
 
         // Edit Timeline Modal Functions
@@ -239,6 +222,7 @@
         window.onclick = function(event) {
             const addModal = document.getElementById('addTimelineModal');
             const editModal = document.getElementById('editTimelineModal');
+            const deleteModal = document.getElementById('deleteModal');
 
             if (event.target === addModal) {
                 closeAddModal();
@@ -246,6 +230,10 @@
 
             if (event.target === editModal) {
                 closeEditModal();
+            }
+
+            if (event.target === deleteModal) {
+                closeDeleteModal();
             }
         }
     </script>

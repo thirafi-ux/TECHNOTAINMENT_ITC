@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Team;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,10 @@ class MemberTeamFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'member_team_name' => fake()->name(),
+            'member_team_identity' => fake()->sentence(),
+            'member_team_role' => fake()->randomElement(['Leader', 'Member', 'backup']),
+            'team_id' => Team::factory(),
         ];
     }
 }

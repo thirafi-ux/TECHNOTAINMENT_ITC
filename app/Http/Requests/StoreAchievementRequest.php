@@ -22,7 +22,10 @@ class StoreAchievementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }
 }

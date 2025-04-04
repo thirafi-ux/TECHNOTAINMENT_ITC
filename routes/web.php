@@ -2,16 +2,25 @@
 
 use App\Http\Controllers\Admin\AdminAchievementController;
 use App\Http\Controllers\Admin\AdminCompetitionController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminMediaPartnerController;
+use App\Http\Controllers\Admin\AdminMemberTeam;
 use App\Http\Controllers\Admin\AdminSponsorController;
 use App\Http\Controllers\Admin\AdminTeamController;
 use App\Http\Controllers\Admin\AdminTimelineController;
+use App\Models\Competition;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $markdown = Competition::find(26);
+
+    return view('welcome', $markdown !== null ? [
+        'markdown' => $markdown->competition_description
+    ] : [
+        'markdown' => 'not found'
+    ]);
 });
 
 Route::middleware('guest')->group(function () {
@@ -20,9 +29,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('events', AdminEventController::class);
     Route::resource('competitions', AdminCompetitionController::class);
     Route::resource('timelines', AdminTimelineController::class);
@@ -30,5 +37,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('sponsors', AdminSponsorController::class);
     Route::resource('media-partners', AdminMediaPartnerController::class);
     Route::resource('teams', AdminTeamController::class);
+    Route::resource('members', AdminMemberTeam::class);
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

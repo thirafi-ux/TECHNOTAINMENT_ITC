@@ -11,6 +11,7 @@ class Timeline extends Model
     /** @use HasFactory<\Database\Factories\TimelineFactory> */
     use HasFactory;
 
+    protected $table = 'timelines';
     protected $primaryKey = 'timeline_id';
 
     protected $fillable = [
