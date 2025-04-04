@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\TeamResource;
 use App\Models\MemberTeam;
 use App\Http\Requests\StoreMemberTeamRequest;
 use App\Http\Requests\UpdateMemberTeamRequest;
+use App\Models\Team;
 use Illuminate\Support\Facades\Log;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -21,7 +23,13 @@ class AdminMemberTeam extends Controller
      */
     public function create()
     {
-        //
+        $id = request('id');
+
+        $team = Team::find($id);
+
+        return view('admin.team.member-create', [
+            'team' => new TeamResource($team)
+        ]);
     }
 
     /**
@@ -29,7 +37,31 @@ class AdminMemberTeam extends Controller
      */
     public function store(StoreMemberTeamRequest $request)
     {
-        //
+        try {
+            $validated = $request->validated();
+
+            // Handle file upload
+            if ($request->hasFile('member_team_identity')) {
+                $file = $request->file('member_team_identity');
+                $path = $file->store('member-documents', 'public');
+                $validated['member_team_identity'] = $path;
+            }
+
+            // Create the member
+            MemberTeam::create($validated);
+
+            Alert::success('Success', 'Member added successfully');
+
+            return redirect()->back()
+                ->with('success', 'Member added successfully');
+        } catch (\Exception $e) {
+            Log::error('Error adding member: ' . $e->getMessage());
+
+            Alert::error('Error', 'Failed to add member. Please try again.');
+
+            return redirect()->back()
+                ->with('error', 'Failed to add member. Please try again.' . $e->getMessage());
+        }
     }
 
     /**
