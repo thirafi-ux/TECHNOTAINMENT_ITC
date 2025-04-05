@@ -140,7 +140,7 @@
                 @method('PUT')
 
                 <!-- Member Name -->
-                <x-form.input class="mb-4" label="Member Name" id="edit_member_name" name="member_name" type="text"
+                <x-form.input class="mb-4" label="Member Name" id="edit_member_name" name="member_team_name" type="text"
                     required />
 
                 <!-- Member Identity (File Upload) -->
@@ -149,7 +149,7 @@
                         Member Identity Document
                     </label>
                     <div class="flex items-center space-x-2">
-                        <input type="file" id="edit_member_identity" name="member_identity"
+                        <input type="file" id="edit_member_identity" name="member_team_identity"
                             class="block w-full text-sm text-gray-500
                             file:mr-4 file:py-2 file:px-4
                             file:rounded-md file:border-0
@@ -253,7 +253,7 @@
                 .then(data => {
                     console.log('Received data:', data); // Debug log
 
-                    document.getElementById('edit_member_name').value = data.member_name;
+                    document.getElementById('edit_member_name').value = data.member_team_name;
                     document.getElementById('member_team_role').value = data.member_team_role;
 
                     // Handle document display

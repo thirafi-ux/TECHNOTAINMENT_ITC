@@ -7,7 +7,7 @@
             <x-form.input label="Sponsor Name" id="sponsor_name" name="sponsor_name" type="text" required />
 
             <!-- Sponsor Logo -->
-            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" required />
+            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" accept="image/*" required />
 
             <!-- Sponsor Event -->
             <x-form.select label="Event Name" id="event_id" name="event_id" required>

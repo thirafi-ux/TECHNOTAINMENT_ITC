@@ -93,7 +93,7 @@
                 <x-form.input label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
                     required />
                 <!-- Achievement logo -->
-                <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
+                <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file" accept="image/*"
                     required />
 
                 <!-- Achievement price -->
@@ -124,7 +124,7 @@
                     type="text" required />
 
                 <!-- Achievement Logo -->
-                <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo" name="achievement_logo"
+                <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo" name="achievement_logo" accept="image/*"
                     type="file" mode="edit">
                     <!-- Current Image Preview -->
                     <div class="mt-2 mb-3" id="current-logo-container">

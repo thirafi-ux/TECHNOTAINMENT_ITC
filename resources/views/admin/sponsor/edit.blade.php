@@ -10,7 +10,7 @@
                 required />
 
             <!-- Sponsor Logo -->
-            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" mode="edit">
+            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" accept="image/*" mode="edit">
                 <!-- Current Image Preview -->
                 @if ($sponsor->sponsor_logo)
                     <div class="mt-2 mb-3">

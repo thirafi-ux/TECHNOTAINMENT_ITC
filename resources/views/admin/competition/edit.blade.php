@@ -13,7 +13,7 @@
 
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
-                mode="edit">
+                accept="image/*" mode="edit">
                 <!-- Current Image Preview -->
                 @if ($competition->competition_logo)
                     <div class="mt-2 mb-3">

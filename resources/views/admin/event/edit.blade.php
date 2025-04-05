@@ -1,8 +1,8 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold">Edit Event</h1>
-        <form id="updateEventForm" action="{{ route('events.update', $event->event_id) }}" method="POST" enctype="multipart/form-data"
-            class="space-y-6">
+        <form id="updateEventForm" action="{{ route('events.update', $event->event_id) }}" method="POST"
+            enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
 
@@ -10,7 +10,8 @@
             <x-form.input label="Event Name" id="event_name" name="event_name" type="text" :default="$event->event_name" required />
 
             <!-- Event Logo -->
-            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" mode="edit">
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" accept="image/*"
+                mode="edit">
                 <!-- Current Image Preview -->
                 @if ($event->event_logo)
                     <div class="mt-2 mb-3">
@@ -22,10 +23,12 @@
             </x-form.file>
 
             <!-- Event About -->
-            <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" :default="$event->event_about" name="event_about" />
+            <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" :default="$event->event_about"
+                name="event_about" />
 
             <!-- Event Description -->
-            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description" :default="$event->event_description" name="event_description" />
+            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description"
+                :default="$event->event_description" name="event_description" />
 
             <!-- Event Year -->
             <x-form.input label="Event Year" id="event_year" name="event_year" type="text" :default="$event->event_year"
@@ -37,8 +40,7 @@
                     {{ old('event_status', $event->event_status) == 'nonactive' ? 'selected' : '' }}>
                     Non-Active
                 </option>
-                <option value="active"
-                    {{ old('event_status', $event->event_status) == 'active' ? 'selected' : '' }}>
+                <option value="active" {{ old('event_status', $event->event_status) == 'active' ? 'selected' : '' }}>
                     Active
                 </option>
             </x-form.select>

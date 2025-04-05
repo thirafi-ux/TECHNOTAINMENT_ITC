@@ -33,7 +33,21 @@
                         </div>
                     </td>
                     <td class="px-6 py-4">{{ $member->member_team_name }}</td>
-                    <td class="px-6 py-4">{{ $member->member_team_identity }}</td>
+                    <td class="px-6 py-4">
+                        @if ($member->member_team_identity)
+                            <a href="{{ Storage::url($member->member_team_identity) }}" target="_blank"
+                                class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                View Document
+                            </a>
+                        @else
+                            <span class="text-gray-400">No document</span>
+                        @endif
+                    </td>
                     <td class="px-6 py-4">{{ $member->member_team_role }}</td>
                     <td class="px-6 py-4">
                         <div class="flex gap-2">
@@ -42,13 +56,12 @@
                                 class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
                                 Edit
                             </x-button.action>
-                            <form id="deleteForm{{ $member->member_team_id }}"
-                                action="{{ route('members.destroy', $member->member_team_id) }}" method="POST"
+                            <form action="{{ route('members.destroy', $member->member_team_id) }}" method="POST"
                                 class="inline">
                                 @csrf
                                 @method('DELETE')
-                                <x-button.action as="button" type="button" icon="components.icons.delete"
-                                    onclick="alertDeleteModal({{ $member->member_team_id }})"
+                                <x-button.action as="button" type="submit" icon="components.icons.delete"
+                                    onclick="event.preventDefault(); alertDeleteModal({{ $member->member_team_id }})"
                                     class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
                                     Delete
                                 </x-button.action>
@@ -70,20 +83,23 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Edit Member Team</h3>
             </div>
-            <form id="editModalMember" action="" method="POST" class="p-6">
+            <form id="editModalMember" action="" enctype="multipart/form-data" method="POST" class="p-6">
                 @csrf
                 @method('PUT')
 
+                <input type="hidden" name="team_id" id="team_id" value="{{ $team->team_id }}">
+
                 <!-- member name -->
-                <x-form.input class="mb-4" label="Member Name" id="edit_member_name" name="member_name" type="text"
-                    required />
+                <x-form.input class="mb-4" label="Member Name" id="edit_member_team_name" name="member_team_name"
+                    type="text" required />
 
                 <!-- member identity -->
-                <x-form.textarea class="mb-4" label="Member Identity" id="edit_member_identity" name="member_identity"
-                    required />
+                <x-form.file class="mb-4" label="Member Identity" id="edit_member_team_identity"
+                    name="member_team_identity" mode="edit" type="file"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
 
                 <!-- member role  -->
-                <x-form.select label="Member Role" id="member_team_role" name="member_team_role" required>
+                <x-form.select label="Member Role" id="edit_member_team_role" name="member_team_role" required>
                     <option value="Leader">Leader</option>
                     <option value="Member">Member</option>
                     <option value="backup">Backup</option>
@@ -106,21 +122,26 @@
             <div class="p-6">
                 <p class="text-gray-500">Are you sure you want to delete this member? This action cannot be undone.</p>
                 <div class="flex justify-end space-x-3 mt-6">
-                    <button type="button" onclick="closeDeleteModal()"
-                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">
-                        Cancel
-                    </button>
-                    <button type="button" onclick="submitDeleteForm()"
-                        class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">
+                    <x-form.submit as="button" onclick="closeDeleteModal()" mode="delete" formId="deleteForm"
+                        class="flex justify-end space-x-3 mt-6">
                         Delete Member
-                    </button>
+                    </x-form.submit>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        let currentMemberId = null;
+        document.getElementById('edit_member_team_identity').addEventListener('change', function(e) {
+            const fileInput = e.target;
+            const fileName = document.querySelector('#file-name');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+            } else {
+                fileName.textContent = 'No file selected';
+            }
+        })
 
         function closeEditModal() {
             document.getElementById('editModal').classList.add('hidden');
@@ -131,14 +152,8 @@
         }
 
         function alertDeleteModal(memberId) {
-            currentMemberId = memberId;
             document.getElementById('deleteModal').classList.remove('hidden');
-        }
-
-        function submitDeleteForm() {
-            if (currentMemberId) {
-                document.getElementById(`deleteForm${currentMemberId}`).submit();
-            }
+            document.getElementById('deleteForm').action = "/members/" + memberId;
         }
 
         function openEditModal(memberId) {
@@ -152,9 +167,9 @@
                 .then(data => {
                     console.log('Received data:', data); // Debug log
 
-                    document.getElementById('edit_member_name').value = data.member_name;
-                    document.getElementById('edit_member_identity').value = data.member_identity;
-                    document.getElementById('member_team_role').value = data.member_team_role;
+                    document.getElementById('edit_member_team_name').value = data.member_team_name;
+                    document.getElementById('edit_member_team_identity').value[0] = data.member_team_identity;
+                    document.getElementById('edit_member_team_role').value = data.member_team_role;
 
                     document.getElementById('editModalMember').action = `/members/${memberId}`;
 
