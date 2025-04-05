@@ -1,20 +1,23 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold">Add Event</h1>
-        <form id="createEventForm" action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form id="createEventForm" action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
 
             <!-- Event Name -->
             <x-form.input label="Event Name" id="event_name" name="event_name" type="text" required />
 
             <!-- Event Logo -->
-            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" required />
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" accept="image/*"
+                required />
 
             <!-- Event About -->
             <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" name="event_about" />
 
             <!-- Event Description -->
-            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description" name="event_description" />
+            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description"
+                name="event_description" />
 
             <!-- Event Year -->
             <x-form.input label="Event Year" id="event_year" name="event_year" type="text" required />
@@ -68,11 +71,11 @@
             const eventAboutField = document.querySelector('#event_about');
             const eventDescriptionField = document.querySelector('#event_description');
 
-            if(eventDescriptionField.value) {
+            if (eventDescriptionField.value) {
                 editorEventDescription.insertText(eventDescriptionField.value);
             }
 
-            if(eventAboutField.value) {
+            if (eventAboutField.value) {
                 editorEventAbout.insertText(eventAboutField.value);
             }
 

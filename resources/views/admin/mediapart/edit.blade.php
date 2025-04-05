@@ -12,7 +12,7 @@
 
             <!-- Media Partner Logo -->
             <x-form.file label="Media Partner Logo" id="media_partner_logo" name="media_partner_logo" type="file"
-                mode="edit">
+                mode="edit" accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($media_partner->media_partner_logo)
                     <div class="mt-2 mb-3">

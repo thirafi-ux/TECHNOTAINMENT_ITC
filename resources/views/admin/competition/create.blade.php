@@ -10,7 +10,7 @@
 
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
-                required />
+                accept="image/*" required />
 
             <!-- competition description -->
             <x-form.editor editorId="editor_competition_description" label="Competition Description"
@@ -88,11 +88,11 @@
             const competitionDescriptionField = document.querySelector('#competition_description');
             const competitionInformationField = document.querySelector('#competition_information');
 
-            if(competitionDescriptionField){
+            if (competitionDescriptionField) {
                 editorCompetitionDescription.insertText(competitionDescriptionField.value);
             }
 
-            if(competitionInformationField){
+            if (competitionInformationField) {
                 editorCompetitionInformation.insertText(competitionInformationField.value);
             }
 

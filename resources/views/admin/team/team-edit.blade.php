@@ -17,7 +17,7 @@
             <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
 
             <!-- Team Logo -->
-            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
+            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit" accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($team->team_logo)
                     <div class="mt-2 mb-3">

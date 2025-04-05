@@ -85,7 +85,7 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Event</h3>
             </div>
-            <div id="editTimelineForm" class="p-6">
+            <div class="p-6">
                 <p class="text-gray-500">Are you sure you want to delete this event? This action cannot be undone.</p>
                 <!-- Submit button -->
                 <x-form.submit as="button" onclick="closeDeleteModal()" mode="delete" formId="deleteForm"

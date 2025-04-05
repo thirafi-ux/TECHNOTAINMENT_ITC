@@ -10,7 +10,7 @@
 
             <!-- Media Partner Logo -->
             <x-form.file label="Media Partner Logo" id="media_partner_logo" name="media_partner_logo" type="file"
-                required />
+                accept="image/*" required />
 
             <!-- Media Partner Event -->
             <x-form.select label="Event Name" id="event_id" name="event_id" required>

@@ -22,9 +22,10 @@ class UpdateMemberTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'member_name' => 'required|string|max:255',
-            'member_identity' => 'required|string',
-            'member_team_role' => 'required|string|in:Leader,Member,backup',
+            'member_team_name' => 'required|string|max:255',
+            'member_team_identity' => 'nullable|file|mimes:pdf,doc,docx,ppt,pptx,jpg,jpeg,png|max:5120',
+            'member_team_role' => 'required|in:Leader,Member,backup',
+            'team_id' => 'required|exists:teams,team_id',
         ];
     }
 }
