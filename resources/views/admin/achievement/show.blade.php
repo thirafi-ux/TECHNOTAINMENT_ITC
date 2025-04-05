@@ -1,6 +1,16 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
+        <!-- Competition Info -->
+        <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
+            <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
+            <div class="prose">
+                <x-markdown>
+                    {!! $competition->competition_description !!}
+                </x-markdown>
+            </div>
+        </div>
+
         <!-- Add Achievement Button -->
         <div class="mb-6 flex justify-end">
             <button type="button" onclick="openAddModal()"
@@ -35,7 +45,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($achievement->achievement_logo) }}"
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($achievement->achievement_logo) }}"
                                 alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
@@ -63,7 +73,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No a$achievements found</td>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No achievements found</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -87,17 +97,16 @@
             <form action="{{ route('achievements.store') }}" method="POST" enctype="multipart/form-data"
                 class="p-6">
                 @csrf
-                <input type="hidden" name="achievement_id" value="{{ $achievement->achievement_id }}">
+                <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
 
                 <!-- Achievement name -->
-                <x-form.input label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
+                <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
                     required />
                 <!-- Achievement logo -->
                 <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file" accept="image/*"
-                    required />
 
                 <!-- Achievement price -->
-                <x-form.input label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
+                <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
                     required />
 
                 <!-- Submit button -->
