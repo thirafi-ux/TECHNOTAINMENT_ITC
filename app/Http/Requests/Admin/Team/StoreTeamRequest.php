@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Team;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreEventRequest extends FormRequest
+class StoreTeamRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -22,12 +22,7 @@ class StoreEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'event_name' => 'required|string|max:255',
-            'event_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'event_about' => 'required|string',
-            'event_description' => 'required|string',
-            'event_year' => 'required|digits:4',
-            'event_status' => 'required|in:active,nonactive',
+            //
         ];
     }
 }

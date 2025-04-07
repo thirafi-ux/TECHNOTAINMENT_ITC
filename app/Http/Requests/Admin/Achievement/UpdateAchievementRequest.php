@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Achievement;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreMediaPartnerRequest extends FormRequest
+class UpdateAchievementRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class StoreMediaPartnerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'media_partner_name' => 'required|string|max:255',
-            'media_partner_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'event_id' => 'required',
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 }

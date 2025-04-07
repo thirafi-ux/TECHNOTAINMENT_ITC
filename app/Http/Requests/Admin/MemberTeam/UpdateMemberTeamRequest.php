@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\MemberTeam;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreTimelineRequest extends FormRequest
+class UpdateMemberTeamRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,10 +22,10 @@ class StoreTimelineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'timeline_name' => 'required|string|max:255',
-            'timeline_description' => 'required|string',
-            'timeline' => 'required|date',
-            'competition_id' => 'required|exists:competitions,competition_id',
+            'member_team_name' => 'required|string|max:255',
+            'member_team_identity' => 'nullable|file|mimes:pdf,doc,docx,ppt,pptx,jpg,jpeg,png|max:5120',
+            'member_team_role' => 'required|in:Leader,Member,backup',
+            'team_id' => 'required|exists:teams,team_id',
         ];
     }
 }

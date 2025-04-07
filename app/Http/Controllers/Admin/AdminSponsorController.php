@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\SponsorResource;
 use Illuminate\Support\Facades\Storage;
-use App\Http\Requests\StoreSponsorRequest;
-use App\Http\Requests\UpdateSponsorRequest;
+use App\Http\Requests\Admin\Sponsor\StoreSponsorRequest;
+use App\Http\Requests\Admin\Sponsor\UpdateSponsorRequest;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminSponsorController extends Controller

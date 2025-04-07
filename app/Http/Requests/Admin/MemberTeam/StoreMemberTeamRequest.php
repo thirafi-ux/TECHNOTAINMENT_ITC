@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\MemberTeam;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateTeamRequest extends FormRequest
+class StoreMemberTeamRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,12 +22,10 @@ class UpdateTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'team_name' => 'required|string',
-            'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'team_email' => 'required|string|email',
-            'team_contact' => 'required|string',
-            'team_instance' => 'in:YES,NO',
-            'team_instance_name' => 'nullable|string',
+            'member_team_name' => 'required|string|max:255',
+            'member_team_identity' => 'required|file|mimes:pdf,doc,docx,ppt,pptx,jpg,jpeg,png|max:5120',
+            'member_team_role' => 'required|in:Leader,Member,backup',
+            'team_id' => 'required|exists:teams,team_id',
         ];
     }
 }

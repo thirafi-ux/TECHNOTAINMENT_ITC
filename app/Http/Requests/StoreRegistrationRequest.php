@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateTimelineRequest extends FormRequest
+class StoreRegistrationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class UpdateTimelineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'timeline_name' => 'required|string|max:255',
-            'timeline_description' => 'required|string',
-            'timeline' => 'required|date',
+            'team_name' => 'required|string',
+            'team_logo' => 'required|',
+            'members' => 'array'
         ];
     }
 }

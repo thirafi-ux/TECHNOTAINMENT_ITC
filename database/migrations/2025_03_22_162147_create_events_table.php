@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id('event_id');
             $table->string('event_name');
             $table->string('event_logo');
-            $table->string('event_about');
-            $table->text('event_description');
+            $table->longText('event_about');
+            $table->longText('event_description');
             $table->string('event_year');
             $table->enum('event_status', ['active', 'nonactive'])->default('nonactive');
             $table->timestamps();

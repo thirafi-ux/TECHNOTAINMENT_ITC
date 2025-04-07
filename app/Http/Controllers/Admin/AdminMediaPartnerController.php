@@ -10,8 +10,8 @@ use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Resources\MediaPartnerResource;
-use App\Http\Requests\StoreMediaPartnerRequest;
-use App\Http\Requests\UpdateMediaPartnerRequest;
+use App\Http\Requests\Admin\MediaPart\StoreMediaPartnerRequest;
+use App\Http\Requests\Admin\MediaPart\UpdateMediaPartnerRequest;
 
 class AdminMediaPartnerController extends Controller
 {
