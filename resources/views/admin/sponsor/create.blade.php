@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold">Add Sponsor</h1>
         <form action="{{ route('sponsors.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
@@ -19,7 +20,7 @@
             </x-form.select>
 
             <div class="flex justify-end">
-                <a href="{{ route('competitions.index') }}"
+                <a href="{{ route('sponsors.index') }}"
                     class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                     Cancel
                 </a>
