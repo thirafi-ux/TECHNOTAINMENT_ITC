@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Achievement;
-use App\Http\Requests\StoreAchievementRequest;
-use App\Http\Requests\UpdateAchievementRequest;
+use App\Http\Requests\Admin\Achievement\StoreAchievementRequest;
+use App\Http\Requests\Admin\Achievement\UpdateAchievementRequest;
 use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;

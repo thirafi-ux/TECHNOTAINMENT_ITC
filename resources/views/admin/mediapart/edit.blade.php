@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold">Edit Media Partner</h1>
         <form action="{{ route('media-partners.update', $media_partner->media_partner_id) }}" method="POST"
             enctype="multipart/form-data" class="space-y-6">
             @csrf
@@ -11,7 +12,7 @@
 
             <!-- Media Partner Logo -->
             <x-form.file label="Media Partner Logo" id="media_partner_logo" name="media_partner_logo" type="file"
-                mode="edit">
+                mode="edit" accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($media_partner->media_partner_logo)
                     <div class="mt-2 mb-3">

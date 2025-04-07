@@ -8,9 +8,9 @@ use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TeamResource;
-use App\Http\Requests\StoreTeamRequest;
 use Illuminate\Support\Facades\Storage;
-use App\Http\Requests\UpdateTeamRequest;
+use App\Http\Requests\Admin\Team\StoreTeamRequest;
+use App\Http\Requests\Admin\Team\UpdateTeamRequest;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminTeamController extends Controller

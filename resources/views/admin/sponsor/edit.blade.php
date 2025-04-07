@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold">Edit Sponsor</h1>
         <form action="{{ route('sponsors.update', $sponsor->sponsor_id) }}" method="POST" enctype="multipart/form-data"
             class="space-y-6">
             @csrf
@@ -10,7 +11,7 @@
                 required />
 
             <!-- Sponsor Logo -->
-            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" mode="edit">
+            <x-form.file label="Sponsor Logo" id="sponsor_logo" name="sponsor_logo" type="file" accept="image/*" mode="edit">
                 <!-- Current Image Preview -->
                 @if ($sponsor->sponsor_logo)
                     <div class="mt-2 mb-3">
@@ -32,7 +33,7 @@
             </x-form.select>
 
             <div class="flex justify-end">
-                <a href="{{ route('competitions.index') }}"
+                <a href="{{ route('sponsors.index') }}"
                     class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                     Cancel
                 </a>

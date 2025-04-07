@@ -1,7 +1,12 @@
 <x-admin.layout header="Events">
     <div class="flex items-center justify-end mb-5">
         <a href="{{ route('events.create') }}"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                    d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                    clip-rule="evenodd" />
+            </svg>
             Create
         </a>
     </div>
@@ -26,7 +31,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-28" src="{{ Storage::url($event->event_logo) }}" alt="logo">
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($event->event_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $event->event_name }}</td>
                         <td class="px-6 py-4">{{ $event->event_year }}</td>
@@ -80,7 +85,7 @@
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Event</h3>
             </div>
-            <div id="editTimelineForm" class="p-6">
+            <div class="p-6">
                 <p class="text-gray-500">Are you sure you want to delete this event? This action cannot be undone.</p>
                 <!-- Submit button -->
                 <x-form.submit as="button" onclick="closeDeleteModal()" mode="delete" formId="deleteForm"

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Timeline;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreMemberTeamRequest extends FormRequest
+class UpdateTimelineRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,9 @@ class StoreMemberTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'timeline_name' => 'required|string|max:255',
+            'timeline_description' => 'required|string',
+            'timeline' => 'required|date',
         ];
     }
 }

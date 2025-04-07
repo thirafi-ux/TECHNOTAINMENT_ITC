@@ -1,33 +1,31 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <h1 class="text-3xl font-semibold">Add Event</h1>
+        <form id="createEventForm" action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
 
             <!-- Event Name -->
             <x-form.input label="Event Name" id="event_name" name="event_name" type="text" required />
 
             <!-- Event Logo -->
-            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" required />
+            <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" accept="image/*"
+                required />
 
             <!-- Event About -->
-            <x-form.input label="Event About" id="event_about" name="event_about" type="text" required />
+            <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" name="event_about" />
 
             <!-- Event Description -->
-            <x-form.textarea label="Event Description" id="event_description" name="event_description" type="text"
-                required />
+            <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description"
+                name="event_description" />
 
             <!-- Event Year -->
             <x-form.input label="Event Year" id="event_year" name="event_year" type="text" required />
 
             <!-- Event Status -->
             <x-form.select label="Event Status" id="event_status" name="event_status">
-                <option value="nonactive"
-                    {{ old('competition_status', $competition->competition_status) == 'nonactive' ? 'selected' : '' }}>
-                    Non-Active</option>
-                <option value="active"
-                    {{ old('competition_status', $competition->competition_status) == 'active' ? 'selected' : '' }}>
-                    Active
-                </option>
+                <option value="nonactive">Non-Active</option>
+                <option value="active">Active</option>
             </x-form.select>
 
             <!-- Submit Button -->
@@ -64,6 +62,31 @@
                 fileName.textContent = 'No file selected';
                 preview.classList.add('hidden');
             }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const editorEventAbout = createEditor('#editor_event_about');
+            const editorEventDescription = createEditor('#editor_event_description');
+
+            const eventAboutField = document.querySelector('#event_about');
+            const eventDescriptionField = document.querySelector('#event_description');
+
+            if (eventDescriptionField.value) {
+                editorEventDescription.insertText(eventDescriptionField.value);
+            }
+
+            if (eventAboutField.value) {
+                editorEventAbout.insertText(eventAboutField.value);
+            }
+
+            document.querySelector('#createEventForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                eventDescriptionField.value = editorEventDescription
+                    .getMarkdown();
+                eventAboutField.value = editorEventAbout
+                    .getMarkdown();
+                e.target.submit();
+            });
         });
     </script>
 </x-admin.layout>

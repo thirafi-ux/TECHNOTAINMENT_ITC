@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Achievement;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateMemberTeamRequest extends FormRequest
+class UpdateAchievementRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class UpdateMemberTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'member_name' => 'required|string|max:255',
-            'member_identity' => 'required|string',
-            'member_team_role' => 'required|string|in:Leader,Member,backup',
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 }

@@ -22,7 +22,7 @@
                         </td>
                         <td class="px-6 py-4">{{ $team->competition->competition_name }}</td>
                         <td class="px-6 py-4">
-                            <img class="h-28" src="{{ Storage::url($team->team_logo) }}" alt="logo">
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($team->team_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $team->team_name }}</td>
                         <td class="px-6 py-4">{{ $team->team_email }}</td>

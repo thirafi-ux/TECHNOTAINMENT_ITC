@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold">Add Media Partner</h1>
         <form action="{{ route('media-partners.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
@@ -9,7 +10,7 @@
 
             <!-- Media Partner Logo -->
             <x-form.file label="Media Partner Logo" id="media_partner_logo" name="media_partner_logo" type="file"
-                required />
+                accept="image/*" required />
 
             <!-- Media Partner Event -->
             <x-form.select label="Event Name" id="event_id" name="event_id" required>

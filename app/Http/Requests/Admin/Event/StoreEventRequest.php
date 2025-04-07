@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Event;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreMediaPartnerRequest extends FormRequest
+class StoreEventRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,12 @@ class StoreMediaPartnerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'media_partner_name' => 'required|string|max:255',
-            'media_partner_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'event_id' => 'required',
+            'event_name' => 'required|string|max:255',
+            'event_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_about' => 'required|string',
+            'event_description' => 'required|string',
+            'event_year' => 'required|digits:4',
+            'event_status' => 'required|in:active,nonactive',
         ];
     }
 }

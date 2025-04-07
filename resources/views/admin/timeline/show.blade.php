@@ -3,8 +3,12 @@
 
         <!-- Competition Info -->
         <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
-            <h2 class="text-xl font-semibold text-indigo-800">{{ $competition->competition_name }}</h2>
-            <p class="text-indigo-600">{{ $competition->competition_description }}</p>
+            <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
+            <div class="prose">
+                <x-markdown>
+                    {!! $competition->competition_description !!}
+                </x-markdown>
+            </div>
         </div>
 
         <!-- Add Timeline Button -->

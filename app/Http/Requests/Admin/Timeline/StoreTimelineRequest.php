@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Timeline;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreAchievementRequest extends FormRequest
+class StoreTimelineRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class StoreAchievementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'achievement_name' => 'required|string|max:255',
-            'achievement_price' => 'required|string',
-            'achievement_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'timeline_name' => 'required|string|max:255',
+            'timeline_description' => 'required|string',
+            'timeline' => 'required|date',
             'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }

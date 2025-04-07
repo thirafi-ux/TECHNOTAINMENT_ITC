@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
-use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\Admin\Event\StoreEventRequest;
+use App\Http\Requests\Admin\Event\UpdateEventRequest;
 use RealRashid\SweetAlert\Facades\Alert;
-use App\Http\Requests\UpdateEventRequest;
 
 class AdminEventController extends Controller
 {
@@ -44,6 +44,11 @@ class AdminEventController extends Controller
     public function store(StoreEventRequest $request)
     {
         try {
+            // nonactive all event
+            if($request->event_status == 'active') {
+                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+            }
+
             // Validate the request
             $validated = $request->validated();
 
@@ -99,6 +104,11 @@ class AdminEventController extends Controller
     public function update(UpdateEventRequest $request, Event $event)
     {
         try {
+            // nonactive all event
+            if($request->event_status == 'active') {
+                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+            }
+
             // Validate the request
             $validated = $request->validated();
 

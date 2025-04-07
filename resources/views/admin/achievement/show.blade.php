@@ -1,6 +1,16 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
+        <!-- Competition Info -->
+        <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
+            <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
+            <div class="prose">
+                <x-markdown>
+                    {!! $competition->competition_description !!}
+                </x-markdown>
+            </div>
+        </div>
+
         <!-- Add Achievement Button -->
         <div class="mb-6 flex justify-end">
             <button type="button" onclick="openAddModal()"
@@ -35,11 +45,11 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-10 w-10 rounded-full" src="{{ Storage::url($achievement->achievement_logo) }}"
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($achievement->achievement_logo) }}"
                                 alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
-                        <td class="px-6 py-4">{{ $achievement->achievement_price }}</td>
+                        <td class="px-6 py-4">{{ Number::currency($achievement->achievement_price, 'IDR') }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
                                 <x-button.action as="button" type="button" icon="components.icons.edit"
@@ -63,7 +73,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No a$achievements found</td>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No achievements found</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -87,17 +97,17 @@
             <form action="{{ route('achievements.store') }}" method="POST" enctype="multipart/form-data"
                 class="p-6">
                 @csrf
-                <input type="hidden" name="achievement_id" value="{{ $achievement->achievement_id }}">
 
+                <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
                 <!-- Achievement name -->
-                <x-form.input label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
+                <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
                     required />
                 <!-- Achievement logo -->
                 <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
-                    required />
+                    accept="image/*" required />
 
                 <!-- Achievement price -->
-                <x-form.input label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
+                <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
                     required />
 
                 <!-- Submit button -->
@@ -109,42 +119,45 @@
     </div>
 
     <!-- Edit Achievement Modal -->
-    <div id="editAchievementModal"
-        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
-            <div class="px-6 py-4 bg-indigo-600">
-                <h3 class="text-lg font-medium text-white">Edit Achievement</h3>
+    @if (isset($achievement))
+        <div id="editAchievementModal"
+            class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+                <div class="px-6 py-4 bg-indigo-600">
+                    <h3 class="text-lg font-medium text-white">Edit Achievement</h3>
+                </div>
+                <form id="editAchievementForm" action="" method="POST" enctype="multipart/form-data"
+                    class="p-6">
+                    @csrf
+                    @method('PUT')
+
+                    <!-- Achievement Name -->
+                    <x-form.input class="mb-4" label="Achievement Name" id="edit_achievement_name"
+                        name="achievement_name" type="text" required />
+
+                    <!-- Achievement Logo -->
+                    <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo"
+                        name="achievement_logo" accept="image/*" type="file" mode="edit">
+                        <!-- Current Image Preview -->
+                        <div class="mt-2 mb-3" id="current-logo-container">
+                            <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                            <img id="current-logo" src="/placeholder.svg"
+                                class="h-32 w-auto object-contain border rounded-md" alt="Current image">
+                        </div>
+                    </x-form.file>
+
+                    <!-- Achievement Price -->
+                    <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
+                        type="number" required />
+
+                    <!-- Submit button -->
+                    <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
+                        Update Achievement
+                    </x-form.submit>
+                </form>
             </div>
-            <form id="editAchievementForm" action="" method="POST" enctype="multipart/form-data" class="p-6">
-                @csrf
-                @method('PUT')
-
-                <!-- Achievement Name -->
-                <x-form.input class="mb-4" label="Achievement Name" id="edit_achievement_name" name="achievement_name"
-                    type="text" required />
-
-                <!-- Achievement Logo -->
-                <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo" name="achievement_logo"
-                    type="file" mode="edit">
-                    <!-- Current Image Preview -->
-                    <div class="mt-2 mb-3" id="current-logo-container">
-                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                        <img id="current-logo" src="/placeholder.svg"
-                            class="h-32 w-auto object-contain border rounded-md" alt="Current image">
-                    </div>
-                </x-form.file>
-
-                <!-- Achievement Price -->
-                <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
-                    type="number" required />
-
-                <!-- Submit button -->
-                <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
-                    Update Achievement
-                </x-form.submit>
-            </form>
         </div>
-    </div>
+    @endif
 
     <!-- Delete Achievement Modal -->
     <div id="deleteModal"

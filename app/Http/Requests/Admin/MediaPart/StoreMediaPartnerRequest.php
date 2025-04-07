@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\MediaPart;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateTimelineRequest extends FormRequest
+class StoreMediaPartnerRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,9 @@ class UpdateTimelineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'timeline_name' => 'required|string|max:255',
-            'timeline_description' => 'required|string',
-            'timeline' => 'required|date',
+            'media_partner_name' => 'required|string|max:255',
+            'media_partner_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_id' => 'required',
         ];
     }
 }

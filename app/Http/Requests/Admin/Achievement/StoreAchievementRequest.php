@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Achievement;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateEventRequest extends FormRequest
+class StoreAchievementRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,12 +22,10 @@ class UpdateEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'event_name' => 'required|string|max:255',
-            'event_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'event_about' => 'required|string|max:255',
-            'event_description' => 'required|string',
-            'event_year' => 'required|string|max:4',
-            'event_status' => 'required|in:active,nonactive',
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }
 }

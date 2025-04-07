@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold mb-4">Edit Team</h1>
 
         <!-- Team Info -->
         <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
@@ -16,7 +17,7 @@
             <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
 
             <!-- Team Logo -->
-            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit">
+            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit" accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($team->team_logo)
                     <div class="mt-2 mb-3">

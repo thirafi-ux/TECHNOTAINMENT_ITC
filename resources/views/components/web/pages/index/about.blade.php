@@ -49,4 +49,5 @@
             </div>
         </div>
     </div>
+    <x-web.pages.index.competition />
 </div>

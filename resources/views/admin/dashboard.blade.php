@@ -16,7 +16,7 @@
                             <span class="from-blue-600 to-indigo-600 bg-gradient-to-r  bg-clip-text text-transparent">Welcome to Dashboard</span> 🚀
                         </h2>
                         <p class="text-neutral-500 mt-4 md:w-2/3 leading-relaxed md:text-xl">
-                            Manage your events, competitions, and achievements all in one place. Get started by
+                            Manage your events, competitions, and contributed team all in one place. Get started by
                             exploring the dashboard or creating a new event.
                         </p>
                         <div class="mt-8 flex gap-4">
@@ -86,7 +86,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
                 @foreach ($stats as $stat)
                     <div
-                        class="w-full bg-white shadow-lg rounded-xl overflow-hidden border {{ $stat['colors']['border-100'] }} transition-all duration-300 hover:shadow-xl">
+                        class="w-full bg-white shadow-lg rounded-xl flex flex-col justify-between overflow-hidden border {{ $stat['colors']['border-100'] }} transition-all duration-300 hover:shadow-xl">
                         <div class="p-5">
                             <div class="flex justify-between items-start">
                                 <div>

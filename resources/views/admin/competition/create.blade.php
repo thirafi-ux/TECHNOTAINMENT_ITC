@@ -1,5 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
+        <h1 class="text-3xl font-semibold">Add Competition</h1>
         <form id="createPostForm" action="{{ route('competitions.store') }}" method="POST" enctype="multipart/form-data"
             class="space-y-6">
             @csrf
@@ -9,7 +10,7 @@
 
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
-                required />
+                accept="image/*" required />
 
             <!-- competition description -->
             <x-form.editor editorId="editor_competition_description" label="Competition Description"
@@ -30,7 +31,7 @@
 
             <!-- competition type -->
             <x-form.select label="Competition Type" id="competition_type" name="competition_type">
-                <option value="Non-E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>
+                <option value="Non-E-Sports" {{ old('competition_type') == 'Non-E-Sports' ? 'selected' : '' }}>
                     Non-E-Sport</option>
                 <option value="E-Sports" {{ old('competition_type') == 'E-Sport' ? 'selected' : '' }}>
                     E-Sport
@@ -81,14 +82,25 @@
         });
 
         document.addEventListener("DOMContentLoaded", function() {
-            const editorCompetition_description = createEditor('#editor_competition_description');
-            const editorCompetition_information = createEditor('#editor_competition_information');
+            const editorCompetitionDescription = createEditor('#editor_competition_description');
+            const editorCompetitionInformation = createEditor('#editor_competition_information');
+
+            const competitionDescriptionField = document.querySelector('#competition_description');
+            const competitionInformationField = document.querySelector('#competition_information');
+
+            if (competitionDescriptionField) {
+                editorCompetitionDescription.insertText(competitionDescriptionField.value);
+            }
+
+            if (competitionInformationField) {
+                editorCompetitionInformation.insertText(competitionInformationField.value);
+            }
 
             document.querySelector('#createPostForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                document.querySelector('#competition_description').value = editorCompetition_description
+                document.querySelector('#competition_description').value = editorCompetitionDescription
                     .getMarkdown();
-                document.querySelector('#competition_information').value = editorCompetition_information
+                document.querySelector('#competition_information').value = editorCompetitionInformation
                     .getMarkdown();
                 e.target.submit();
             });
