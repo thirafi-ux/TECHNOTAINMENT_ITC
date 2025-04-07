@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
-use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\Admin\Event\StoreEventRequest;
+use App\Http\Requests\Admin\Event\UpdateEventRequest;
 use RealRashid\SweetAlert\Facades\Alert;
-use App\Http\Requests\UpdateEventRequest;
 
 class AdminEventController extends Controller
 {

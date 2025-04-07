@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Team;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateMediaPartnerRequest extends FormRequest
+class UpdateTeamRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,9 +22,12 @@ class UpdateMediaPartnerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'media_partner_name' => 'required|string|max:255',
-            'media_partner_logo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
-            'event_id' => 'required',
+            'team_name' => 'required|string',
+            'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'team_email' => 'required|string|email',
+            'team_contact' => 'required|string',
+            'team_instance' => 'in:YES,NO',
+            'team_instance_name' => 'nullable|string',
         ];
     }
 }

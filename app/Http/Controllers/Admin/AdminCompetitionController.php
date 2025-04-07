@@ -6,13 +6,13 @@ use App\Models\Event;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Hash;
 use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Resources\CompetitionResource;
-use App\Http\Requests\StoreCompetitionRequest;
-use App\Http\Requests\UpdateCompetitionRequest;
+use App\Http\Requests\Admin\Competition\StoreCompetitionRequest;
+use App\Http\Requests\Admin\Competition\UpdateCompetitionRequest;
 
 class AdminCompetitionController extends Controller
 {
@@ -58,7 +58,7 @@ class AdminCompetitionController extends Controller
             $validated = $request->validated();
 
             // Generate the slug
-            $validated['slug'] = Hash::make($validated['competition_name']);
+            $validated['slug'] = Str::random(10);
 
             // Handle file upload
             if ($request->hasFile('competition_logo')) {

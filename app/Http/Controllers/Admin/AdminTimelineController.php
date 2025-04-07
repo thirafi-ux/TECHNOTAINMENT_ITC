@@ -6,9 +6,9 @@ use App\Models\Timeline;
 use App\Models\Competition;
 use App\Http\Controllers\Controller;
 use RealRashid\SweetAlert\Facades\Alert;
-use App\Http\Requests\StoreTimelineRequest;
+use App\Http\Requests\Admin\Timeline\StoreTimelineRequest;
+use App\Http\Requests\Admin\Timeline\UpdateTimelineRequest;
 use App\Http\Resources\CompetitionResource;
-use App\Http\Requests\UpdateTimelineRequest;
 
 class AdminTimelineController extends Controller
 {

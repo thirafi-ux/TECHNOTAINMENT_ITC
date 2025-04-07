@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Sponsor;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateCompetitionRequest extends FormRequest
+class UpdateSponsorRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,12 +22,8 @@ class UpdateCompetitionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'competition_name' => 'required|string|max:20',
-            'competition_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'competition_type' => 'required|in:E-Sports,Non-E-Sports',
-            'competition_description' => 'required|string',
-            'competition_information' => 'required|string',
-            'competition_status' => 'required|in:active,nonactive',
+            'sponsor_name' => 'required|string|max:255',
+            'sponsor_logo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'event_id' => 'required|exists:events,event_id',
         ];
     }

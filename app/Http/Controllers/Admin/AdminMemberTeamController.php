@@ -5,12 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TeamResource;
 use App\Models\MemberTeam;
-use App\Http\Requests\StoreMemberTeamRequest;
-use App\Http\Requests\UpdateMemberTeamRequest;
+use App\Http\Requests\Admin\MemberTeam\StoreMemberTeamRequest;
+use App\Http\Requests\Admin\MemberTeam\UpdateMemberTeamRequest;
 use App\Models\Team;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use PhpParser\Node\Stmt\TryCatch;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminMemberTeamController extends Controller

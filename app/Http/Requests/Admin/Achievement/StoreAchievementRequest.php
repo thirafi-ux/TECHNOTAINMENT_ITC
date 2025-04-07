@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin\Achievement;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreTeamRequest extends FormRequest
+class StoreAchievementRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,10 @@ class StoreTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'achievement_name' => 'required|string|max:255',
+            'achievement_price' => 'required|string',
+            'achievement_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }
 }

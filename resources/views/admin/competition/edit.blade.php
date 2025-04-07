@@ -47,10 +47,10 @@
             <!-- competition type -->
             <x-form.select label="Competition Type" id="competition_type" name="competition_type">
                 <option value="Non-E-Sports"
-                    {{ old('competition_type', $competition->competition_type) == 'E-Sport' ? 'selected' : '' }}>
+                    {{ old('competition_type', $competition->competition_type) == 'E-Sports' ? 'selected' : '' }}>
                     Non-E-Sport</option>
                 <option value="E-Sports"
-                    {{ old('competition_type', $competition->competition_type) == 'E-Sport' ? 'selected' : '' }}>
+                    {{ old('competition_type', $competition->competition_type) == 'E-Sports' ? 'selected' : '' }}>
                     E-Sport
                 </option>
             </x-form.select>

@@ -49,5 +49,5 @@
             </div>
         </div>
     </div>
-    <x-web.pages.competition />
+    <x-web.pages.index.competition />
 </div>
