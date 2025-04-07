@@ -1,12 +1,12 @@
-<div id="competition" class="relative container mx-auto px-4 bg-gradient-to-br from-primary to-secondary">
+<div id="competition" class="relative w-full mx-auto px-4 bg-gradient-to-br from-primary to-secondary">
     <x-web.background />
     <div class="relative z-10">
         <!-- Header Section -->
         <div class="text-center mb-16 relative pt-12">
             <span
-                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 text-[140px] text-quaternary/85 font-black italic transform -rotate-3 select-none tracking-wider">COMPETITIONS</span>
+                class="absolute md:top-0 top-8 left-1/2 -translate-x-1/2 -translate-y-1/3 md:text-[145px] text-[47px] text-quaternary/85 font-black italic transform md:-rotate-2 -rotate-3 select-none tracking-wider">COMPETITIONS</span>
             <h2
-                class="relative text-transparent bg-clip-text bg-gradient-to-r from-secondary via-tertiary to-quaternary font-extrabold text-5xl md:text-7xl mb-6 tracking-tighter drop-shadow-lg">
+                class="relative text-transparent bg-clip-text bg-gradient-to-r from-secondary via-tertiary to-quaternary font-extrabold text-4xl md:text-7xl mb-6 tracking-tighter drop-shadow-lg">
                 Competition Categories</h2>
             <div
                 class="w-40 h-2 bg-gradient-to-r from-secondary via-tertiary to-quaternary mx-auto rounded-full animate-pulse shadow-glow">
@@ -30,9 +30,9 @@
             </div>
         </div>
 
-        <section class="py-12 space-y-20">
+        <section class="py-12 space-y-20 w-[90%] mx-auto">
             <!-- E-Sport Categories -->
-            <div id="esportContent" class="space-y-20 {{ request()->get('tab') == 'nonesport' ? 'hidden' : '' }}">
+            <div id="esportContent" class="space-y-20">
                 <!-- Mobile Legends -->
                 <div
                     class="bg-white/[0.03] backdrop-blur-lg rounded-3xl border border-white/[0.1] transition-all duration-400 hover:-translate-y-2.5 hover:shadow-[0_25px_50px_rgba(6,68,105,0.25)] hover:border-white/[0.2] relative overflow-hidden group">

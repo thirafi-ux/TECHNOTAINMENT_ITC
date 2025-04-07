@@ -10,16 +10,15 @@ use App\Http\Controllers\Admin\AdminMemberTeam;
 use App\Http\Controllers\Admin\AdminSponsorController;
 use App\Http\Controllers\Admin\AdminTeamController;
 use App\Http\Controllers\Admin\AdminTimelineController;
+use App\Http\Resources\MediaPartnerResource;
 use App\Models\Competition;
+use App\Models\MediaPartner;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $markdown = Competition::find(26);
-
-    return view('welcome', $markdown !== null ? [
-        'markdown' => $markdown->competition_description
-    ] : [
-        'markdown' => 'not found'
+    $medpart = MediaPartner::all();
+    return view('welcome', [
+        'mediaPartners' => $medpart,
     ]);
 });
 

@@ -1,3 +1,7 @@
+@props([
+    'mediaPartners' => null,
+])
+
 <div class="w-full max-w-5xl mx-auto relative">
     <!-- Media Partners -->
     <div class="mb-16 relative">

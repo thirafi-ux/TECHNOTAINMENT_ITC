@@ -1,3 +1,7 @@
+@props([
+    'mediaPartners' => null,
+])
+
 <div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden">
     <x-web.background />
     <div
@@ -29,6 +33,6 @@
                 <p>1 Triliun</p>
             </div>
         </div>
-        <x-web.mediaPartner />
+        <x-web.mediaPartner :mediaPartners="$mediaPartners" />
     </div>
 </div>
