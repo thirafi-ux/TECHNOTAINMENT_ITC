@@ -1,5 +1,7 @@
+@props(['mediaPartners'])
+
 <div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden">
-    <x-web.background />
+    <x-web.section.background />
     <div
         class="relative container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen text-center">
         <div class="mb-8">
@@ -29,6 +31,6 @@
                 <p>1 Triliun</p>
             </div>
         </div>
-        <x-web.mediaPartner />
+        <x-web.section.mediaPartner :mediaPartners="$mediaPartners" />
     </div>
 </div>

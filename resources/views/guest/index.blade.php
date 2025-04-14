@@ -1,5 +1,5 @@
 <x-layout>
-    <x-web.navbar />
-    <x-web.pages.index.hero />
-    <x-web.pages.index.about />
+    <x-web.section.navbar />
+    <x-web.section.hero :mediaPartners="$mediaPartners" />
+    <x-web.section.about />
 </x-layout>

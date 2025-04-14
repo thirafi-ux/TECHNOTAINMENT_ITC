@@ -1,3 +1,5 @@
+@props(['mediaPartners'])
+
 <div class="w-full max-w-5xl mx-auto relative">
     <!-- Media Partners -->
     <div class="mb-16 relative">
@@ -30,6 +32,21 @@
                     </div>
                 </div>
             </div>
+            @forelse ($mediaPartners as $mediaPartner)
+                <div class="group" title="{{ $mediaPartner->media_partner_name }}">
+                    <div class="w-[150px] h-[150px] relative [perspective:1000px]">
+                        <div
+                            class="w-full h-full relative [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)] bg-white/5 backdrop-blur-md p-6 group-hover:bg-white/10 transition-all duration-300 hover:[transform:translateZ(20px)]">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <img src="{{ Storage::url($mediaPartner->media_partner_logo) }}" alt="{{ $mediaPartner->media_partner_name }}"
+                                    class="h-20 w-auto mx-auto group-hover:scale-110 transition-all duration-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <h1 class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary">No Media Partners</h1>
+            @endforelse
         </div>
     </div>
 

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreRegistrationRequest;
-use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
+use App\Models\MediaPartner;
 use Illuminate\Http\Request;
+use App\Http\Resources\CompetitionResource;
+use App\Http\Requests\StoreRegistrationRequest;
+use App\Models\Sponsor;
 
 class GuestController extends Controller
 {
@@ -15,7 +17,12 @@ class GuestController extends Controller
      */
     public function index()
     {
-        return view('guest.index');
+        $mediaPartners = MediaPartner::all();
+        $sponsors = Sponsor::all();
+        return view('guest.index', [
+            'mediaPartners' => $mediaPartners,
+            'sponsors' => $sponsors,
+        ]);
     }
 
     /**

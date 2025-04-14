@@ -1,5 +1,5 @@
 <div id="competition" class="relative container mx-auto px-4 bg-gradient-to-br from-primary to-secondary">
-    <x-web.background />
+    <x-web.section.background />
     <div class="relative z-10">
         <!-- Header Section -->
         <div class="text-center mb-16 relative pt-12">
