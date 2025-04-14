@@ -25,6 +25,8 @@ class TeamFactory extends Factory
             'team_instance' => fake()->randomElement(['YES', 'NO']),
             'team_instance_name' => fake()->company(),
             'competition_id' => Competition::factory(),
+            'team_invoice' => fake()->imageUrl(),
+            'team_invoice_status' => fake()->randomElement(['decline', 'accept']),
         ];
     }
 }

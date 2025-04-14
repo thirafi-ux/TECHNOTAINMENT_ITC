@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('work_title');
             $table->string('work');
             $table->string('work_abstract');
+            $table->boolean('final')->default(0);
             $table->string('work_proposal')->nullable();
             $table->string('work_ppt')->nullable();
             $table->foreignId('team_id')

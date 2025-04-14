@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Team;
-use App\Models\MemberTeam;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
