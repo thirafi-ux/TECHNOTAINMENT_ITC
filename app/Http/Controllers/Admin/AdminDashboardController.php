@@ -76,6 +76,11 @@ class AdminDashboardController extends Controller
                 'name' => 'teams',
                 'link' => route('teams.index'),
             ],
+            [
+                'icon' => 'components.icons.work',
+                'name' => 'Works',
+                'link' => route('works.index'),
+            ]
         ];
 
         // Create stats array for the dashboard

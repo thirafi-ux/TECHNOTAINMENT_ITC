@@ -66,7 +66,12 @@ class AdminCompetitionController extends Controller
                 $validated['competition_logo'] = $logoPath;
             }
 
-            $competition = Competition::create($validated);
+            if ($request->hasFile('competition_guide_book')) {
+                $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
+                $validated['competition_guide_book'] = $guideBookPath;
+            }
+
+            Competition::create($validated);
 
             // Sweet alert
             Alert::success('Success', 'Competition created successfully.');
@@ -129,6 +134,17 @@ class AdminCompetitionController extends Controller
             unset($validated['competition_logo']);
         }
 
+        if ($request->hasFile('competition_guide_book')) {
+            if ($competition->competition_guide_book && Storage::disk('public')->exists($competition->competition_guide_book)) {
+                Storage::disk('public')->delete($competition->competition_guide_book);
+            }
+
+            $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
+            $validated['competition_guide_book'] = $guideBookPath;
+        } else {
+            unset($validated['competition_guide_book']);
+        }
+
         // Update the competition
         $competition->update($validated);
 
@@ -149,6 +165,10 @@ class AdminCompetitionController extends Controller
             // Delete the associated image file if it exists
             if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
                 Storage::disk('public')->delete($competition->competition_logo);
+            }
+
+            if ($competition->competition_guide_book && Storage::disk('public')->exists($competition->competition_guide_book)) {
+                Storage::disk('public')->delete($competition->competition_guide_book);
             }
 
             // Delete the competition

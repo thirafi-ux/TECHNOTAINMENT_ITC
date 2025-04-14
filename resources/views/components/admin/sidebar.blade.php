@@ -40,6 +40,11 @@
             'name' => 'Teams',
             'link' => route('teams.index'),
         ],
+        [
+            'icon' => 'components.icons.work',
+            'name' => 'Works',
+            'link' => route('works.index'),
+        ],
     ],
 ])
 

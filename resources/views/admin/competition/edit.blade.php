@@ -25,6 +25,20 @@
                 @endif
             </x-form.file>
 
+            <!-- competition guidebook -->
+            <x-form.file label="Competition Guidebook" id="competition_guide_book" name="competition_guide_book"
+                type="file" accept="application/pdf" mode="edit">
+                <!-- Current Image Preview -->
+                @if ($competition->competition_guide_book)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($competition->competition_guide_book) }}"
+                            class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $competition->competition_name }} logo">
+                    </div>
+                @endif
+            </x-form.file>
+
             <!-- competition description -->
             <x-form.editor editorId="editor_competition_description" label="Competition Description"
                 id="competition_description" name="competition_description" :default="$competition->competition_description" required />

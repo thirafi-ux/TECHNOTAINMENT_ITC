@@ -97,6 +97,42 @@
                     </div>
                 </div>
             </div>
+            <div class="group">
+                <div class="relative h-40 [perspective:2000px] cursor-pointer">
+                    <div
+                        class="absolute inset-0 transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-xl p-6 [backface-visibility:hidden]">
+                            <img src="{{ asset('images/teknik.png') }}" alt="Sponsor"
+                                class="w-full h-full object-contain">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-quaternary/20 backdrop-blur-xl rounded-xl p-6 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                            <div class="flex items-center justify-center h-full">
+                                <p class="text-white text-center">Fakultas Teknik Anjay</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="group">
+                <div class="relative h-40 [perspective:2000px] cursor-pointer">
+                    <div
+                        class="absolute inset-0 transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-xl p-6 [backface-visibility:hidden]">
+                            <img src="{{ asset('images/teknik.png') }}" alt="Sponsor"
+                                class="w-full h-full object-contain">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-quaternary/20 backdrop-blur-xl rounded-xl p-6 [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                            <div class="flex items-center justify-center h-full">
+                                <p class="text-white text-center">Fakultas Teknik Anjay</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
