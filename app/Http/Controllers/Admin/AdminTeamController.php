@@ -22,8 +22,8 @@ class AdminTeamController extends Controller
         $query = Team::query();
 
         $teams = $query
-            ->filter(request(['search']))
             ->with(['competition'])
+            ->filter(request(['search', 'status', 'type']))
             ->paginate(10)
             ->onEachSide(1);
 
@@ -90,6 +90,11 @@ class AdminTeamController extends Controller
                 $validated['team_logo'] = $logoPath;
             } else {
                 unset($validated['team_logo']);
+            }
+
+            // team instance name null if team instance == NO
+            if ($request->team_instance == 'NO') {
+                $validated['team_instance_name'] = null;
             }
 
             // Update the team

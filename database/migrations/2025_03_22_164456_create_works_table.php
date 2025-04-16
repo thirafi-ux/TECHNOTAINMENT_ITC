@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('works', function (Blueprint $table) {
             $table->id('work_id');
+            $table->string('token')->unique();
             $table->string('work_title');
-            $table->string('work');
+            $table->string('work')->nullable();
             $table->string('work_abstract');
             $table->boolean('final')->default(0);
             $table->string('work_proposal')->nullable();

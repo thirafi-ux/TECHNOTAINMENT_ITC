@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');
             $table->string('team_invoice');
-            $table->enum('team_invoice_status', ['decline', 'accept'])->default('decline');
+            $table->enum('team_invoice_status', ['decline', 'pending', 'accept'])->default('pending');
             $table->timestamps();
         });
     }

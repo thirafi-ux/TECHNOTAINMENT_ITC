@@ -48,5 +48,17 @@ class Team extends Model
                 fn($query, $search) =>
                 $query->where('team_name', 'like', '%' . $search . '%')
             );
+        $query
+            ->when(
+                $filters['type'] ?? false,
+                fn($query, $type) =>
+                $query->whereHas('competition', fn($query) => $query->where('competition_type', $type))
+            );
+        $query
+            ->when(
+                $filters['status'] ?? false,
+                fn($query, $status) =>
+                $query->where('team_invoice_status', $status)
+            );
     }
 }
