@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Team;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,9 +18,11 @@ class WorkFactory extends Factory
     public function definition(): array
     {
         return [
+            'token' => fake()->sentence(),
             'work_title' => fake()->sentence(),
-            'work' => fake()->file(),
+            'work' => fake()->sentence(),
             'work_abstract' => fake()->sentence(),
+            'team_id' => Team::factory(),
         ];
     }
 }
