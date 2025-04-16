@@ -17,7 +17,9 @@ class WorkFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'work_title' => fake()->sentence(),
+            'work' => fake()->file(),
+            'work_abstract' => fake()->sentence(),
         ];
     }
 }

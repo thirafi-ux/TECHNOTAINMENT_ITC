@@ -22,6 +22,7 @@ return new class extends Migration
             $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');
             $table->foreignId('event_id')
                 ->constrained('events', 'event_id');
+            $table->string('competition_guide_book');
             $table->timestamps();
         });
     }

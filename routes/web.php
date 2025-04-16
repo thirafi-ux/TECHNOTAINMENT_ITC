@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminMediaPartnerController;
 use App\Http\Controllers\Admin\AdminSponsorController;
 use App\Http\Controllers\Admin\AdminTeamController;
 use App\Http\Controllers\Admin\AdminTimelineController;
+use App\Http\Controllers\Admin\AdminWorkController;
 use App\Http\Controllers\GuestController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('media-partners', AdminMediaPartnerController::class);
     Route::resource('teams', AdminTeamController::class);
     Route::resource('members', AdminMemberTeamController::class);
+    Route::resource('works', AdminWorkController::class);
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
 });
 
