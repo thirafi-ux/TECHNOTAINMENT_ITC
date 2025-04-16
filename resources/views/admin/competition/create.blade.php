@@ -11,6 +11,7 @@
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" required />
+                
             <!-- competition guidebook -->
             <x-form.file label="Competition Guidebook" id="competition_guide_book" name="competition_guide_book"
                 type="file" accept="application/pdf" required />

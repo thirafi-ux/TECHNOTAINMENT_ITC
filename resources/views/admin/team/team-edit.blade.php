@@ -47,10 +47,9 @@
             </x-form.select>
 
             <!-- Team Instance Name -->
-            @if ($team->team_instance == 'YES')
-                <x-form.input label="Team Instance Name" id="team_instance" name="team_instance_name" :default="$team->team_instance_name"
-                    required />
-            @endif
+            <div id="team_instance_name_wrapper" class="{{ $team->team_instance == 'NO' ? 'hidden' : '' }}">
+                <x-form.input label="Team Instance Name" id="team_instance_name" name="team_instance_name" :default="$team->team_instance_name" required />
+            </div>
 
             <!-- Team Competition -->
             <x-form.select label="Team Competition" id="team_competition" name="competition_id" required>
@@ -88,6 +87,15 @@
             } else {
                 fileName.textContent = 'No file selected';
                 preview.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('team_instance').addEventListener('change', function() {
+            teamInstanceName = document.getElementById('team_instance_name_wrapper');
+            if(this.value == 'YES') {
+                teamInstanceName.classList.remove('hidden');
+            } else if(this.value == 'NO') {
+                teamInstanceName.classList.add('hidden');
             }
         });
     </script>
