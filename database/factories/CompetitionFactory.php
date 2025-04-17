@@ -22,10 +22,10 @@ class CompetitionFactory extends Factory
             'slug' => fake()->slug(),
             'competition_name' => fake()->company(),
             'competition_logo' => fake()->imageUrl(),
+            'competition_guide_book' => fake()->imageUrl(),
             'competition_description' => fake()->sentence(),
             'competition_information' => fake()->sentence(),
             'event_id' => null,
-            'competition_guide_book' => fake()->imageUrl(),
         ];
     }
 }

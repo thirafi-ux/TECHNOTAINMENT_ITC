@@ -26,18 +26,22 @@
             </x-form.file>
 
             <!-- competition guidebook -->
-            <x-form.file label="Competition Guidebook" id="competition_guide_book" name="competition_guide_book"
-                type="file" accept="application/pdf" mode="edit">
-                <!-- Current Image Preview -->
-                @if ($competition->competition_guide_book)
-                    <div class="mt-2 mb-3">
-                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                        <img src="{{ Storage::url($competition->competition_guide_book) }}"
-                            class="h-32 w-auto object-contain rounded-md"
-                            alt="{{ $competition->competition_name }} logo">
-                    </div>
-                @endif
-            </x-form.file>
+            <div class="mb-4">
+                <label for="competition_guide_book" class="block text-sm font-medium text-gray-700 mb-1">
+                    Competition Guidebook
+                </label>
+                <div class="flex items-center space-x-2">
+                    <input type="file" id="competition_guide_book" name="competition_guide_book"
+                        class="block w-full text-sm text-gray-500
+                        file:mr-4 file:py-2 file:px-4
+                        file:rounded-md file:border-0
+                        file:text-sm file:font-semibold
+                        file:bg-indigo-50 file:text-indigo-700
+                        hover:file:bg-indigo-100"
+                        accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
+                </div>
+                <p>Leave empty to keep the current guidebook</p>
+            </div>
 
             <!-- competition description -->
             <x-form.editor editorId="editor_competition_description" label="Competition Description"
