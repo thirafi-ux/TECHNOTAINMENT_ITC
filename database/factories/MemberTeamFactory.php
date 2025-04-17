@@ -19,8 +19,8 @@ class MemberTeamFactory extends Factory
     {
         return [
             'member_team_name' => fake()->name(),
-            'member_team_identity' => fake()->file(),
-            'member_team_role' => fake()->randomElement(['Leader', 'Member', 'Backup']),
+            'member_team_identity' => fake()->imageUrl(),
+            'member_team_role' => fake()->randomElement(['Leader', 'Member', 'backup']),
             'team_id' => Team::factory(),
         ];
     }

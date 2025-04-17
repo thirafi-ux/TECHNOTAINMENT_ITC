@@ -17,6 +17,7 @@ class Event extends Model
     protected $fillable = [
         'event_name',
         'event_logo',
+        'event_theme',
         'event_about',
         'event_description',
         'event_year',

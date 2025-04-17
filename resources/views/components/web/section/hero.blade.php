@@ -1,4 +1,4 @@
-@props(['mediaPartners'])
+@props(['mediaPartners', 'event', 'sponsors'])
 
 <div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden">
     <x-web.section.background />
@@ -7,10 +7,10 @@
         <div class="mb-8">
             <h2 class="text-quaternary font-semibold text-xl mb-2">UKMFT-ITC Presents</h2>
             <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
-                TECHNOTAIMENT <span class="text-tertiary">2025</span>
+                {{ Str::upper(value: $event->event_name) }} <span class="text-tertiary">{{ $event->event_year }}</span>
             </h1>
             <p class="text-quinary text-xl md:text-2xl max-w-2xl mx-auto">
-                Unleash Your Innovation in Technology and Entertainment
+                {{ $event->event_theme }}
             </p>
         </div>
 
@@ -31,6 +31,6 @@
                 <p>1 Triliun</p>
             </div>
         </div>
-        <x-web.section.mediaPartner :mediaPartners="$mediaPartners" />
+        <x-web.section.mediaPartner :mediaPartners="$mediaPartners" :sponsors="$sponsors" />
     </div>
 </div>

@@ -19,21 +19,6 @@
                             Manage your events, competitions, and contributed team all in one place. Get started by
                             exploring the dashboard or creating a new event.
                         </p>
-                        <div class="mt-8 flex gap-4">
-                            <a href="{{ route('events.index') }}"
-                                class="bg-gradient-to-r from-blue-500 to-indigo-600 py-2.5 px-5 rounded-lg text-white font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-300/50 flex items-center gap-2">
-                                <span>Get Started</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                </svg>
-                            </a>
-                            <a href="#"
-                                class="py-2.5 px-5 rounded-lg border border-blue-100 text-blue-600 font-semibold transition-all duration-200 hover:bg-blue-50">
-                                View Tutorial
-                            </a>
-                        </div>
                     </div>
                     <img class="w-full md:w-1/2 md:absolute -bottom-5 -right-5 mt-5 transition-all duration-300 hover:-translate-y-2"
                         src="{{ asset('undraw_firmware_3fxd.png') }}" alt="undraw firmware">

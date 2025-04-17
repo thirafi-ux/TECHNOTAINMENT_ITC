@@ -1,15 +1,14 @@
 <x-admin.layout header="Competitions">
-    <div class="flex items-center justify-end mb-5 space-x-4">
-        <div class="flex items-center space-x-2">
+    <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4">
+        <div class="flex items-center space-x-1 md:space-x-2">
             <label for="status" class="text-sm font-medium text-gray-700">Status:</label>
             <div class="relative">
                 <select name="status" id="status"
-                    class="appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
-                    <option value="">All Status</option>
-                    <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                    <option value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive
-                    </option>
+                    <option class="text-gray-900" value="">All Status</option>
+                    <option class="text-gray-900" value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                    <option class="text-gray-900" value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -23,15 +22,14 @@
         </div>
 
         <div class="flex items-center space-x-2">
-            <label for="type" class="text-sm font-medium text-gray-700">Type:</label>
+            <label for="type" class="text-xs md:text-sm font-medium text-gray-700">Type:</label>
             <div class="relative">
                 <select name="type" id="type"
-                    class="appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
-                    <option value="">All Types</option>
-                    <option value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
-                    <option value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports
-                    </option>
+                    <option class="text-gray-900" value="">All Types</option>
+                    <option class="text-gray-900" value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
+                    <option class="text-gray-900" value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -45,7 +43,7 @@
         </div>
 
         <a href="{{ route('competitions.create') }}"
-            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+            class="text-xs md:text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd"
                     d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
@@ -140,32 +138,6 @@
         {{ $competitions->appends(request()->query())->links() }}
     </div>
 
-    <script>
-        function applyFilters() {
-            const status = document.getElementById('status').value;
-            const type = document.getElementById('type').value;
-
-            let url = new URL(window.location.href);
-            let params = new URLSearchParams(url.search);
-
-            // Update or remove status parameter
-            if (status) {
-                params.set('status', status);
-            } else {
-                params.delete('status');
-            }
-
-            // Update or remove type parameter
-            if (type) {
-                params.set('type', type);
-            } else {
-                params.delete('type');
-            }
-
-            // Redirect to the filtered URL
-            window.location.href = `${url.pathname}?${params.toString()}`;
-        }
-    </script>
     <!-- Delete Competition Modal -->
     <div id="deleteModal"
         class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
@@ -201,6 +173,31 @@
             if (event.target === deleteModal) {
                 closeDeleteModal();
             }
+        }
+
+        function applyFilters() {
+            const status = document.getElementById('status').value;
+            const type = document.getElementById('type').value;
+
+            let url = new URL(window.location.href);
+            let params = new URLSearchParams(url.search);
+
+            // Update or remove status parameter
+            if (status) {
+                params.set('status', status);
+            } else {
+                params.delete('status');
+            }
+
+            // Update or remove type parameter
+            if (type) {
+                params.set('type', type);
+            } else {
+                params.delete('type');
+            }
+
+            // Redirect to the filtered URL
+            window.location.href = `${url.pathname}?${params.toString()}`;
         }
     </script>
 

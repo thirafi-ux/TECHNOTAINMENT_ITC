@@ -2,12 +2,17 @@
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
         <!-- Competition Info -->
-        <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
-            <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-            <div class="prose">
-                <x-markdown>
-                    {!! $competition->competition_description !!}
-                </x-markdown>
+        <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
+            <div class="w-28 h-28 flex-shrink-0">
+                <img src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
+                <div class="prose">
+                    <x-markdown>
+                        {!! $competition->competition_description !!}
+                    </x-markdown>
+                </div>
             </div>
         </div>
 
@@ -24,60 +29,62 @@
             </button>
         </div>
 
-        <!-- Achievements table -->
-        <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">achievement LOGO</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">achievement NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT PRICE</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                @forelse($competition->achievements as $achievement)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center">
-                                <div class="font-medium text-gray-900">{{ $achievement->achievement_id }}
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4">
-                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($achievement->achievement_logo) }}"
-                                alt="logo">
-                        </td>
-                        <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
-                        <td class="px-6 py-4">{{ Number::currency($achievement->achievement_price, 'IDR') }}</td>
-                        <td class="px-6 py-4">
-                            <div class="flex gap-2">
-                                <x-button.action as="button" type="button" icon="components.icons.edit"
-                                    onclick="openEditModal({{ $achievement->achievement_id }})"
-                                    class="bg-indigo-50 text-indigo-700 ring-indigo-700/10 hover:bg-indigo-100">
-                                    Edit
-                                </x-button.action>
-                                <form action="{{ route('achievements.destroy', $achievement->achievement_id) }}"
-                                    method="POST" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <x-button.action as="button" type="submit"
-                                        onclick="event.preventDefault(); alertDeleteModal({{ $achievement->achievement_id }});"
-                                        icon="components.icons.delete"
-                                        class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
-                                        Delete
-                                    </x-button.action>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
+        <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
+            <!-- Achievements table -->
+            <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
+                <thead class="bg-gray-50">
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No achievements found</td>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT LOGO</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT NAME</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT PRICE</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="divide-y divide-gray-100 border-t border-gray-100">
+                    @forelse($competition->achievements as $achievement)
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="font-medium text-gray-900">{{ $achievement->achievement_id }}
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($achievement->achievement_logo) }}"
+                                    alt="logo">
+                            </td>
+                            <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
+                            <td class="px-6 py-4">Rp{{ number_format($achievement->achievement_price, 0, ',', '.') }}</td>
+                            <td class="px-6 py-4">
+                                <div class="flex gap-2">
+                                    <x-button.action as="button" type="button" icon="components.icons.edit"
+                                        onclick="openEditModal({{ $achievement->achievement_id }})"
+                                        class="bg-indigo-50 text-indigo-700 ring-indigo-700/10 hover:bg-indigo-100">
+                                        Edit
+                                    </x-button.action>
+                                    <form action="{{ route('achievements.destroy', $achievement->achievement_id) }}"
+                                        method="POST" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <x-button.action as="button" type="submit"
+                                            onclick="event.preventDefault(); alertDeleteModal({{ $achievement->achievement_id }});"
+                                            icon="components.icons.delete"
+                                            class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
+                                            Delete
+                                        </x-button.action>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-4 text-center text-gray-500">No achievements found</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
         <!-- Pagination if needed -->
         @if (isset($achievements) && $achievements->hasPages())
