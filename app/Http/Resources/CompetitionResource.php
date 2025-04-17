@@ -26,6 +26,7 @@ class CompetitionResource extends JsonResource
             'event' => new EventResource($this->event_id),
             'achievements' => AchievementResource::collection($this->achievements),
             'timelines' => TimelineResource::collection($this->timelines),
+            'announcements' => AnnouncementResource::collection($this->announcements),
         ];
     }
 }
