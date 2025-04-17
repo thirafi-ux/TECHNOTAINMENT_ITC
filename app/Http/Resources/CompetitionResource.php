@@ -22,6 +22,7 @@ class CompetitionResource extends JsonResource
             'competition_description' => $this->competition_description,
             'competition_information' => $this->competition_information,
             'competition_status' => $this->competition_status,
+            'competition_fee' => $this->competition_fee,
             'event' => new EventResource($this->event_id),
             'achievements' => AchievementResource::collection($this->achievements),
             'timelines' => TimelineResource::collection($this->timelines),

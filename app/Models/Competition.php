@@ -24,6 +24,7 @@ class Competition extends Model
         'competition_description',
         'competition_information',
         'competition_status',
+        'competition_fee',
         'event_id',
     ];
 

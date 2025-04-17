@@ -34,13 +34,14 @@
                     <input type="file" id="competition_guide_book" name="competition_guide_book"
                         class="block w-full text-sm text-gray-500
                         file:mr-4 file:py-2 file:px-4
-                        file:rounded-md file:border-0
+                        file:rounded-md
                         file:text-sm file:font-semibold
-                        file:bg-indigo-50 file:text-indigo-700
-                        hover:file:bg-indigo-100"
+                        file:text-indigo-700
+                        cursor-pointer hover:file:bg-indigo-100
+                        file:border file:border-gray-300"
                         accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
                 </div>
-                <p>Leave empty to keep the current guidebook</p>
+                <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current guidebook</p>
             </div>
 
             <!-- competition description -->

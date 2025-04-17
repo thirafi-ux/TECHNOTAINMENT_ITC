@@ -21,12 +21,23 @@ class GuestController extends Controller
         $event = Event::where('event_status', 'active')->first();
         $mediaPartners = MediaPartner::where('event_id', $event->event_id)->get();
         $sponsors = Sponsor::where('event_id', $event->event_id)->get();
-        $competitions = Competition::where('event_id', $event->event_id)->get();
+        $esports = Competition::where('event_id', $event->event_id)
+            ->where('competition_status', 'active')
+            ->where('competition_type', 'E-Sports')
+            ->with(['achievements'])
+            ->get();
+        $nonesports = Competition::where('event_id', $event->event_id)
+            ->where('competition_status', 'active')
+            ->where('competition_type', 'Non-E-Sports')
+            ->with(['achievements'])
+            ->get();
         return view('guest.index', [
             'mediaPartners' => $mediaPartners,
             'sponsors' => $sponsors,
             'event' => $event,
-            'competitions' => $competitions,
+            // 'competitions' => $competitions,
+            'esports' => $esports,
+            'nonesports' => $nonesports,
         ]);
     }
 
