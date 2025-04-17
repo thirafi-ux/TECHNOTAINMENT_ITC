@@ -17,8 +17,9 @@ class Competition extends Model
     protected $primaryKey = 'competition_id';
     protected $fillable = [
         'competition_name',
-        'competition_logo',
+        'competition_logo', 
         'competition_type',
+        'competition_guide_book',
         'slug',
         'competition_description',
         'competition_information',
@@ -39,6 +40,11 @@ class Competition extends Model
     public function timelines(): HasMany
     {
         return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
+    }
+
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(Announcement::class, 'competition_id', 'competition_id');
     }
 
     /**

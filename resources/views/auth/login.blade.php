@@ -40,6 +40,12 @@
                             required>
                     </div>
 
+                    @if (session('error'))
+                        <div class="alert alert-danger">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
                     <button type="submit"
                         class="w-full bg-blue-primary hover:bg-blue-secondary text-white font-medium py-3 rounded-lg transition duration-300">
                         CONTINUE
