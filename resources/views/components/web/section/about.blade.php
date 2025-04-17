@@ -17,8 +17,11 @@
                 class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl text-tertiary/5 select-none font-black">ABOUT</span>
             <h2 class="text-tertiary font-bold text-4xl md:text-5xl mb-6">About {{ $event->event_name }}</h2>
             <div class="w-24 h-1 bg-gradient-to-r from-tertiary to-quaternary mx-auto mb-6"></div>
-            <p class="text-quinary text-lg max-w-2xl mx-auto">Join the biggest technology and entertainment festival
-                that brings together innovation, creativity, and entertainment in one spectacular event.</p>
+            <p class="text-quinary text-lg max-w-2xl mx-auto">
+                Join the biggest technology and entertainment festival
+                that brings together innovation, creativity, and entertainment in one spectacular event.
+                {{ $event->event_about }}
+            </p>
         </div>
     </div>
 </div>
