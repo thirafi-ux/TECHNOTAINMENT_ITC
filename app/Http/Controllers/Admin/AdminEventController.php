@@ -59,7 +59,7 @@ class AdminEventController extends Controller
             }
 
             // Create the event
-            $event = Event::create($validated);
+            Event::create($validated);
 
             // Sweet alert
             Alert::success('Success', 'Event created successfully.');

@@ -11,6 +11,9 @@
             <!-- Event Logo -->
             <x-form.file label="Event Logo" id="event_logo" name="event_logo" type="file" accept="image/*"
                 required />
+            
+            <!-- Event Theme -->
+            <x-form.input label="Event Theme" id="event_theme" name="event_theme" type="text" required />
 
             <!-- Event About -->
             <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" name="event_about" />

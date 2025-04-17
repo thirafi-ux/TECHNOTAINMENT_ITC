@@ -2,12 +2,17 @@
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
         <!-- Competition Info -->
-        <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
-            <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-            <div class="prose">
-                <x-markdown>
-                    {!! $competition->competition_description !!}
-                </x-markdown>
+        <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
+            <div class="w-28 h-28 flex-shrink-0">
+                <img src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
+                <div class="prose">
+                    <x-markdown>
+                        {!! $competition->competition_description !!}
+                    </x-markdown>
+                </div>
             </div>
         </div>
 
@@ -27,21 +32,20 @@
         <!-- Timeline Display -->
         <div class="relative">
             <!-- Vertical Line -->
-            <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-indigo-200"></div>
+            <div class="absolute left-2 md:left-8 top-0 bottom-0 w-0.5 bg-indigo-200"></div>
 
             @forelse($competition->timelines as $timeline)
-                <div class="relative pl-20 pb-8">
+                <div class="relative pl-10 md:pl-20 pb-8">
                     <!-- Timeline Dot -->
                     <div
-                        class="absolute left-[2.1rem] top-14 w-5 h-5 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100">
+                        class="absolute left-[0.6rem] md:left-[2.1rem] top-14 w-5 h-5 rounded-full bg-indigo-600 transform -translate-x-1/2 border-4 border-indigo-100">
                     </div>
 
                     <!-- Timeline Content -->
                     <div
                         class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-4">
-                        <div class="flex justify-between items-start">
+                        <div class="flex flex-col md:flex-row md:justify-between items-start gap-4 md:gap-0">
                             <div class="flex items-start space-x-4">
-
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-800">{{ $timeline->timeline_name }}</h3>
                                     <p class="text-sm text-gray-500">

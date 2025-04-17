@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Work;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\WorkResource;
+use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Requests\Admin\Work\StoreWorkRequest;
 use App\Http\Requests\Admin\Work\UpdateWorkRequest;
 
@@ -14,7 +17,16 @@ class AdminWorkController extends Controller
      */
     public function index()
     {
-        return view('admin.work.index');
+        $query = Work::query();
+
+        $works = $query
+            ->filter(request(['search', 'team']))
+            ->paginate(10)
+            ->onEachSide(1);
+
+        return view('admin.work.index',
+            ['works' => WorkResource::collection($works)]
+        );
     }
 
     /**
@@ -62,6 +74,25 @@ class AdminWorkController extends Controller
      */
     public function destroy(Work $work)
     {
-        //
+        try {
+            // Delete the work
+            $work->delete();
+
+            // Sweet alert
+            Alert::success('Success', 'Work deleted successfully.');
+
+            // Redirect with success message
+            return redirect()->route('works.index');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error deleting work: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to delete work. Please try again.' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('works.index')
+                ->with('error', 'Failed to delete work. Please try again.' . $e->getMessage());
+        }
     }
 }

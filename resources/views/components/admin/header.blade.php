@@ -14,7 +14,7 @@
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
             </svg>
-            <button type="submit" class="bg-blue-tertiary rounded-r-lg px-4 py-2 text-white">Search</button>
+            <button type="submit" class="bg-blue-500 rounded-r-lg px-4 py-2 text-white">Search</button>
         </form>
         <div class="flex gap-5 items-center">
             <div class="w-10 h-10 rounded-full bg-blue-tertiary"></div>

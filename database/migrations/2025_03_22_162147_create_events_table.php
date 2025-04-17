@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('event_id');
             $table->string('event_name');
             $table->string('event_logo');
+            $table->string('event_theme');
             $table->longText('event_about');
             $table->longText('event_description');
             $table->string('event_year');

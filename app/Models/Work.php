@@ -2,17 +2,43 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Team;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Work extends Model
 {
     /** @use HasFactory<\Database\Factories\WorkFactory> */
     use HasFactory;
 
+    protected $table = 'works';
+
+    protected $primaryKey = 'work_id';
+
+    protected $fillable = [
+        'token',
+        'work_title',
+        'work',
+        'work_abstract',
+        'final',
+        'work_proposal',
+        'work_ppt',
+        'team_id',
+    ];
+
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'team_id', 'team_id');
+    }
+
+    public function scopeFilter($query, array $filters): void
+    {
+        $query
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $search) =>
+                $query->whereHas('team', fn($query) => $query->where('team_name', 'like', '%' . $search . '%'))
+            );
     }
 }

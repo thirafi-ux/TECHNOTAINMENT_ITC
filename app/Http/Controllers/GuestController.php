@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
+use App\Models\Sponsor;
 use App\Models\Competition;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
 use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\StoreRegistrationRequest;
-use App\Models\Sponsor;
 
 class GuestController extends Controller
 {
@@ -17,11 +18,15 @@ class GuestController extends Controller
      */
     public function index()
     {
-        $mediaPartners = MediaPartner::all();
-        $sponsors = Sponsor::all();
+        $event = Event::where('event_status', 'active')->first();
+        $mediaPartners = MediaPartner::where('event_id', $event->event_id)->get();
+        $sponsors = Sponsor::where('event_id', $event->event_id)->get();
+        $competitions = Competition::where('event_id', $event->event_id)->get();
         return view('guest.index', [
             'mediaPartners' => $mediaPartners,
             'sponsors' => $sponsors,
+            'event' => $event,
+            'competitions' => $competitions,
         ]);
     }
 

@@ -24,6 +24,7 @@ class UpdateEventRequest extends FormRequest
         return [
             'event_name' => 'required|string|max:255',
             'event_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'event_theme' => 'required|string',
             'event_about' => 'required|string',
             'event_description' => 'required|string',
             'event_year' => 'required|digits:4',
