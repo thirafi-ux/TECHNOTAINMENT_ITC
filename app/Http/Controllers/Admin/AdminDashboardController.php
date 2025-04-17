@@ -80,6 +80,11 @@ class AdminDashboardController extends Controller
                 'icon' => 'components.icons.work',
                 'name' => 'Works',
                 'link' => route('works.index'),
+            ],
+            [
+                'icon' => 'components.icons.announcement',
+                'name' => 'Announcements',
+                'link' => route('announcements.index'),
             ]
         ];
 

@@ -51,11 +51,12 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4">
-                                <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($achievement->achievement_logo) }}"
-                                    alt="logo">
+                                <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
+                                    src="{{ Storage::url($achievement->achievement_logo) }}" alt="logo">
                             </td>
                             <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
-                            <td class="px-6 py-4">Rp{{ number_format($achievement->achievement_price, 0, ',', '.') }}</td>
+                            <td class="px-6 py-4">Rp{{ number_format($achievement->achievement_price, 0, ',', '.') }}
+                            </td>
                             <td class="px-6 py-4">
                                 <div class="flex gap-2">
                                     <x-button.action as="button" type="button" icon="components.icons.edit"
@@ -107,15 +108,15 @@
 
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
                 <!-- Achievement name -->
-                <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name" type="text"
-                    required />
+                <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name"
+                    type="text" required />
                 <!-- Achievement logo -->
                 <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
                     accept="image/*" required />
 
                 <!-- Achievement price -->
-                <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price" type="number"
-                    required />
+                <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price"
+                    type="number" required />
 
                 <!-- Submit button -->
                 <x-form.submit as="button" onclick="closeAddModal()" class="flex justify-end space-x-3 mt-6">
