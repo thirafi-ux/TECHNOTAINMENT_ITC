@@ -25,6 +25,7 @@ class CompetitionFactory extends Factory
             'competition_guide_book' => fake()->imageUrl(),
             'competition_description' => fake()->sentence(),
             'competition_information' => fake()->sentence(),
+            'competition_fee' => 50000,
             'event_id' => null,
         ];
     }

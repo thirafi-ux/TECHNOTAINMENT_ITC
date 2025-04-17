@@ -21,17 +21,18 @@
                                 class="absolute inset-0 transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
                                 <div
                                     class="absolute inset-0 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-xl p-6 [backface-visibility:hidden]">
-                                    <img src="{{ asset('images/teknik.png') }}" alt="Sponsor"
+                                    <img src="{{ Storage::url($sponsor->sponsor_logo) }}" alt="{{ $sponsor->sponsor_name }}"
                                         class="w-full h-full object-contain">
                                 </div>
                                 <div
                                     class="absolute inset-0 bg-gradient-to-br from-tertiary/20 to-quaternary/20 backdrop-blur-xl rounded-xl p-6 [transform:rotateY(180deg)] [backface-visibility:hidden]">
                                     <div class="flex items-center justify-center h-full">
-                                        <p class="text-white text-center">Fakultas Teknik Anjay</p>
+                                        <p class="text-white text-center">{{ $sponsor->sponsor_name }}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <p class="text-white font-semibold">{{ $sponsor->sponsor_name }}</p>
                     </div>
                 @endforeach
             </div>
@@ -48,7 +49,7 @@
                 {{ '<Media Partners />' }}
             </span>
         </h3>
-        <div class="flex flex-wrap justify-center gap-4">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-8 md:gap-y-4">
             @forelse ($mediaPartners as $mediaPartner)
                 <div class="group" title="{{ $mediaPartner->media_partner_name }}">
                     <div class="w-[150px] h-[150px] relative [perspective:1000px]">
@@ -59,6 +60,7 @@
                                     class="h-20 w-auto mx-auto group-hover:scale-110 transition-all duration-300">
                             </div>
                         </div>
+                        <p class="text-white font-semibold mt-2">{{ $mediaPartner->media_partner_name }}</p>
                     </div>
                 </div>
             @empty

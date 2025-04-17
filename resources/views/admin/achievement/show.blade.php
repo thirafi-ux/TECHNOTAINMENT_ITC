@@ -9,9 +9,7 @@
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
                 <div class="prose">
-                    <x-markdown>
-                        {!! $competition->competition_description !!}
-                    </x-markdown>
+                    {{ $competition->competition_description }}
                 </div>
             </div>
         </div>

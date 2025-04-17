@@ -29,6 +29,7 @@ class UpdateCompetitionRequest extends FormRequest
             'competition_description' => 'required|string',
             'competition_information' => 'required|string',
             'competition_status' => 'required|in:active,nonactive',
+            'competition_fee' => 'require|numeric|gt:0',
             'event_id' => 'required|exists:events,event_id',
         ];
     }
