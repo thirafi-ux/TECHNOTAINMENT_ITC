@@ -22,6 +22,9 @@
                 @endif
             </x-form.file>
 
+            <!-- Event Theme -->
+            <x-form.input label="Event Theme" id="event_theme" name="event_theme" type="text" :default="$event->event_theme" required />
+
             <!-- Event About -->
             <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" :default="$event->event_about"
                 name="event_about" />

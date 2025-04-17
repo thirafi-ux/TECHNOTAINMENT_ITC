@@ -7,10 +7,10 @@
         <div class="mb-8">
             <h2 class="text-quaternary font-semibold text-xl mb-2">UKMFT-ITC Presents</h2>
             <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
-                {{ $event->event_name }} <span class="text-tertiary">{{ $event->event_year }}</span>
+                {{ Str::upper(value: $event->event_name) }} <span class="text-tertiary">{{ $event->event_year }}</span>
             </h1>
             <p class="text-quinary text-xl md:text-2xl max-w-2xl mx-auto">
-                Unleash Your Innovation in Technology and Entertainment
+                {{ $event->event_theme }}
             </p>
         </div>
 
