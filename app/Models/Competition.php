@@ -19,6 +19,7 @@ class Competition extends Model
         'competition_name',
         'competition_logo',
         'competition_type',
+        'competition_guide_book',
         'slug',
         'competition_description',
         'competition_information',

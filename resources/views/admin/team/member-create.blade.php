@@ -185,7 +185,7 @@
                 <x-form.select label="Member Role" id="member_team_role" name="member_team_role" required>
                     <option value="Leader">Leader</option>
                     <option value="Member">Member</option>
-                    <option value="backup">Backup</option>
+                    <option value="Backup">Backup</option>
                 </x-form.select>
 
                 <!-- Submit Button -->

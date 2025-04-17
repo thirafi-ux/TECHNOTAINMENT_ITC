@@ -60,6 +60,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION TYPE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION GUIDE BOOK</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
@@ -79,6 +80,21 @@
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ ucfirst($competition->competition_type) }}</td>
+                        <td class="px-6 py-4">
+                            @if ($competition->competition_guide_book)
+                                <a href="{{ Storage::url($competition->competition_guide_book) }}" target="_blank"
+                                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                    View Document
+                                </a>
+                            @else
+                                <span class="text-gray-400">No document</span>
+                            @endif
+                        </td>
                         <td class="px-6 py-4">
                             <span
                                 class="inline-flex items-center gap-1 rounded-full {{ $competition->competition_status === 'active' ? 'bg-green-50' : 'bg-red-50' }} px-2 py-1 text-xs font-semibold {{ $competition->competition_status === 'active' ? 'text-green-600' : 'text-red-600' }}">
@@ -123,7 +139,8 @@
     </div>
 
     <!-- Delete Competition Modal -->
-    <div id="deleteModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div id="deleteModal"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
         <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
             <div class="px-6 py-4 bg-indigo-600">
                 <h3 class="text-lg font-medium text-white">Delete Competition</h3>

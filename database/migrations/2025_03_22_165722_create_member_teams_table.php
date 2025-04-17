@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('member_team_id');
             $table->string('member_team_name');
             $table->string('member_team_identity');
-            $table->enum('member_team_role', ['Leader', 'Member', 'backup']);
+            $table->enum('member_team_role', ['Leader', 'Member', 'Backup']);
             $table->foreignId('team_id')
                 ->constrained('teams', 'team_id');
             $table->timestamps();
