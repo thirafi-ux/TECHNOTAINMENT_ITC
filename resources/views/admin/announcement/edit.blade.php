@@ -1,9 +1,10 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <h1 class="text-3xl font-semibold">Edit announcement</h1>
-        <form id="createEventForm" action="{{ route('announcements.store') }}" method="POST" enctype="multipart/form-data"
+        <h1 class="text-3xl font-semibold">Edit Announcement</h1>
+        <form id="createEventForm" action="{{ route('announcements.update', $announcement->announcement_id) }}" method="POST" enctype="multipart/form-data"
             class="space-y-6">
             @csrf
+            @method('PUT')
 
             <!-- announcement title -->
             <x-form.input label="announcement title" id="announcement_title" name="announcement_title" type="text"
@@ -34,11 +35,10 @@
         document.addEventListener('DOMContentLoaded', function() {
             const editorAnnouncementDescription = createEditor('#editor_announcement_description');
 
-            const announcementDescriptionField = document.querySelector('#editor_announcement_description');
+            const announcementDescriptionField = document.querySelector('#announcement_description');
 
-            if (announcementDescriptionField.value) {
-                editorAnnouncementDescription.insertText(announcementDescriptionField.value);
-            }
+            editorAnnouncementDescription.insertText(announcementDescriptionField.value);
+            console.log(announcementDescriptionField.value);
 
             document.querySelector('#createEventForm').addEventListener('submit', function(e) {
                 e.preventDefault();

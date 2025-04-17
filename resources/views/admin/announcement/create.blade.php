@@ -1,6 +1,6 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-        <h1 class="text-3xl font-semibold">Add announcement</h1>
+        <h1 class="text-3xl font-semibold">Add Announcement</h1>
         <form id="createAnnouncementForm" action="{{ route('announcements.store') }}" method="POST" class="space-y-6">
             @csrf
 
@@ -9,7 +9,7 @@
                 required />
 
             <!-- announcement description -->
-            <x-form.editor editorId="editor_announcement_description" label="announcement description"
+            <x-form.editor editorId="editor_announcement_description" label="Announcement Description"
                 id="announcement_description" name="announcement_description" />
 
             <!-- competition id -->

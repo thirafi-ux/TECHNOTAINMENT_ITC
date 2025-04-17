@@ -35,8 +35,8 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">announcement TITLE</th>
-                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">announcement DESCRIPTION</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ANNOUNCEMENT TITLE</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ANNOUNCEMENT DESCRIPTION</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                     </tr>
                 </thead>
