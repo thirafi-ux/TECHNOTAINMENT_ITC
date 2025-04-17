@@ -20,35 +20,5 @@
             <p class="text-quinary text-lg max-w-2xl mx-auto">Join the biggest technology and entertainment festival
                 that brings together innovation, creativity, and entertainment in one spectacular event.</p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-20">
-            <div
-                class="group bg-secondary/20 backdrop-blur-lg rounded-xl p-6 hover:bg-secondary/30 transition-all duration-300">
-                <div class="text-tertiary text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h3 class="text-white font-bold text-xl mb-2">Lorem ipsum dolor</h3>
-                <p class="text-quinary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam quos
-                    necessitatibus sapiente hic a accusantium laboriosam magni</p>
-            </div>
-            <div
-                class="group bg-secondary/20 backdrop-blur-lg rounded-xl p-6 hover:bg-secondary/30 transition-all duration-300">
-                <div class="text-tertiary text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h3 class="text-white font-bold text-xl mb-2">Lorem ipsum dolor</h3>
-                <p class="text-quinary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam quos
-                    necessitatibus sapiente hic a accusantium laboriosam magni</p>
-            </div>
-            <div
-                class="group bg-secondary/20 backdrop-blur-lg rounded-xl p-6 hover:bg-secondary/30 transition-all duration-300">
-                <div class="text-tertiary text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h3 class="text-white font-bold text-xl mb-2">Lorem ipsum dolor</h3>
-                <p class="text-quinary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam quos
-                    necessitatibus sapiente hic a accusantium laboriosam magni</p>
-            </div>
-        </div>
     </div>
 </div>
