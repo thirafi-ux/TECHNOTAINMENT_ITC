@@ -1,21 +1,22 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAchievementController;
-use App\Http\Controllers\Admin\AdminCompetitionController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GuestController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Admin\AdminTeamController;
+use App\Http\Controllers\Admin\AdminWorkController;
+use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminSponsorController;
+use App\Http\Controllers\Admin\AdminTimelineController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminMemberTeamController;
-use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\Admin\AdminEventController;
+use App\Http\Controllers\Admin\AdminAchievementController;
+use App\Http\Controllers\Admin\AdminCompetitionController;
+use App\Http\Controllers\Admin\AdminAnnouncementController;
 use App\Http\Controllers\Admin\AdminMediaPartnerController;
-use App\Http\Controllers\Admin\AdminSponsorController;
-use App\Http\Controllers\Admin\AdminTeamController;
-use App\Http\Controllers\Admin\AdminTimelineController;
-use App\Http\Controllers\Admin\AdminWorkController;
-use App\Http\Controllers\GuestController;
-use Illuminate\Support\Facades\Route;
 
 // Auth
-Route::middleware('guest')->group(function () {
+Route::middleware(['guest', 'throttle:5,1'])->group(function () {
     Route::get('/auth/login', [AuthController::class, 'create']);
     Route::post('/auth/login', [AuthController::class, 'store'])->name('login');
 });
@@ -32,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('teams', AdminTeamController::class);
     Route::resource('members', AdminMemberTeamController::class);
     Route::resource('works', AdminWorkController::class);
+    Route::resource('announcements', AdminAnnouncementController::class);
     Route::delete('/logout', [AuthController::class, 'destroy'])->name('logout');
 });
 

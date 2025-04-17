@@ -41,6 +41,11 @@ class Competition extends Model
         return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
     }
 
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(Announcement::class, 'competition_id', 'competition_id');
+    }
+
     /**
      * Scope a query search
      */
