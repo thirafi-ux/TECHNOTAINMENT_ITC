@@ -11,7 +11,7 @@ class StoreAnnouncementRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,9 @@ class StoreAnnouncementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'announcement_title' => 'required|string|max:30',
+            'announcement_description' => 'required|string',
+            'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }
 }
