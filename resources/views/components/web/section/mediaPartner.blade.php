@@ -32,7 +32,7 @@
                                 </div>
                             </div>
                         </div>
-                        <p class="text-white font-semibold">{{ $sponsor->sponsor_name }}</p>
+                        <p class="text-quinary font-semibold">{{ $sponsor->sponsor_name }}</p>
                     </div>
                 @endforeach
             </div>
@@ -49,7 +49,7 @@
                 {{ '<Media Partners />' }}
             </span>
         </h3>
-        <div class="flex flex-wrap justify-center gap-x-4 gap-y-8 md:gap-y-4">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-14 md:gap-y-20">
             @forelse ($mediaPartners as $mediaPartner)
                 <div class="group" title="{{ $mediaPartner->media_partner_name }}">
                     <div class="w-[150px] h-[150px] relative [perspective:1000px]">
@@ -60,7 +60,7 @@
                                     class="h-20 w-auto mx-auto group-hover:scale-110 transition-all duration-300">
                             </div>
                         </div>
-                        <p class="text-white font-semibold mt-2">{{ $mediaPartner->media_partner_name }}</p>
+                        <p class="text-quinary font-semibold mt-2">{{ $mediaPartner->media_partner_name }}</p>
                     </div>
                 </div>
             @empty

@@ -119,9 +119,9 @@
 
             document.querySelector('#createPostForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                document.querySelector('#competition_description').value = editorCompetitionDescription
+                competitionDescriptionField.value = editorCompetitionDescription
                     .getMarkdown();
-                document.querySelector('#competition_information').value = editorCompetitionInformation
+                competitionInformationField.value = editorCompetitionInformation
                     .getMarkdown();
                 e.target.submit();
             });
