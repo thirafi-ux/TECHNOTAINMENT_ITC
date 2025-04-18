@@ -35,7 +35,6 @@ class GuestController extends Controller
             'mediaPartners' => $mediaPartners,
             'sponsors' => $sponsors,
             'event' => $event,
-            // 'competitions' => $competitions,
             'esports' => $esports,
             'nonesports' => $nonesports,
         ]);
@@ -74,6 +73,4 @@ class GuestController extends Controller
     {
         //
     }
-
-
 }
