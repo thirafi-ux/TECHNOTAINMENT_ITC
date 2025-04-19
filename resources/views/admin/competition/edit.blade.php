@@ -142,19 +142,14 @@
     <script>
         // Preview image before upload
         document.addEventListener("DOMContentLoaded", function() {
-            const editorCompetitionDescription = createEditor('#editor_competition_description');
             const editorCompetitionInformation = createEditor('#editor_competition_information');
 
-            const competitionDescriptionField = document.querySelector('#competition_description');
             const competitionInformationField = document.querySelector('#competition_information');
 
-            editorCompetitionDescription.insertText(competitionDescriptionField.value);
             editorCompetitionInformation.insertText(competitionInformationField.value);
 
             document.querySelector('#updateCompetitionForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                competitionDescriptionField.value = editorCompetitionDescription
-                    .getMarkdown();
                 competitionInformationField.value = editorCompetitionInformation
                     .getMarkdown();
                 e.target.submit();
