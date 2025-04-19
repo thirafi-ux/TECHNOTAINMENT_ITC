@@ -24,12 +24,14 @@ class StoreCompetitionRequest extends FormRequest
         return [
             'competition_name' => 'required|string|max:20',
             'competition_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_second_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_third_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_guide_book' => 'required|file|mimes:pdf|max:2048',
             'competition_type' => 'required|in:E-Sports,Non-E-Sports',
             'competition_description' => 'required|string',
             'competition_information' => 'required|string',
             'competition_status' => 'required|in:active,nonactive',
-            'competition_fee' => 'require|numeric|gt:0',
+            'competition_fee' => 'required|numeric|gt:0',
             'event_id' => 'required|exists:events,event_id',
         ];
     }

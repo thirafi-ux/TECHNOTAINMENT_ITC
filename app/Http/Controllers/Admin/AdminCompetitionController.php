@@ -66,6 +66,16 @@ class AdminCompetitionController extends Controller
                 $validated['competition_logo'] = $logoPath;
             }
 
+            if ($request->hasFile('competition_second_logo')) {
+                $logoPath = $request->file('competition_second_logo')->store('competition-logos', 'public');
+                $validated['competition_second_logo'] = $logoPath;
+            }
+
+            if ($request->hasFile('competition_third_logo')) {
+                $logoPath = $request->file('competition_third_logo')->store('competition-logos', 'public');
+                $validated['competition_third_logo'] = $logoPath;
+            }
+
             if ($request->hasFile('competition_guide_book')) {
                 $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
                 $validated['competition_guide_book'] = $guideBookPath;
@@ -132,6 +142,28 @@ class AdminCompetitionController extends Controller
             $validated['competition_logo'] = $logoPath;
         } else {
             unset($validated['competition_logo']);
+        }
+
+        if ($request->hasFile('competition_second_logo')) {
+            if ($competition->competition_second_logo && Storage::disk('public')->exists($competition->competition_second_logo)) {
+                Storage::disk('public')->delete($competition->competition_second_logo);
+            }
+            
+            $logoPath = $request->file('competition_second_logo')->store('competition-logos', 'public');
+            $validated['competition_second_logo'] = $logoPath;
+        } else {
+            unset($validated['competition_second_logo']);
+        }
+
+        if ($request->hasFile('competition_third_logo')) {
+            if ($competition->competition_third_logo && Storage::disk('public')->exists($competition->competition_third_logo)) {
+                Storage::disk('public')->delete($competition->competition_third_logo);
+            }
+
+            $logoPath = $request->file('competition_third_logo')->store('competition-logos', 'public');
+            $validated['competition_third_logo'] = $logoPath;
+        } else {
+            unset($validated['competition_third_logo']);
         }
 
         if ($request->hasFile('competition_guide_book')) {

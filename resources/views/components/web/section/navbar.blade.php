@@ -27,14 +27,14 @@
                         class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
                         Announcement
                     </a>
-                    <a href="#contact"
+                    <a href="#footer"
                         class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
                         Contact
                     </a>
                 </nav>
             </div>
             <div class="hidden md:flex items-center">
-                <a href="#register"
+                <a href="#competition" data-section="competition"
                     class="nav-link items-center p-2 lg:px-6 lg:py-2 border-2 border-quaternary text-sm font-medium rounded-full shadow-sm text-quaternary hover:text-secondary hover:bg-quaternary transition-all duration-300 transform">
                     Daftar Sekarang
                 </a>

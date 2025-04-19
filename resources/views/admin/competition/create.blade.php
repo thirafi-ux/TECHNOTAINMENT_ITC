@@ -12,6 +12,14 @@
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" required />
 
+            <!-- competition second Logo -->
+            <x-form.file label="Competition Second Logo" id="competition_second_logo" name="competition_second_logo" type="file"
+                accept="image/*" fileName="second-file-name" preview="second-logo-preview" required />
+
+            <!-- competition third Logo -->
+            <x-form.file label="Competition Third Logo" id="competition_third_logo" name="competition_third_logo" type="file"
+                accept="image/*" fileName="third-file-name" preview="third-logo-preview" required />
+
             <!-- competition guidebook -->
             <div class="mb-4">
                 <label for="competition_guide_book" class="block text-sm font-medium text-gray-700 mb-1">
@@ -31,8 +39,7 @@
             </div>
 
             <!-- competition description -->
-            <x-form.editor editorId="editor_competition_description" label="Competition Description"
-                id="competition_description" name="competition_description" required />
+            <x-form.textarea label="Competition Description" id="competition_description" name="competition_description" required />
 
             <!-- competition information -->
             <x-form.editor editorId="editor_competition_information" label="Competition Information"
@@ -102,16 +109,50 @@
             }
         });
 
+        // Preview second image before upload
+        document.getElementById('competition_second_logo').addEventListener('change', function(e) {
+            const secondFileInput = e.target;
+            const secondFileName = document.getElementById('second-file-name');
+            const secondPreview = document.getElementById('second-logo-preview');
+            if (secondFileInput.files && secondFileInput.files[0]) {
+                secondFileName.textContent = secondFileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    secondPreview.src = e.target.result;
+                    secondPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(secondFileInput.files[0]);
+            } else {
+                secondFileInput.textContent = 'No file selected';
+                secondPreview.classList.add('hidden');
+            }
+        });
+
+        // Preview third image before upload
+        document.getElementById('competition_third_logo').addEventListener('change', function(e) {
+            const thirdFileInput = e.target;
+            const thirdFileName = document.getElementById('third-file-name');
+            const thirdPreview = document.getElementById('third-logo-preview');
+            if (thirdFileInput.files && thirdFileInput.files[0]) {
+                thirdFileName.textContent = thirdFileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    thirdPreview.src = e.target.result;
+                    thirdPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(thirdFileInput.files[0]);
+            } else {
+                thirdFileInput.textContent = 'No file selected';
+                thirdPreview.classList.add('hidden');
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
-            const editorCompetitionDescription = createEditor('#editor_competition_description');
             const editorCompetitionInformation = createEditor('#editor_competition_information');
 
-            const competitionDescriptionField = document.querySelector('#competition_description');
             const competitionInformationField = document.querySelector('#competition_information');
-
-            if (competitionDescriptionField) {
-                editorCompetitionDescription.insertText(competitionDescriptionField.value);
-            }
 
             if (competitionInformationField) {
                 editorCompetitionInformation.insertText(competitionInformationField.value);
@@ -119,8 +160,6 @@
 
             document.querySelector('#createPostForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                competitionDescriptionField.value = editorCompetitionDescription
-                    .getMarkdown();
                 competitionInformationField.value = editorCompetitionInformation
                     .getMarkdown();
                 e.target.submit();

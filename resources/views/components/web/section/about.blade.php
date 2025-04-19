@@ -18,8 +18,6 @@
             <h2 class="text-tertiary font-bold text-4xl md:text-5xl mb-6">About {{ $event->event_name }}</h2>
             <div class="w-24 h-1 bg-gradient-to-r from-tertiary to-quaternary mx-auto mb-6"></div>
             <p class="text-quinary text-lg max-w-2xl mx-auto">
-                Join the biggest technology and entertainment festival
-                that brings together innovation, creativity, and entertainment in one spectacular event.
                 {{ $event->event_about }}
             </p>
         </div>

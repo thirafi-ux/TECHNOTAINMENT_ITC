@@ -41,7 +41,7 @@
                     </div>
 
                     @if (session('error'))
-                        <div class="alert alert-danger">
+                        <div class="text-red-600">
                             {{ session('error') }}
                         </div>
                     @endif

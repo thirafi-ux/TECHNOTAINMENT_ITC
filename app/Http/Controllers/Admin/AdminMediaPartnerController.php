@@ -23,7 +23,8 @@ class AdminMediaPartnerController extends Controller
         $query = MediaPartner::query();
 
         $mediaPartners = $query
-            ->filter(request(['search']))
+            ->with(['event'])
+            ->filter(request(['search', 'status', 'type']))
             ->paginate(10)
             ->onEachSide(1);
 

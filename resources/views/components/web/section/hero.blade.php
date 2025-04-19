@@ -5,7 +5,7 @@
     <div
         class="relative container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen text-center">
         <div class="mb-8">
-            <h2 class="text-quaternary font-semibold text-xl mb-2">UKMFT-ITC Presents</h2>
+            <h2 class="text-quaternary font-semibold text-xl mb-2">UKMFT-ITC Present</h2>
             <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
                 {{ Str::upper(value: $event->event_name) }} <span class="text-tertiary">{{ $event->event_year }}</span>
             </h1>
