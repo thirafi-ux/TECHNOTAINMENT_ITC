@@ -22,7 +22,8 @@ class AdminSponsorController extends Controller
         $query = Sponsor::query();
 
         $sponsors = $query
-            ->filter(request(['search']))
+            ->with(['event'])
+            ->filter(request(['search', 'status']))
             ->paginate(10)
             ->onEachSide(1);
 

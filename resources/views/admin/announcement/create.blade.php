@@ -1,12 +1,17 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold">Add Announcement</h1>
-        <form id="createAnnouncementForm" action="{{ route('announcements.store') }}" method="POST" class="space-y-6">
+        <form id="createAnnouncementForm" action="{{ route('announcements.store') }}" method="POST" class="space-y-6" enctype="multipart/form-data"
+            class="space-y-6">
             @csrf
 
             <!-- announcement title -->
             <x-form.input label="announcement title" id="announcement_title" name="announcement_title" type="text"
                 required />
+            
+            <!-- announcement photo -->
+            <x-form.file label="Announcement Photo" id="announcement_photo" name="announcement_photo" type="file"
+                accept="image/*" required />
 
             <!-- announcement description -->
             <x-form.editor editorId="editor_announcement_description" label="Announcement Description"
@@ -31,6 +36,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Create editor
             const editorAnnouncementDescription = createEditor('#editor_announcement_description');
 
             const announcementDescriptionField = document.querySelector('#announcement_description');
@@ -46,5 +52,26 @@
                 e.target.submit();
             });
         });
+
+        document.getElementById('announcement_photo').addEventListener('change', function(e) {
+            // Preview image before upload
+            const fileInput = e.target;
+            const fileName = document.getElementById('file-name');
+            const preview = document.getElementById('logo-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+                preview.classList.add('hidden');
+            }
+        })
     </script>
 </x-admin.layout>

@@ -1,5 +1,5 @@
 <x-admin.layout>
-    <div class="w-full h-full min-h-[100dvh] bg-white shadow-lg rounded-3xl p-5">
+    <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
 
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">

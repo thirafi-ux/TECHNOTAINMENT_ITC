@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Team;
+use App\Models\Competition;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -39,6 +40,12 @@ class Work extends Model
                 $filters['search'] ?? false,
                 fn($query, $search) =>
                 $query->whereHas('team', fn($query) => $query->where('team_name', 'like', '%' . $search . '%'))
+            );
+        $query
+            ->when(
+                $filters['status'] ?? false,
+                fn($query, $status) =>
+                $query->whereHas('team.competition', fn($query) => $query->where('competition_status', $status))
             );
     }
 }

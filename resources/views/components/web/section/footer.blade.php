@@ -1,5 +1,3 @@
-<footer id="footer" class="px-4 divide-y bg-black">
-    <div class="container flex flex-col justify-between py-10 mx-auto space-y-8 lg:flex-row lg:space-y-0">
 <footer class="bg-gradient-to-r from-gray-900 to-gray-800">
     <div class="container flex flex-col justify-between py-12 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-6">
         <div class="lg:w-1/3">

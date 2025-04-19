@@ -20,7 +20,8 @@ class AdminWorkController extends Controller
         $query = Work::query();
 
         $works = $query
-            ->filter(request(['search', 'team']))
+            ->with(['team'])
+            ->filter(request(['search', 'status']))
             ->paginate(10)
             ->onEachSide(1);
 

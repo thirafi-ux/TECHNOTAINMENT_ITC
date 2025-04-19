@@ -77,13 +77,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No media partners found</td>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No media partner found</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-
     <!-- Pagination -->
     <div class="mt-4">
         {{ $mediaPartners->links() }}

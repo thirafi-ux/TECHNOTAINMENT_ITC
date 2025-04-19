@@ -1,10 +1,9 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
-            <div class="w-28 h-28 flex-shrink-0">
-                <img src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+            <div class="flex-shrink-0">
+                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
@@ -17,7 +16,8 @@
         </div>
 
         <!-- Add announcement Button -->
-        <div class="mb-6 flex justify-end">
+        <div class="mb-6 flex justify-between flex-wrap gap-y-4 items-center">
+            <p class="text-gray-500 italic">NB: Tap photo to view</p>
             <button type="button" onclick="addAnnouncement({{ $competition->competition_id }})"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -26,7 +26,7 @@
                         d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
                 Add announcement
-                </butt>
+            </button>
         </div>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
@@ -36,6 +36,7 @@
                     <tr>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ANNOUNCEMENT TITLE</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ANNOUNCEMENT PHOTO</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ANNOUNCEMENT DESCRIPTION</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                     </tr>
@@ -50,6 +51,16 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4">{{ $announcement->announcement_title }}</td>
+                            <td class="px-6 py-4">
+                                @if($announcement->announcement_photo)
+                                    <a href="{{ Storage::url($announcement->announcement_photo) }}" target="_blank">
+                                        <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
+                                            src="{{ Storage::url($announcement->announcement_photo) }}" alt="logo">
+                                    </a>
+                                @else
+                                    <p class="text-gray-500">No photo</p>
+                                @endif
+                            </td>
                             <td class="px-6 py-4">{{ $announcement->announcement_description }}
                             </td>
                             <td class="px-6 py-4">
