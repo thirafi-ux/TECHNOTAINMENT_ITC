@@ -36,12 +36,8 @@
                 <a href="/registration/{{ $competition->slug }}"
                     class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">
                     Register Now
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
+                    <x-icons.arrowRight width="20" height="20"
+                        class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                 </a>
                 <p class="mt-4 text-white/70">Limited slots available. Registration closes on August 30, 2024.</p>
             </div>
