@@ -26,7 +26,7 @@
 
             <div class="rounded-md">
                 <p class="text-sm text-gray-500">Logo Placement</p>
-                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/primary_logo.png') }}" alt="{{ $competition->competition_name }}">
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/primary_logo.png') }}" alt="primary logo">
             </div>
 
             <!-- competition second Logo -->
@@ -45,7 +45,7 @@
 
             <div class="rounded-md">
                 <p class="text-sm text-gray-500">Second Logo Placement</p>
-                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/second_logo.png') }}" alt="{{ $competition->competition_name }}">
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/second_logo.png') }}" alt="second logo">
             </div>
 
             <!-- competition Logo -->
@@ -64,7 +64,7 @@
 
             <div class="rounded-md">
                 <p class="text-sm text-gray-500">Third Logo Placement</p>
-                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/third_logo.png') }}" alt="{{ $competition->competition_name }}">
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/third_logo.png') }}" alt="third logo">
             </div>
 
             <!-- competition guidebook -->

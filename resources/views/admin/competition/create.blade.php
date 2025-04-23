@@ -12,14 +12,29 @@
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" required />
 
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/primary_logo.png') }}" alt="primary logo">
+            </div>
+
             <!-- competition second Logo -->
             <x-form.file label="Competition Second Logo" id="competition_second_logo" name="competition_second_logo" type="file"
                 accept="image/*" fileName="second-file-name" preview="second-logo-preview" required />
+
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Second Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/second_logo.png') }}" alt="second logo">
+            </div>
 
             <!-- competition third Logo -->
             <x-form.file label="Competition Third Logo" id="competition_third_logo" name="competition_third_logo" type="file"
                 accept="image/*" fileName="third-file-name" preview="third-logo-preview" required />
 
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Third Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/third_logo.png') }}" alt="third logo">
+            </div>
+            
             <!-- competition guidebook -->
             <div class="mb-4">
                 <label for="competition_guide_book" class="block text-sm font-medium text-gray-700 mb-1">

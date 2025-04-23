@@ -82,5 +82,11 @@ class Competition extends Model
                 fn($query, $type) =>
                 $query->where('competition_type', $type)
             );
+        $query
+            ->when(
+                $filters['event_status'] ?? false,
+                fn($query, $eventStatus) =>
+                $query->whereHas('event', fn($query) => $query->where('event_status', $eventStatus))
+            );
     }
 }

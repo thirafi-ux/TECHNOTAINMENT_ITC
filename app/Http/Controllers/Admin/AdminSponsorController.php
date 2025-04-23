@@ -71,7 +71,7 @@ class AdminSponsorController extends Controller
             Alert::error('Error', 'Failed to create sponsor. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('sponsors.index')
+            return redirect()->route('sponsors.create')
                 ->with('error', 'Failed to create sponsor. Please try again.' . $e->getMessage());
         }
     }
@@ -137,7 +137,7 @@ class AdminSponsorController extends Controller
             Alert::error('Error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('sponsors.index')
+            return redirect()->route('sponsors.edit')
                 ->with('error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
         }
     }

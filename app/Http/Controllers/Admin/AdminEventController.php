@@ -106,7 +106,17 @@ class AdminEventController extends Controller
         try {
             // nonactive all event
             if($request->event_status == 'active') {
-                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+                $eventActive = Event::where('event_status', 'active')
+                    ->with(['competitions' => function($query) {
+                        $query->where('competition_status', 'active');
+                    }])->first();
+                if($eventActive) {
+                    // Nonactive all competiton belongs to event
+                    foreach($eventActive->competitions as $competition) {
+                        $competition->update(['competition_status' => 'nonactive']);
+                    }
+                    $eventActive->update(['event_status' => 'nonactive']);
+                }
             }
 
             // Validate the request
@@ -144,7 +154,7 @@ class AdminEventController extends Controller
             Alert::error('Error', 'Failed to update event. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('events.index')
+            return redirect()->route('events.edit')
                 ->with('error', 'Failed to update event. Please try again. ' . $e->getMessage());
         }
     }

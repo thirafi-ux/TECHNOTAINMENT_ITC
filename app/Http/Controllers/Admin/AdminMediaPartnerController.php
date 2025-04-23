@@ -73,7 +73,7 @@ class AdminMediaPartnerController extends Controller
             Alert::error('Error', 'Failed to create media partner. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('media-partners.index')
+            return redirect()->route('media-partners.create')
                 ->with('error', 'Failed to create media partner. Please try again.' . $e->getMessage());
         }
     }
@@ -139,7 +139,7 @@ class AdminMediaPartnerController extends Controller
             Alert::error('Error', 'Failed to update media partner. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('media-partners.index')
+            return redirect()->route('media-partners.edit')
                 ->with('error', 'Failed to update media partner. Please try again.' . $e->getMessage());
         }
     }

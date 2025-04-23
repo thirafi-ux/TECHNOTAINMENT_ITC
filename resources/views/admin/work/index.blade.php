@@ -149,7 +149,7 @@
             }
 
             // Redirect to the filtered URL
-            window.location.href = `${url.pathname}?${params.toString()}`;
+            window.location.href = `${url.pathname}${params.size != 0 ? '?'+params.toString() : ''}`;
         }
         // Delete Event Modal Functions
         function alertDeleteModal(workId) {

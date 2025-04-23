@@ -59,13 +59,17 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement created successfully');
 
-            return redirect()->route('announcements.index')->with('success', 'Announcement created successfully');
+            return redirect()->route('announcements.index')
+                ->with('success', 'Announcement created successfully');
         } catch (\Exception $e) {
+            // Log the error
             Log::error("Error creating announcement: " . $e->getMessage());
 
             Alert::error('Error', 'Something went wrong, please try again');
 
-            return redirect()->back()->with('error', 'Something went wrong, please try again');
+            // Redirect with error message
+            return redirect()->route('announcement.create')
+                ->with('error', 'Something went wrong, please try again');
         }
     }
 
@@ -115,13 +119,16 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement updated successfully');
 
-            return redirect()->route('announcements.index')->with('success', 'Announcement updated successfully');
+            return redirect()->route('announcements.index')
+                ->with('success', 'Announcement updated successfully');
         } catch (\Exception $e) {
             Log::error("Error updating announcement: " . $e->getMessage());
 
             Alert::error('Error', 'Something went wrong, please try again');
 
-            return redirect()->back()->with('error', 'Something went wrong, please try again');
+            // Redirect with error message
+            return redirect()->route('announcements.edit')
+                ->with('error', 'Something went wrong, please try again');
         }
     }
 

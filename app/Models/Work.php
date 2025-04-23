@@ -45,7 +45,9 @@ class Work extends Model
             ->when(
                 $filters['status'] ?? false,
                 fn($query, $status) =>
-                $query->whereHas('team.competition', fn($query) => $query->where('competition_status', $status))
+                $query->whereHas('team.competition', fn($query) => $query
+                    ->where('competition_status', $status)
+                    ->where('competition_type', 'Non-E-sports'))
             );
     }
 }

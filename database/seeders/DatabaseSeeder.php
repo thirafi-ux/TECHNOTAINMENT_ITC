@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
             $teams = Team::factory(3)
                 ->create(['competition_id' => $competition->competition_id])
                 ->each(function($team) use ($competition) {
-                if($competition->competition_type == 'E-Sports') {
+                if($competition->competition_type == 'Non-E-Sports') {
                     Work::factory()->create(['team_id' => $team->team_id]);
                 }
             });
