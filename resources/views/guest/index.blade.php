@@ -1,7 +1,9 @@
 <x-layout>
-    <x-web.section.navbar />
+    <x-web.section.navbar :event="$event" />
     <x-web.section.hero :mediaPartners="$mediaPartners" :event="$event" :sponsors="$sponsors" />
-    <x-web.section.about :event="$event" />
-    <x-web.section.competition :esports="$esports" :nonesports="$nonesports" />
-    <x-web.section.footer />
+    @if($event)
+        <x-web.section.about :event="$event" />
+        <x-web.section.competition :esports="$esports" :nonesports="$nonesports" />
+    @endif
+    <x-web.section.footer :event="$event" />
 </x-layout>

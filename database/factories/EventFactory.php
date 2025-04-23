@@ -17,8 +17,8 @@ class EventFactory extends Factory
     public function definition(): array
     {
         return [
-            'event_name' => 'Technotaiment',
-            'event_logo' => fake()->imageUrl(),
+            'event_name' => 'Technotainment',
+            'event_logo' => 'event-logos/6HJ5kX8lPgXkaCdIYdXW8fOOvmAJmObDYDvXdOhA.jpg',
             'event_theme' => 'Unleash Your Innovation in Technology and Entertainment',
             'event_about' => fake()->sentence(),
             'event_description' => fake()->sentence(),

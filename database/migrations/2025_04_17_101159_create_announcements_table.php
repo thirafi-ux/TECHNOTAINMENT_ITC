@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('announcements', function (Blueprint $table) {
             $table->id('announcement_id');
             $table->string('announcement_title');
+            $table->string('announcement_photo')->nullable();
             $table->longText('announcement_description');
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');

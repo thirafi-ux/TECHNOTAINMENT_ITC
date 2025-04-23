@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Competition;
 use App\Models\Announcement;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+use RealRashid\SweetAlert\Facades\Alert;
+use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\Admin\Announcement\StoreAnnouncementRequest;
 use App\Http\Requests\Admin\Announcement\UpdateAnnouncementRequest;
-use App\Http\Resources\CompetitionResource;
-use App\Models\Competition;
-use Illuminate\Support\Facades\Log;
-use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminAnnouncementController extends Controller
 {
@@ -48,17 +49,27 @@ class AdminAnnouncementController extends Controller
         try {
             $validated = $request->validated();
 
+            // handle file upload
+            if ($request->hasFile('announcement_photo')) {
+                $photoPath = $request->file('announcement_photo')->store('announcement-photos', 'public');
+                $validated['announcement_photo'] = $photoPath;
+            }
+
             Announcement::create($validated);
 
             Alert::success('Success', 'Announcement created successfully');
 
-            return redirect()->route('announcements.index')->with('success', 'Announcement created successfully');
+            return redirect()->route('announcements.index')
+                ->with('success', 'Announcement created successfully');
         } catch (\Exception $e) {
+            // Log the error
             Log::error("Error creating announcement: " . $e->getMessage());
 
             Alert::error('Error', 'Something went wrong, please try again');
 
-            return redirect()->back()->with('error', 'Something went wrong, please try again');
+            // Redirect with error message
+            return redirect()->route('announcement.create')
+                ->with('error', 'Something went wrong, please try again');
         }
     }
 
@@ -92,17 +103,32 @@ class AdminAnnouncementController extends Controller
         try {
             $validated = $request->validated();
 
+            // handle file upload
+            if ($request->hasFile('announcement_photo')) {
+                if($announcement->announcement_photo && Storage::disk('public')->exists($announcement->announcement_photo)) {
+                    Storage::disk('public')->delete($announcement->announcement_photo);
+                }
+
+                $photoPath = $request->file('announcement_photo')->store('announcement-photos', 'public');
+                $validated['announcement_photo'] = $photoPath;
+            } else {
+                unset($validated['announcement_photo']);
+            }
+
             $announcement->update($validated);
 
             Alert::success('Success', 'Announcement updated successfully');
 
-            return redirect()->route('announcements.index')->with('success', 'Announcement updated successfully');
+            return redirect()->route('announcements.index')
+                ->with('success', 'Announcement updated successfully');
         } catch (\Exception $e) {
             Log::error("Error updating announcement: " . $e->getMessage());
 
             Alert::error('Error', 'Something went wrong, please try again');
 
-            return redirect()->back()->with('error', 'Something went wrong, please try again');
+            // Redirect with error message
+            return redirect()->route('announcements.edit')
+                ->with('error', 'Something went wrong, please try again');
         }
     }
 

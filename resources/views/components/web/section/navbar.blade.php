@@ -17,25 +17,27 @@
                         <span
                             class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                     </a>
-                    <a href="#about" data-section="about"
-                        class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
-                        <span>About</span>
-                        <span
-                            class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-                    </a>
-                    <a href="#competition" data-section="competition"
-                        class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
-                        <span>Competition</span>
-                        <span
-                            class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-                    </a>
-                    <a href="#announcement"
-                        class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
-                        <span>Announcement</span>
-                        <span
-                            class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-                    </a>
-                    <a href="#contact"
+                    @if ($event)
+                        <a href="#about" data-section="about"
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>About</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
+                        </a>
+                        <a href="#competition" data-section="competition"
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>Competition</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
+                        </a>
+                        <a href="#announcement"
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>Announcement</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
+                        </a>
+                    @endif
+                    <a href="#footer"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                         <span>Contact</span>
                         <span
@@ -44,15 +46,18 @@
                 </nav>
             </div>
             <div class="hidden md:flex items-center">
-                <a href="#register"
-                    class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
-                    <span
-                        class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
-                    <span
-                        class="absolute bottom-0 left-0 h-full w-0 bg-gradient-to-r from-quinary to-quinary/80 transition-all duration-300 group-hover:w-full"></span>
-                    <span class="relative text-secondary group-hover:text-secondary transition-all duration-300">Daftar
-                        Sekarang</span>
-                </a>
+                @if ($event)
+                    <a href="#register"
+                        class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
+                        <span
+                            class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
+                        <span
+                            class="absolute bottom-0 left-0 h-full w-0 bg-gradient-to-r from-quinary to-quinary/80 transition-all duration-300 group-hover:w-full"></span>
+                        <span
+                            class="relative text-secondary group-hover:text-secondary transition-all duration-300">Daftar
+                            Sekarang</span>
+                    </a>
+                @endif
             </div>
 
             <!-- Hamburger toggle -->

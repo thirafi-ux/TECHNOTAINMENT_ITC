@@ -11,6 +11,7 @@ use App\Models\Timeline;
 use App\Models\MemberTeam;
 use App\Models\Achievement;
 use App\Models\Competition;
+use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Database\Seeder;
 
@@ -44,10 +45,13 @@ class DatabaseSeeder extends Seeder
             // Buat 3 timeline untuk setiap competition
             Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
 
+            // Buat 3 announcement untuk setiap competition
+            Announcement::factory(3)->create(['competition_id' => $competition->competition_id]);
+
             $teams = Team::factory(3)
                 ->create(['competition_id' => $competition->competition_id])
                 ->each(function($team) use ($competition) {
-                if($competition->competition_type == 'E-Sports') {
+                if($competition->competition_type == 'Non-E-Sports') {
                     Work::factory()->create(['team_id' => $team->team_id]);
                 }
             });

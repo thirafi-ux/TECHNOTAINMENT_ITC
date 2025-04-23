@@ -4,7 +4,7 @@
 
         <!-- Team Info -->
         <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
-            <img class="w-28" src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
+            <img class="h-28 ml-2" src="{{ Storage::url($team->team_logo) }}" alt="{{ $team->team_name }}">
             <h2 class="text-3xl font-semibold text-indigo-800">{{ $team->team_name }}</h2>
         </div>
 

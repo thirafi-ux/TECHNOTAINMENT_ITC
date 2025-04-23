@@ -24,7 +24,7 @@ class AdminCompetitionController extends Controller
         $query = Competition::query();
 
         $competitions = $query
-            ->filter(request(['search', 'event', 'status', 'type']))
+            ->filter(request(['search', 'event', 'status', 'type', 'event_status']))
             ->paginate(10)
             ->onEachSide(1);
 
@@ -66,9 +66,25 @@ class AdminCompetitionController extends Controller
                 $validated['competition_logo'] = $logoPath;
             }
 
+            if ($request->hasFile('competition_second_logo')) {
+                $logoPath = $request->file('competition_second_logo')->store('competition-logos', 'public');
+                $validated['competition_second_logo'] = $logoPath;
+            }
+
+            if ($request->hasFile('competition_third_logo')) {
+                $logoPath = $request->file('competition_third_logo')->store('competition-logos', 'public');
+                $validated['competition_third_logo'] = $logoPath;
+            }
+
             if ($request->hasFile('competition_guide_book')) {
                 $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
                 $validated['competition_guide_book'] = $guideBookPath;
+            }
+
+            // nonactive if event nonactive
+            $event = Event::where('event_id', $request->event_id)->first();
+            if($request->competition_status == 'active' && $event->event_status == 'nonactive') {
+                $validated['competition_status'] = 'nonactive';
             }
 
             Competition::create($validated);
@@ -119,41 +135,89 @@ class AdminCompetitionController extends Controller
      */
     public function update(UpdateCompetitionRequest $request, Competition $competition)
     {
-        // Validate the request
-        $validated = $request->validated();
+        try {
+            // nonactive all event
+            $event = Event::where('event_id', $request->event_id)->first();
+            if($request->competition_status == 'active' && $event->event_status == 'nonactive') {
+                // Sweet alert
+                Alert::error('Error', 'You should turn the Event on');
 
-        // Handle file upload
-        if ($request->hasFile('competition_logo')) {
-            if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
-                Storage::disk('public')->delete($competition->competition_logo);
+                // Redirect with success message
+                return redirect()->route('competitions.index')
+                    ->with('error', 'Competition updated successfully.');
             }
 
-            $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
-            $validated['competition_logo'] = $logoPath;
-        } else {
-            unset($validated['competition_logo']);
-        }
+            // nonactive all event
+            if($request->event_status == 'active') {
+                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+            }
+            // Validate the request
+            $validated = $request->validated();
 
-        if ($request->hasFile('competition_guide_book')) {
-            if ($competition->competition_guide_book && Storage::disk('public')->exists($competition->competition_guide_book)) {
-                Storage::disk('public')->delete($competition->competition_guide_book);
+            // Handle file upload
+            if ($request->hasFile('competition_logo')) {
+                if ($competition->competition_logo && Storage::disk('public')->exists($competition->competition_logo)) {
+                    Storage::disk('public')->delete($competition->competition_logo);
+                }
+
+                $logoPath = $request->file('competition_logo')->store('competition-logos', 'public');
+                $validated['competition_logo'] = $logoPath;
+            } else {
+                unset($validated['competition_logo']);
             }
 
-            $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
-            $validated['competition_guide_book'] = $guideBookPath;
-        } else {
-            unset($validated['competition_guide_book']);
+            if ($request->hasFile('competition_second_logo')) {
+                if ($competition->competition_second_logo && Storage::disk('public')->exists($competition->competition_second_logo)) {
+                    Storage::disk('public')->delete($competition->competition_second_logo);
+                }
+                
+                $logoPath = $request->file('competition_second_logo')->store('competition-logos', 'public');
+                $validated['competition_second_logo'] = $logoPath;
+            } else {
+                unset($validated['competition_second_logo']);
+            }
+
+            if ($request->hasFile('competition_third_logo')) {
+                if ($competition->competition_third_logo && Storage::disk('public')->exists($competition->competition_third_logo)) {
+                    Storage::disk('public')->delete($competition->competition_third_logo);
+                }
+
+                $logoPath = $request->file('competition_third_logo')->store('competition-logos', 'public');
+                $validated['competition_third_logo'] = $logoPath;
+            } else {
+                unset($validated['competition_third_logo']);
+            }
+
+            if ($request->hasFile('competition_guide_book')) {
+                if ($competition->competition_guide_book && Storage::disk('public')->exists($competition->competition_guide_book)) {
+                    Storage::disk('public')->delete($competition->competition_guide_book);
+                }
+
+                $guideBookPath = $request->file('competition_guide_book')->store('competition-guide-books', 'public');
+                $validated['competition_guide_book'] = $guideBookPath;
+            } else {
+                unset($validated['competition_guide_book']);
+            }
+
+            // Update the competition
+            $competition->update($validated);
+
+            // Sweet alert
+            Alert::success('Success', 'Competition updated successfully.');
+
+            // Redirect with success message
+            return redirect()->route('competitions.index')
+                ->with('success', 'Competition updated successfully.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error creating competition: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to create competition. Please try again.' . $e->getMessage());
+
+            return redirect()->route('competitions.edit')
+                ->with('error', 'Failed to create competition. Please try again. ' . $e->getMessage());
         }
-
-        // Update the competition
-        $competition->update($validated);
-
-        // Sweet alert
-        Alert::success('Success', 'Competition updated successfully.');
-
-        // Redirect with success message
-        return redirect()->route('competitions.index')
-            ->with('success', 'Competition updated successfully.');
     }
 
     /**

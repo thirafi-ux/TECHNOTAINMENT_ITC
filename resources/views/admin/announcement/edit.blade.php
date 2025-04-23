@@ -10,6 +10,18 @@
             <x-form.input label="announcement title" id="announcement_title" name="announcement_title" type="text"
                 :default="$announcement->announcement_title" required />
 
+            <!-- announcement photo -->
+            <x-form.file label="announcement photo" id="announcement_photo" name="announcement_photo" type="file"
+                accept="image/*" />
+
+                @if ($announcement->announcement_photo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($announcement->announcement_photo) }}" class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $announcement->announcement_title }} logo">
+                    </div>
+                @endif
+
             <!-- announcement description -->
             <x-form.editor editorId="editor_announcement_description" label="announcement description"
                 id="announcement_description" name="announcement_description" :default="$announcement->announcement_description" />
@@ -47,5 +59,25 @@
                 e.target.submit();
             });
         });
+
+        document.getElementById('announcement_photo').addEventListener('change', function(e) {
+            const fileInput = e.target;
+            const fileName = document.getElementById('file-name');
+            const preview = document.getElementById('logo-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                fileName.textContent = fileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                fileName.textContent = 'No file selected';
+                preview.classList.add('hidden');
+            }
+        })
     </script>
 </x-admin.layout>

@@ -19,25 +19,36 @@ class GuestController extends Controller
     public function index()
     {
         $event = Event::where('event_status', 'active')->first();
-        $mediaPartners = MediaPartner::where('event_id', $event->event_id)->get();
-        $sponsors = Sponsor::where('event_id', $event->event_id)->get();
-        $esports = Competition::where('event_id', $event->event_id)
-            ->where('competition_status', 'active')
-            ->where('competition_type', 'E-Sports')
-            ->with(['achievements'])
-            ->get();
-        $nonesports = Competition::where('event_id', $event->event_id)
-            ->where('competition_status', 'active')
-            ->where('competition_type', 'Non-E-Sports')
-            ->with(['achievements'])
-            ->get();
-        return view('guest.index', [
-            'mediaPartners' => $mediaPartners,
-            'sponsors' => $sponsors,
-            'event' => $event,
-            'esports' => $esports,
-            'nonesports' => $nonesports,
-        ]);
+        if($event) {
+            $mediaPartners = MediaPartner::where('event_id', $event->event_id)->get();
+            $sponsors = Sponsor::where('event_id', $event->event_id)->get();
+            $esports = Competition::where('event_id', $event->event_id)
+                ->where('competition_status', 'active')
+                ->where('competition_type', 'E-Sports')
+                ->with(['achievements'])
+                ->get();
+            $nonesports = Competition::where('event_id', $event->event_id)
+                ->where('competition_status', 'active')
+                ->where('competition_type', 'Non-E-Sports')
+                ->with(['achievements'])
+                ->get();
+            $data = [
+                'event' => $event,
+                'mediaPartners' => $mediaPartners,
+                'sponsors' => $sponsors,
+                'esports' => $esports,
+                'nonesports' => $nonesports,
+            ];
+        } else {
+            $data = [
+                'event' => null,
+                'mediaPartners' => null,
+                'sponsors' => null,
+                'esports' => null,
+                'nonesports' => null,
+            ];
+        }
+        return view('guest.index', $data);
     }
 
     /**
@@ -47,6 +58,17 @@ class GuestController extends Controller
      */
     public function competition(Competition $competition)
     {
+        // get competition's slug
+        $slug = $competition->slug;
+
+        // get event where slug right on url
+        $event = Event::where('event_status', 'active')
+            ->whereHas('competitions', function($query) use ($slug) {
+                $query->where('slug', $slug);
+            })->first();
+        if(!$event) {
+            abort('404');
+        }
         return view('guest.competition', [
             'competition' => new CompetitionResource($competition)
         ]);

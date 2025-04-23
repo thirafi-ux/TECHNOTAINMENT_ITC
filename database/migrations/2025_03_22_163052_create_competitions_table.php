@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('competition_name');
             $table->string('competition_logo');
+            $table->string('competition_second_logo');
+            $table->string('competition_third_logo');
             $table->longText('competition_description');
             $table->longText('competition_information');
             $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');

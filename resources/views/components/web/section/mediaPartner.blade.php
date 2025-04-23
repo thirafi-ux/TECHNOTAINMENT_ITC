@@ -1,7 +1,8 @@
-@props(['mediaPartners', 'sponsors'])
+@props(['mediaPartners', 'event', 'sponsors'])
 
 <div class="w-full max-w-5xl mx-auto relative">
 
+    @if($event)
     <!-- Sponsorship Section -->
     <div class="mb-16 relative">
         <div class="absolute inset-0 bg-gradient-to-r from-quaternary/20 to-tertiary/20 blur-3xl -z-10 animate-pulse">
@@ -68,4 +69,5 @@
             @endforelse
         </div>
     </div>
+    @endif
 </div>

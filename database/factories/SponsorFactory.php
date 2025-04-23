@@ -19,7 +19,7 @@ class SponsorFactory extends Factory
     {
         return [
             'sponsor_name' => $this->faker->company(),
-            'sponsor_logo' => $this->faker->imageUrl(),
+            'sponsor_logo' => 'media-partner-logos/kZEA7GndjO6qOVsFklrUl2J4HfS2EadM6rcDRrfR.png',
             'event_id' => Event::factory(),
         ];
     }

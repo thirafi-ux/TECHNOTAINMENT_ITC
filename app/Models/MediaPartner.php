@@ -35,5 +35,11 @@ class MediaPartner extends Model
                 fn($query, $search) =>
                 $query->where('media_partner_name', 'like', '%' . $search . '%')
             );
+        $query
+            ->when(
+                $filters['status'] ?? false,
+                fn($query, $status) =>
+                $query->whereHas('event', fn($query) => $query->where('event_status', $status))
+            );
     }
 }

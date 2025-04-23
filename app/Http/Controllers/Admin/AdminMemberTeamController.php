@@ -56,6 +56,7 @@ class AdminMemberTeamController extends Controller
             return redirect()->back()
                 ->with('success', 'Team created successfully.');
         } catch (\Exception $e) {
+            // Log the error
             Log::error('Error creating team: ' . $e->getMessage());
 
             Alert::error('Error', 'Failed to create team. Please try again.' . $e->getMessage());
@@ -124,6 +125,7 @@ class AdminMemberTeamController extends Controller
             return redirect()->back()
                 ->with('success', 'Team updated successfully.');
         } catch (\Exception $e) {
+            // Log the error
             Log::error('Error updating team: ' . $e->getMessage());
 
             Alert::error('Error', 'Failed to update team. Please try again.' . $e->getMessage());

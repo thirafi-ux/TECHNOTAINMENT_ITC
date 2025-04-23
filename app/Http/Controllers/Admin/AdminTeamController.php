@@ -114,7 +114,7 @@ class AdminTeamController extends Controller
             Alert::error('Error', 'Failed to update team. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('teams.index')
+            return redirect()->route('teams.edit')
                 ->with('error', 'Failed to update team. Please try again.' . $e->getMessage());
         }
     }

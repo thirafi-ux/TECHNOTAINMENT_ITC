@@ -20,7 +20,11 @@ class AdminWorkController extends Controller
         $query = Work::query();
 
         $works = $query
-            ->filter(request(['search', 'team']))
+            ->with(['team.competition'])
+            ->whereHas('team.competition', function($query) {
+                $query->where('competition_type', 'Non-E-Sports');
+            })
+            ->filter(request(['search', 'status']))
             ->paginate(10)
             ->onEachSide(1);
 
