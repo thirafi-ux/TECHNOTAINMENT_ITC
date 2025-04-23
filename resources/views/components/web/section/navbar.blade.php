@@ -1,5 +1,5 @@
 <div
-    class="bg-gradient-to-r from-secondary via-secondary to-[#2a2a3a] shadow-lg sticky top-0 z-50 transition-all duration-300">
+    class="bg-gradient-to-r from-secondary via-secondary to-[#2a2a3a] backdrop-blur-md shadow-lg sticky top-0 left-0 right-0 w-full z-50 transition-all duration-500">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex items-center">
@@ -10,39 +10,58 @@
                     <span
                         class="text-quaternary font-bold transform group-hover:scale-105 transition-transform duration-300">25</span>
                 </div>
-                <nav class="hidden md:ml-6 md:flex md:space-x-4 lg:space-x-8">
+                <nav class="hidden md:ml-8 md:flex md:space-x-6 lg:space-x-10">
                     <a href="#home" data-section="home"
-                        class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
-                        Home
+                        class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                        <span>Home</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                     </a>
-                    @if($event)
+                    @if ($event)
                         <a href="#about" data-section="about"
-                            class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
-                            About
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>About</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
                         <a href="#competition" data-section="competition"
-                            class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
-                            Competition
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>Competition</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
                         <a href="#announcement"
-                            class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
-                            Announcement
+                            class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                            <span>Announcement</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
                     @endif
                     <a href="#footer"
-                        class="nav-link flex items-center p-1 border-b-2 border-transparent text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-quaternary hover:after:w-full after:transition-all">
-                        Contact
+                        class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
+                        <span>Contact</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                     </a>
                 </nav>
             </div>
             <div class="hidden md:flex items-center">
-                @if($event)
-                    <a href="#competition" data-section="competition"
-                        class="nav-link items-center p-2 lg:px-6 lg:py-2 border-2 border-quaternary text-sm font-medium rounded-full shadow-sm text-quaternary hover:text-secondary hover:bg-quaternary transition-all duration-300 transform">
-                        Daftar Sekarang
+                @if ($event)
+                    <a href="#register"
+                        class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
+                        <span
+                            class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
+                        <span
+                            class="absolute bottom-0 left-0 h-full w-0 bg-gradient-to-r from-quinary to-quinary/80 transition-all duration-300 group-hover:w-full"></span>
+                        <span
+                            class="relative text-secondary group-hover:text-secondary transition-all duration-300">Daftar
+                            Sekarang</span>
                     </a>
                 @endif
             </div>
+
+            <!-- Hamburger toggle -->
+            <x-web.section.hamburger />
         </div>
     </div>
 
@@ -53,12 +72,68 @@
                 const sectionId = this.getAttribute('data-section');
                 const element = document.getElementById(sectionId);
 
+                if (this.classList.contains('mobile-link')) {
+                    document.getElementById('mobile-menu').classList.remove('mobile-menu-open');
+                    document.getElementById('mobile-menu').classList.add('mobile-menu-closed');
+                    setTimeout(() => {
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                    }, 300);
+                    resetHamburgerIcon();
+                }
+
                 if (element) {
                     element.scrollIntoView({
                         behavior: 'smooth'
                     });
                 }
             });
+        });
+
+        const hamburgerButton = document.getElementById('hamburger-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerLines = document.querySelectorAll('.hamburger-line');
+
+        hamburgerButton.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('mobile-menu-closed');
+                    mobileMenu.classList.add('mobile-menu-open');
+                }, 10);
+                hamburgerLines[0].classList.add('rotate-45', 'translate-y-2');
+                hamburgerLines[1].classList.add('opacity-0', 'translate-x-3');
+                hamburgerLines[2].classList.add('-rotate-45', '-translate-y-2');
+            } else {
+                mobileMenu.classList.remove('mobile-menu-open');
+                mobileMenu.classList.add('mobile-menu-closed');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+                resetHamburgerIcon();
+            }
+        });
+
+        function resetHamburgerIcon() {
+            hamburgerLines[0].classList.remove('rotate-45', 'translate-y-2');
+            hamburgerLines[1].classList.remove('opacity-0', 'translate-x-3');
+            hamburgerLines[2].classList.remove('-rotate-45', '-translate-y-2');
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                mobileMenu.classList.add('hidden', 'mobile-menu-closed');
+                mobileMenu.classList.remove('mobile-menu-open');
+                resetHamburgerIcon();
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.sticky');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-1');
+            } else {
+                navbar.classList.remove('py-1');
+            }
         });
     </script>
 </div>
