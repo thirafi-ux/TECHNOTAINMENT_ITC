@@ -1,9 +1,10 @@
 @props([
     'width' => 24,
     'height' => 24,
+    'class' => 'block mx-auto',
 ])
 
-<svg class="block mx-auto" xmlns="http://www.w3.org/2000/svg" width="{{ $width }}" height="{{ $height }}"
+<svg class="{{ $class }}" xmlns="http://www.w3.org/2000/svg" width="{{ $width }}" height="{{ $height }}"
     viewBox="0 0 24 24" fill="none" stroke="{{ request()->url() == route('dashboard') ? '#064469' : 'currentColor' }}"
     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house">
     <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
