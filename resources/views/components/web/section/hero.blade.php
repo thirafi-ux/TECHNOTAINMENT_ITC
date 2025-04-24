@@ -6,8 +6,9 @@
         class="relative container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen text-center">
         <div class="mb-8">
             <h2 class="text-quaternary font-semibold text-xl mb-2">UKMFT-ITC Present</h2>
-            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
-                {{ Str::upper($event ? $event->event_name : 'No Event') }} <span class="text-tertiary">{{ $event ? $event->event_year : date('Y') }}</span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 tracking-tight">
+                {{ Str::upper($event ? $event->event_name : 'No Event') }} <span
+                    class="text-tertiary">{{ $event ? $event->event_year : date('Y') }}</span>
             </h1>
             <p class="text-quinary text-xl md:text-2xl max-w-2xl mx-auto">
                 {{ $event ? $event->event_theme : '' }}

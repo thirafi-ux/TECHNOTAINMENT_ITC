@@ -4,7 +4,7 @@
         <!-- Header Section -->
         <div class="text-center mb-16 relative pt-12">
             <span
-                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 text-[40px] sm:text-[80px] md:text-[100px] lg:text-[140px] text-transparent bg-clip-text bg-gradient-to-r from-secondary via-tertiary to-quaternary font-black italic transform -rotate-3 select-none tracking-wider">COMPETITIONS</span>
+                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/3 text-[40px] sm:text-[70px] md:text-[90px] lg:text-[120px] xl:text-[140px] text-transparent bg-clip-text bg-gradient-to-r from-secondary via-tertiary to-quaternary font-black italic transform -rotate-3 select-none tracking-wider">COMPETITIONS</span>
             <h2
                 class="relative font-extrabold text-quaternary/85 -translate-y-8 sm:-translate-y-2 md:-translate-y-0 lg:translate-y-4 text-2xl sm:text-3xl md:text-5xl lg:text-6xl mb-6 tracking-tighter drop-shadow-lg">
                 Competition Categories</h2>
