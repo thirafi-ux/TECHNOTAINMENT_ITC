@@ -38,7 +38,7 @@
                 @endforeach
             </div>
         @else
-            <h1 class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary">No Sponsors</h1>
+            <h1 class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary">Open Sponsors</h1>
         @endif
     </div>
 

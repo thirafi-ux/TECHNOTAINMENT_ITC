@@ -127,7 +127,7 @@ class AdminAnnouncementController extends Controller
             Alert::error('Error', 'Something went wrong, please try again');
 
             // Redirect with error message
-            return redirect()->route('announcements.edit')
+            return redirect()->route('announcements.index')
                 ->with('error', 'Something went wrong, please try again');
         }
     }

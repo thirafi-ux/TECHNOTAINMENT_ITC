@@ -10,6 +10,10 @@
             <x-form.input label="Competition Name" id="competition_name" name="competition_name" type="text"
                 :default="$competition->competition_name" required />
 
+            <!-- competition slug -->
+            <x-form.input label="Competition Slug" id="slug" name="slug" type="text" :default="$competition->slug" required />
+            <p class="text-sm mt-0 italic">*NB : (Untuk slug tanya litbang bang)</p>
+
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" mode="edit">
@@ -83,6 +87,9 @@
                         file:border file:border-gray-300"
                         accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
                 </div>
+                @error('competition_guide_book')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
                 <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current guidebook</p>
             </div>
 
@@ -92,6 +99,10 @@
             <!-- competition information -->
             <x-form.editor editorId="editor_competition_information" label="Competition Information"
                 id="competition_information" name="competition_information" :default="$competition->competition_information" required />
+
+            <!-- competition instance_level -->
+            <x-form.input label="Competition Instance Level" id="competition_instance_level" name="competition_instance_level"
+                :default="$competition->competition_instance_level" type="text" />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">

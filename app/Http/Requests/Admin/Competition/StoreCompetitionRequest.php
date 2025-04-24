@@ -23,6 +23,8 @@ class StoreCompetitionRequest extends FormRequest
     {
         return [
             'competition_name' => 'required|string|max:20',
+            // 'slug' => 'required|alpha_num|unique:competitions,slug|in:Ia1Dh6sZdQ,dZ4AnskCXj,7lTI2n5EDK,I5njJtbe5J',
+            'slug' => 'required|alpha_num|unique:competitions,slug',
             'competition_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_second_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_third_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',

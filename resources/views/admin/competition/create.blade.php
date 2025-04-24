@@ -8,6 +8,10 @@
             <!-- competition Name -->
             <x-form.input label="Competition Name" id="competition_name" name="competition_name" type="text" required />
 
+            <!-- competition slug -->
+            <x-form.input label="Competition Slug" id="slug" name="slug" type="text" required />
+            <p class="text-sm mt-0 italic">*NB : (Untuk slug tanya litbang bang)</p>
+
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" required />
@@ -49,8 +53,11 @@
                         file:text-indigo-700
                         cursor-pointer hover:file:bg-indigo-100
                         file:border file:border-gray-300"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
+                        accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required />
                 </div>
+                @error('competition_guide_book')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- competition description -->
@@ -59,6 +66,10 @@
             <!-- competition information -->
             <x-form.editor editorId="editor_competition_information" label="Competition Information"
                 id="competition_information" name="competition_information" required />
+
+            <!-- competition instance_level -->
+            <x-form.input label="Competition Instance Level" id="competition_instance_level" name="competition_instance_level"
+                type="text" />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">
@@ -166,6 +177,8 @@
 
         document.addEventListener("DOMContentLoaded", function() {
             const editorCompetitionInformation = createEditor('#editor_competition_information');
+
+            editorCompetitionInformation.getEditorElements().mdEditor.blur(); 
 
             const competitionInformationField = document.querySelector('#competition_information');
 

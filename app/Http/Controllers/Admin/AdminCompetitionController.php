@@ -58,7 +58,7 @@ class AdminCompetitionController extends Controller
             $validated = $request->validated();
 
             // Generate the slug
-            $validated['slug'] = Str::random(10);
+            // $validated['slug'] = Str::random(10);
 
             // Handle file upload
             if ($request->hasFile('competition_logo')) {
@@ -215,7 +215,7 @@ class AdminCompetitionController extends Controller
             // Sweet alert
             Alert::error('Error', 'Failed to create competition. Please try again.' . $e->getMessage());
 
-            return redirect()->route('competitions.edit')
+            return redirect()->route('competitions.index')
                 ->with('error', 'Failed to create competition. Please try again. ' . $e->getMessage());
         }
     }

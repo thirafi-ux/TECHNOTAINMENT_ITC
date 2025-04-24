@@ -53,13 +53,13 @@ class AdminTimelineController extends Controller
             Alert::success('Success', 'Timeline added successfully.');
 
             // Log the success
-            return redirect()->route('timeline.index')
+            return redirect()->route('timelines.index')
                 ->with('success', 'Timeline added successfully.');
         } catch (\Exception $e) {
             // Sweet alert
             Alert::error('Error', 'Error adding timeline: ' . $e->getMessage());
             // Log the error
-            return redirect()->route('timeline.create')
+            return redirect()->route('timelines.index')
                 ->with('error', 'Error adding timeline: ' . $e->getMessage());
         }
     }
@@ -106,13 +106,13 @@ class AdminTimelineController extends Controller
             Alert::success('Success', 'Timeline updated successfully.');
 
             // Log the success
-            return redirect()->route('timeline.index')
+            return redirect()->route('timelines.index')
                 ->with('success', 'Timeline updated successfully.');
         } catch (\Exception $e) {
             // Sweet alert
             Alert::error('Error', 'Error updating timeline: ' . $e->getMessage());
             // Log the error
-            return redirect()->route('timeline.edit')
+            return redirect()->route('timelines.index')
                 ->with('error', 'Error updating timeline: ' . $e->getMessage());
         }
     }

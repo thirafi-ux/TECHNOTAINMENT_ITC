@@ -69,6 +69,10 @@ class GuestController extends Controller
         if(!$event) {
             abort('404');
         }
+        if($competition->competition_status != 'active') {
+            abort('404');
+        }
+
         return view('guest.competition', [
             'competition' => new CompetitionResource($competition)
         ]);
@@ -81,9 +85,22 @@ class GuestController extends Controller
      */
     public function registration(Competition $competition)
     {
-        return view('guest.registration', [
-            'competition' => new CompetitionResource($competition)
-        ]);
+        $event = Event::where('event_status', 'active')->first();
+        $data = [
+            'competition' => new CompetitionResource($competition),
+            'event' => $event,
+        ];
+        if($competition->slug == 'Ia1Dh6sZdQ') {
+            return view('guest.mobilelegend', $data);
+        } elseif($competition->slug == 'dZ4AnskCXj') {
+            return view('guest.pes', $data);
+        } elseif($competition->slug == '7lTI2n5EDK') {
+            return view('guest.uiux', $data);
+        } elseif($competition->slug == 'I5njJtbe5J') {
+            return view('guest.webdesign', $data);
+        } else {
+            abort('404');
+        }
     }
 
     /**

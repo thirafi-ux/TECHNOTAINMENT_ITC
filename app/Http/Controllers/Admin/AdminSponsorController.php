@@ -137,7 +137,7 @@ class AdminSponsorController extends Controller
             Alert::error('Error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('sponsors.edit')
+            return redirect()->route('sponsors.index')
                 ->with('error', 'Failed to update sponsor. Please try again.' . $e->getMessage());
         }
     }

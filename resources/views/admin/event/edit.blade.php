@@ -26,8 +26,7 @@
             <x-form.input label="Event Theme" id="event_theme" name="event_theme" type="text" :default="$event->event_theme" required />
 
             <!-- Event About -->
-            <x-form.editor editorId="editor_event_about" label="Event About" id="event_about" :default="$event->event_about"
-                name="event_about" />
+            <x-form.textarea label="Event About" id="event_about" name="event_about" :default="$event->event_about" required />
 
             <!-- Event Description -->
             <x-form.editor editorId="editor_event_description" label="Event Description" id="event_description"
@@ -85,19 +84,14 @@
         });
 
         document.addEventListener('DOMContentLoaded', function() {
-            const editorEventAbout = createEditor('#editor_event_about');
             const editorEventDescription = createEditor('#editor_event_description');
 
-            const eventAboutField = document.querySelector('#event_about');
             const eventDescriptionField = document.querySelector('#event_description');
 
-            editorEventAbout.insertText(eventAboutField.value);
             editorEventDescription.insertText(eventDescriptionField.value);
 
             document.querySelector('#updateEventForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                eventAboutField.value = editorEventAbout
-                    .getMarkdown();
                 eventDescriptionField.value = editorEventDescription
                     .getMarkdown();
                 e.target.submit();

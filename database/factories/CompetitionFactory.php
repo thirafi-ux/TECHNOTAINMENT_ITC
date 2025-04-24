@@ -25,6 +25,7 @@ class CompetitionFactory extends Factory
             'competition_second_logo' => 'competition-logos/aFNBQbhAYKSPuZ7mRufIbxPvujFgamWSedY4FXKi.png',
             'competition_third_logo' => 'competition-logos/aFNBQbhAYKSPuZ7mRufIbxPvujFgamWSedY4FXKi.png',
             'competition_guide_book' => 'competition-guide-books/2TFAqAEnCvoyi9V8XbrXUrk7xpVJMRJ0QKgECF5u.pdf',
+            'competition_instance_level' => 'SMA/SMK Sederajat',
             'competition_description' => fake()->sentence(),
             'competition_information' => fake()->sentence(),
             'competition_fee' => 50000,

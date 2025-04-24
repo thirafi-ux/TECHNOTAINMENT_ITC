@@ -139,7 +139,7 @@ class AdminMediaPartnerController extends Controller
             Alert::error('Error', 'Failed to update media partner. Please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('media-partners.edit')
+            return redirect()->route('media-partners.index')
                 ->with('error', 'Failed to update media partner. Please try again.' . $e->getMessage());
         }
     }

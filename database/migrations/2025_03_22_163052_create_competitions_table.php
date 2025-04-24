@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('competition_third_logo');
             $table->longText('competition_description');
             $table->longText('competition_information');
+            $table->string('competition_instance_level');
             $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');
             $table->integer('competition_fee');
             $table->foreignId('event_id')
