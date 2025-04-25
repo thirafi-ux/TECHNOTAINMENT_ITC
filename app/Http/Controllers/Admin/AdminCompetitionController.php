@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\Admin\Competition\StoreCompetitionRequest;
@@ -170,7 +169,7 @@ class AdminCompetitionController extends Controller
                 if ($competition->competition_second_logo && Storage::disk('public')->exists($competition->competition_second_logo)) {
                     Storage::disk('public')->delete($competition->competition_second_logo);
                 }
-                
+
                 $logoPath = $request->file('competition_second_logo')->store('competition-logos', 'public');
                 $validated['competition_second_logo'] = $logoPath;
             } else {

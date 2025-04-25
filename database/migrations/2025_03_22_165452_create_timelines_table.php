@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id('timeline_id');
             $table->string('timeline_name');
             $table->string('timeline_description');
-            $table->date('timeline');
+            $table->date('timeline_start');
+            $table->date('timeline_end')->nullable();
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');
             $table->timestamps();
