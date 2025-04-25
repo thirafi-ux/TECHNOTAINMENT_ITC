@@ -16,7 +16,6 @@ class Achievement extends Model
 
     protected $fillable = [
         'achievement_name',
-        'achievement_logo',
         'achievement_price',
         'competition_id',
     ];

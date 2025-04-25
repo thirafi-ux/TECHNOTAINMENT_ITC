@@ -17,7 +17,8 @@ class Timeline extends Model
     protected $fillable = [
         'timeline_name',
         'timeline_description',
-        'timeline',
+        'timeline_start',
+        'timeline_end',
         'competition_id',
     ];
 

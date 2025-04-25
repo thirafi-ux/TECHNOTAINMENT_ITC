@@ -25,6 +25,7 @@ class Competition extends Model
         'slug',
         'competition_description',
         'competition_information',
+        'competition_instance_level',
         'competition_status',
         'competition_fee',
         'event_id',

@@ -30,14 +30,14 @@
                             <span
                                 class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
-                        <a href="#announcement"
+                        <a href="#announcement" data-section="announcement"
                             class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                             <span>Announcement</span>
                             <span
                                 class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
                     @endif
-                    <a href="#footer"
+                    <a href="#footer" data-section="footer"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                         <span>Contact</span>
                         <span

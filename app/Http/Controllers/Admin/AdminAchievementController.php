@@ -49,12 +49,6 @@ class AdminAchievementController extends Controller
             // Validate the request
             $validated = $request->validated();
 
-            // Handle file upload
-            if ($request->hasFile('achievement_logo')) {
-                $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
-                $validated['achievement_logo'] = $logoPath;
-            }
-
             // Create the achievement
             Achievement::create($validated);
 
@@ -111,20 +105,6 @@ class AdminAchievementController extends Controller
             // Validate the request
             $validated = $request->validated();
 
-            // Handle file upload if a new file is provided
-            if ($request->hasFile('achievement_logo')) {
-                // Delete the old image if it exists
-                if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
-                    Storage::disk('public')->delete($achievement->achievement_logo);
-                }
-
-                // Store the new image
-                $logoPath = $request->file('achievement_logo')->store('achievement-logos', 'public');
-                $validated['achievement_logo'] = $logoPath;
-            } else {
-                unset($validated['achievement_logo']);
-            }
-
             // Update the achievement
             $achievement->update($validated);
 
@@ -153,11 +133,6 @@ class AdminAchievementController extends Controller
     public function destroy(Achievement $achievement)
     {
         try {
-            // Delete the associated image file if it exists
-            if ($achievement->achievement_logo && Storage::disk('public')->exists($achievement->achievement_logo)) {
-                Storage::disk('public')->delete($achievement->achievement_logo);
-            }
-
             // Delete the achievement
             $achievement->delete();
 

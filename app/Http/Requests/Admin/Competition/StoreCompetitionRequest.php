@@ -32,6 +32,7 @@ class StoreCompetitionRequest extends FormRequest
             'competition_type' => 'required|in:E-Sports,Non-E-Sports',
             'competition_description' => 'required|string',
             'competition_information' => 'required|string',
+            'competition_instance_level' => 'required|string',
             'competition_status' => 'required|in:active,nonactive',
             'competition_fee' => 'required|numeric|gt:0',
             'event_id' => 'required|exists:events,event_id',
