@@ -23,7 +23,11 @@ class UpdateCompetitionRequest extends FormRequest
     {
         return [
             'competition_name' => 'required|string|max:50',
+            // 'slug' => 'required|alpha_num|in:Ia1Dh6sZdQ,dZ4AnskCXj,7lTI2n5EDK,I5njJtbe5J',
+            'slug' => 'required|alpha_num',
             'competition_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_second_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'competition_third_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_guide_book' => 'nullable|file|mimes:pdf|max:2048',
             'competition_type' => 'required|in:E-Sports,Non-E-Sports',
             'competition_description' => 'required|string',

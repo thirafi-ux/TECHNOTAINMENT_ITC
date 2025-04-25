@@ -18,27 +18,27 @@
         [
             'icon' => 'components.icons.competition',
             'name' => 'Competitions',
-            'link' => route('competitions.index'),
+            'link' => route('competitions.index', ['event_status' => 'active']),
         ],
         [
             'icon' => 'components.icons.timeline',
             'name' => 'Timelines',
-            'link' => route('timelines.index'),
+            'link' => route('timelines.index', ['status' => 'active']),
         ],
         [
             'icon' => 'components.icons.achievement',
             'name' => 'Achievements',
-            'link' => route('achievements.index'),
+            'link' => route('achievements.index', ['status' => 'active']),
         ],
         [
             'icon' => 'components.icons.sponsor',
             'name' => 'Sponsors',
-            'link' => route('sponsors.index'),
+            'link' => route('sponsors.index', ['status' => 'active']),
         ],
         [
             'icon' => 'components.icons.medpart',
             'name' => 'Media Partner',
-            'link' => route('media-partners.index'),
+            'link' => route('media-partners.index', ['status' => 'active']),
         ],
         [
             'icon' => 'components.icons.team',
@@ -48,11 +48,10 @@
         [
             'icon' => 'components.icons.work',
             'name' => 'Works',
-            'link' => route('works.index'),
+            'link' => route('works.index', ['status' => 'active']),
         ],
     ],
 ])
-
 <button
     class="fixed z-20 bottom-5 left-5 md:hidden group peer/toggle cursor-pointer w-12 h-12 rounded-full bg-white shadow-lg flex flex-col justify-center items-center gap-[10px]">
     <span
@@ -88,13 +87,13 @@
             <div class="flex flex-col gap-4">
                 @foreach ($menu as $item)
                     <a href="{{ $item['link'] }}"
-                        class="block hover:translate-x-2 duration-200 rounded-md relative {{ request()->url() === $item['link'] ? 'bg-blue-quinary after:absolute after:rounded-lg after:-right-5 after:top-0 after:bg-blue-tertiary after:w-1 after:h-10 after:hover:-translate-x-2 after:transition-all duration-300' : '' }}">
+                        class="block hover:translate-x-2 duration-200 rounded-md relative {{ request()->url() == explode('?', $item['link'])[0] || implode('/', array_slice(explode('/', request()->url()), 0, 4)) == $item['link'] || implode('/', array_slice(explode('/', request()->url()), 0, 4)) == explode('?', $item['link'])[0] ? 'bg-blue-quinary after:absolute after:rounded-lg after:-right-5 after:top-0 after:bg-blue-tertiary after:w-1 after:h-10 after:hover:-translate-x-2 after:transition-all duration-300' : '' }}">
                         <div class="flex gap-2 items-center w-40 md:w-14 md:group-hover:w-40">
                             <div class="p-2 rounded-md">
                                 @include($item['icon'])
                             </div>
                             <p
-                                class="{{ request()->url() === $item['link'] ? 'text-gray-900' : 'text-neutral-500' }} font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === $item['link'] ? 'text-blue-primary' : '' }}">
+                                class="{{ request()->url() === explode('?', $item['link'])[0] ? 'text-gray-900' : 'text-neutral-500' }} font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === explode('?', $item['link'])[0] ? 'text-blue-primary' : '' }}">
                                 {{ $item['name'] }}</p>
                         </div>
                     </a>

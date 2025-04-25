@@ -17,6 +17,7 @@ class AnnouncementResource extends JsonResource
         return [
             'announcement_id' => $this->announcement_id,
             'announcement_title' => $this->announcement_title,
+            'announcement_photo' => $this->announcement_photo,
             'announcement_description' => $this->announcement_description,
             'competition_id' => $this->competition_id,
             'competition' => new CompetitionResource($this->competition),

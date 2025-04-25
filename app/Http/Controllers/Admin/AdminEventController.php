@@ -9,6 +9,7 @@ use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Admin\Event\StoreEventRequest;
 use App\Http\Requests\Admin\Event\UpdateEventRequest;
+use App\Models\Competition;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminEventController extends Controller
@@ -47,6 +48,7 @@ class AdminEventController extends Controller
             // nonactive all event
             if($request->event_status == 'active') {
                 Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+                Competition::where('competition_status', 'active')->update(['competition_status' => 'nonactive']);
             }
 
             // Validate the request
@@ -105,8 +107,23 @@ class AdminEventController extends Controller
     {
         try {
             // nonactive all event
+            $eventActive = Event::where('event_status', 'active')
+                ->with(['competitions' => function($query) {
+                    $query->where('competition_status', 'active');
+                }])->first();
             if($request->event_status == 'active') {
-                Event::where('event_status', 'active')->update(['event_status' => 'nonactive']);
+                if($eventActive) {
+                    // Nonactive all competiton belongs to event
+                    foreach($eventActive->competitions as $competition) {
+                        $competition->update(['competition_status' => 'nonactive']);
+                    }
+                    $eventActive->update(['event_status' => 'nonactive']);
+                }
+            } elseif ($request->event_status == 'nonactive') {
+                // Nonactive all competiton belongs to event
+                foreach($eventActive->competitions as $competition) {
+                    $competition->update(['competition_status' => 'nonactive']);
+                }
             }
 
             // Validate the request

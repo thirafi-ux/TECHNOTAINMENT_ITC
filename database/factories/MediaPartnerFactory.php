@@ -19,7 +19,7 @@ class MediaPartnerFactory extends Factory
     {
         return [
             'media_partner_name' => $this->faker->company(),
-            'media_partner_logo' => $this->faker->imageUrl(),
+            'media_partner_logo' => 'media-partner-logos/kZEA7GndjO6qOVsFklrUl2J4HfS2EadM6rcDRrfR.png',
             'event_id' => Event::factory(),
         ];
     }

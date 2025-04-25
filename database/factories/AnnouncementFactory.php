@@ -19,6 +19,7 @@ class AnnouncementFactory extends Factory
     {
         return [
             'announcement_title' => fake()->sentence(),
+            'announcement_photo' => fake()->imageUrl(),
             'announcement_description' => fake()->sentence(),
             'competition_id' => Competition::factory(),
         ];

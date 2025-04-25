@@ -17,7 +17,9 @@ class Competition extends Model
     protected $primaryKey = 'competition_id';
     protected $fillable = [
         'competition_name',
-        'competition_logo', 
+        'competition_logo',
+        'competition_second_logo',
+        'competition_third_logo',
         'competition_type',
         'competition_guide_book',
         'slug',
@@ -79,6 +81,12 @@ class Competition extends Model
                 $filters['type'] ?? false,
                 fn($query, $type) =>
                 $query->where('competition_type', $type)
+            );
+        $query
+            ->when(
+                $filters['event_status'] ?? false,
+                fn($query, $eventStatus) =>
+                $query->whereHas('event', fn($query) => $query->where('event_status', $eventStatus))
             );
     }
 }

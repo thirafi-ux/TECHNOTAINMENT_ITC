@@ -1,61 +1,44 @@
 <x-admin.layout header="Teams">
-    <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-6">
-        <div class="flex items-center justify-end lg:justify-start mb-5 space-x-2 md:space-x-4 order-last lg:order-first">
-            <div class="font-semibold">ID: </div>
-            <div class="flex items-center space-x-1">
-                <div class="w-2 h-2 rounded-full bg-green-500"></div>
-                <div>Accept</div>
-            </div>
-            <div class="flex items-center space-x-1">
-                <div class="w-2 h-2 rounded-full bg-gray-900"></div>
-                <div>Pending</div>
-            </div>
-            <div class="flex items-center space-x-1">
-                <div class="w-2 h-2 rounded-full bg-red-500"></div>
-                <div>Decline</div>
-            </div>
-        </div>
-        <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4 order-first lg:order-last">
-            <div class="flex items-center space-x-1 md:space-x-2">
-                <label for="status" class="text-xs md:text-sm font-medium text-gray-700">Payment Status:</label>
-                <div class="relative">
-                    <select name="status" id="status"
-                        class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
-                        onchange="applyFilters()">
-                        <option class="text-black" value="">All Status</option>
-                        <option class="text-black" value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-                        <option class="text-black" value="decline" {{ request('status') == 'decline' ? 'selected' : '' }}>Decline</option>
-                        <option class="text-black" value="accept" {{ request('status') == 'accept' ? 'selected' : '' }}>Accept</option>
-                    </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
-                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                            aria-hidden="true">
-                            <path fill-rule="evenodd"
-                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                clip-rule="evenodd" />
-                        </svg>
-                    </div>
+    <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4">
+        <div class="flex items-center space-x-1 md:space-x-2">
+            <label for="status" class="text-xs md:text-sm font-medium text-gray-700">Payment Status:</label>
+            <div class="relative">
+                <select name="status" id="status"
+                    class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    onchange="applyFilters()">
+                    <option class="text-black" value="">All Status</option>
+                    <option class="text-black" value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
+                    <option class="text-black" value="decline" {{ request('status') == 'decline' ? 'selected' : '' }}>Decline</option>
+                    <option class="text-black" value="accept" {{ request('status') == 'accept' ? 'selected' : '' }}>Accept</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
                 </div>
             </div>
-    
-            <div class="flex items-center space-x-1 md:space-x-2">
-                <label for="type" class="text-xs md:text-sm font-medium text-gray-700">Type:</label>
-                <div class="relative">
-                    <select name="type" id="type"
-                        class="text-xs md:text-sm appearance-none w-fit px-3 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
-                        onchange="applyFilters()">
-                        <option class="text-black" value="">All Types</option>
-                        <option class="text-black" value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
-                        <option class="text-black" value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
-                    </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
-                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                            aria-hidden="true">
-                            <path fill-rule="evenodd"
-                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                clip-rule="evenodd" />
-                        </svg>
-                    </div>
+        </div>
+
+        <div class="flex items-center space-x-1 md:space-x-2">
+            <label for="type" class="text-xs md:text-sm font-medium text-gray-700">Type:</label>
+            <div class="relative">
+                <select name="type" id="type"
+                    class="text-xs md:text-sm appearance-none w-fit px-3 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    onchange="applyFilters()">
+                    <option class="text-black" value="">All Types</option>
+                    <option class="text-black" value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
+                    <option class="text-black" value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
                 </div>
             </div>
         </div>
@@ -64,7 +47,7 @@
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
             <thead class="bg-gray-50">
                 <tr>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">PAYMENT STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
@@ -79,11 +62,11 @@
                         <td class="px-6 py-4">
                             <div class="flex items-center">
                                 @if($team->team_invoice_status == 'accept')
-                                    <div class="font-medium text-green-500">{{ $team->team_id }}</div>
+                                    <div class="font-medium text-green-500">{{ Str::upper($team->team_invoice_status) }}</div>
                                 @elseif($team->team_invoice_status == 'decline')
-                                    <div class="font-medium text-red-500">{{ $team->team_id }}</div>
+                                    <div class="font-medium text-red-500">{{ Str::upper($team->team_invoice_status) }}</div>
                                 @else
-                                    <div class="font-medium text-gray-900">{{ $team->team_id }}</div>
+                                    <div class="font-medium text-gray-900">{{ Str::upper($team->team_invoice_status) }}</div>
                                 @endif
                             </div>
                         </td>
@@ -122,7 +105,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No teams found</td>
+                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No team found</td>
                     </tr>
                 @endforelse
             </tbody>

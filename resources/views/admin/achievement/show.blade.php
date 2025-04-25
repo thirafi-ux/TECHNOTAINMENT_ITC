@@ -3,8 +3,8 @@
 
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
-            <div class="w-28 h-28 flex-shrink-0">
-                <img src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+            <div class="flex-shrink-0">
+                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>

@@ -10,6 +10,9 @@
             <x-form.input label="Competition Name" id="competition_name" name="competition_name" type="text"
                 :default="$competition->competition_name" required />
 
+            <!-- competition slug -->
+            <x-form.input label="Competition Slug" id="slug" name="slug" type="text" :default="$competition->slug" required />
+            <p class="text-sm mt-0 italic">*NB : (Untuk slug tanya litbang bang)</p>
 
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
@@ -24,6 +27,49 @@
                     </div>
                 @endif
             </x-form.file>
+
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/primary_logo.png') }}" alt="primary logo">
+            </div>
+
+            <!-- competition second Logo -->
+            <x-form.file label="Competition Seecond Logo" id="competition_second_logo" name="competition_second_logo" type="file"
+                accept="image/*" mode="edit" fileName="second-file-name" preview="second-logo-preview">
+                <!-- Current Image Preview -->
+                @if ($competition->competition_second_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($competition->competition_second_logo) }}"
+                            class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $competition->competition_name }} logo">
+                    </div>
+                @endif
+            </x-form.file>
+
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Second Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/second_logo.png') }}" alt="second logo">
+            </div>
+
+            <!-- competition Logo -->
+            <x-form.file label="Competition Third Logo" id="competition_third_logo" name="competition_third_logo" type="file"
+                accept="image/*" mode="edit" fileName="third-file-name" preview="third-logo-preview">
+                <!-- Current Image Preview -->
+                @if ($competition->competition_third_logo)
+                    <div class="mt-2 mb-3">
+                        <p class="text-sm text-gray-500 mb-1">Current Image:</p>
+                        <img src="{{ Storage::url($competition->competition_third_logo) }}"
+                            class="h-32 w-auto object-contain rounded-md"
+                            alt="{{ $competition->competition_name }} logo">
+                    </div>
+                @endif
+            </x-form.file>
+
+            <div class="rounded-md">
+                <p class="text-sm text-gray-500">Third Logo Placement</p>
+                <img class="h-32 mt-2 rounded-md" src="{{ asset('images/third_logo.png') }}" alt="third logo">
+            </div>
 
             <!-- competition guidebook -->
             <div class="mb-4">
@@ -41,16 +87,22 @@
                         file:border file:border-gray-300"
                         accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
                 </div>
+                @error('competition_guide_book')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
                 <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current guidebook</p>
             </div>
 
             <!-- competition description -->
-            <x-form.editor editorId="editor_competition_description" label="Competition Description"
-                id="competition_description" name="competition_description" :default="$competition->competition_description" required />
+            <x-form.textarea label="Competition Description" id="competition_description" name="competition_description" :default="$competition->competition_description" />
 
             <!-- competition information -->
             <x-form.editor editorId="editor_competition_information" label="Competition Information"
                 id="competition_information" name="competition_information" :default="$competition->competition_information" required />
+
+            <!-- competition instance_level -->
+            <x-form.input label="Competition Instance Level" id="competition_instance_level" name="competition_instance_level"
+                :default="$competition->competition_instance_level" type="text" />
 
             <!-- competition Status -->
             <x-form.select label="Competition Status" id="competition_status" name="competition_status">
@@ -101,24 +153,20 @@
     <script>
         // Preview image before upload
         document.addEventListener("DOMContentLoaded", function() {
-            const editorCompetitionDescription = createEditor('#editor_competition_description');
             const editorCompetitionInformation = createEditor('#editor_competition_information');
 
-            const competitionDescriptionField = document.querySelector('#competition_description');
             const competitionInformationField = document.querySelector('#competition_information');
 
-            editorCompetitionDescription.insertText(competitionDescriptionField.value);
             editorCompetitionInformation.insertText(competitionInformationField.value);
 
             document.querySelector('#updateCompetitionForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                competitionDescriptionField.value = editorCompetitionDescription
-                    .getMarkdown();
                 competitionInformationField.value = editorCompetitionInformation
                     .getMarkdown();
                 e.target.submit();
             })
-        })
+        });
+
         // Preview image before upload
         document.getElementById('competition_logo').addEventListener('change', function(e) {
             const fileInput = e.target;
@@ -139,5 +187,46 @@
                 preview.classList.add('hidden');
             }
         });
+
+        // Preview second image before upload
+        document.getElementById('competition_second_logo').addEventListener('change', function(e) {
+            const secondFileInput = e.target;
+            const secondFileName = document.getElementById('second-file-name');
+            const secondPreview = document.getElementById('second-logo-preview');
+            if (secondFileInput.files && secondFileInput.files[0]) {
+                secondFileName.textContent = secondFileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    secondPreview.src = e.target.result;
+                    secondPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(secondFileInput.files[0]);
+            } else {
+                secondFileInput.textContent = 'No file selected';
+                secondPreview.classList.add('hidden');
+            }
+        });
+
+        // Preview third image before upload
+        document.getElementById('competition_third_logo').addEventListener('change', function(e) {
+            const thirdFileInput = e.target;
+            const thirdFileName = document.getElementById('third-file-name');
+            const thirdPreview = document.getElementById('third-logo-preview');
+            if (thirdFileInput.files && thirdFileInput.files[0]) {
+                thirdFileName.textContent = thirdFileInput.files[0].name;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    thirdPreview.src = e.target.result;
+                    thirdPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(thirdFileInput.files[0]);
+            } else {
+                thirdFileInput.textContent = 'No file selected';
+                thirdPreview.classList.add('hidden');
+            }
+        });
+
     </script>
 </x-admin.layout>

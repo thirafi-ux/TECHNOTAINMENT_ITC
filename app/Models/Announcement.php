@@ -17,6 +17,7 @@ class Announcement extends Model
 
     protected $fillable = [
         'announcement_title',
+        'announcement_photo',
         'announcement_description',
         'competition_id',
     ];

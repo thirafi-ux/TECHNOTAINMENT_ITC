@@ -1,5 +1,5 @@
 <x-layout>
-    <x-web.section.navbar />
+    <x-web.section.navbar :event="$event" />
     <div class="min-h-screen bg-gradient-to-br from-quinary to-quaternary py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto">
             <div class="text-center mb-10">
