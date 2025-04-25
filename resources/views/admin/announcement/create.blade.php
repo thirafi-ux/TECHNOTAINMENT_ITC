@@ -6,12 +6,12 @@
             @csrf
 
             <!-- announcement title -->
-            <x-form.input label="announcement title" id="announcement_title" name="announcement_title" type="text"
+            <x-form.input label="Announcement Title" id="announcement_title" name="announcement_title" type="text"
                 required />
             
             <!-- announcement photo -->
             <x-form.file label="Announcement Photo" id="announcement_photo" name="announcement_photo" type="file"
-                accept="image/*" required />
+                accept="image/*" />
 
             <!-- announcement description -->
             <x-form.editor editorId="editor_announcement_description" label="Announcement Description"
@@ -22,7 +22,7 @@
 
             <!-- Submit Button -->
             <div class="flex justify-end">
-                <a href="{{ route('announcements.index') }}"
+                <a href="{{ route('announcements.show', $competition_id) }}"
                     class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                     Cancel
                 </a>

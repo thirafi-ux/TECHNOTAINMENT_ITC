@@ -53,13 +53,13 @@ class AdminTimelineController extends Controller
             Alert::success('Success', 'Timeline added successfully.');
 
             // Log the success
-            return redirect()->route('timelines.index')
+            return redirect()->route('timelines.show', $request->competition_id)
                 ->with('success', 'Timeline added successfully.');
         } catch (\Exception $e) {
             // Sweet alert
             Alert::error('Error', 'Error adding timeline: ' . $e->getMessage());
             // Log the error
-            return redirect()->route('timelines.index')
+            return redirect()->route('timelines.show', $request->competition_id)
                 ->with('error', 'Error adding timeline: ' . $e->getMessage());
         }
     }
@@ -85,7 +85,8 @@ class AdminTimelineController extends Controller
             'timeline_id' => $timeline->timeline_id,
             'timeline_name' => $timeline->timeline_name,
             'timeline_description' => $timeline->timeline_description,
-            'timeline' => $timeline->timeline,
+            'timeline_start' => $timeline->timeline_start,
+            'timeline_end' => $timeline->timeline_end,
             'timeline_logo' => $timeline->timeline_logo,
         ]);
     }
@@ -106,13 +107,13 @@ class AdminTimelineController extends Controller
             Alert::success('Success', 'Timeline updated successfully.');
 
             // Log the success
-            return redirect()->route('timelines.index')
+            return redirect()->route('timelines.show', $timeline->competition_id)
                 ->with('success', 'Timeline updated successfully.');
         } catch (\Exception $e) {
             // Sweet alert
             Alert::error('Error', 'Error updating timeline: ' . $e->getMessage());
             // Log the error
-            return redirect()->route('timelines.index')
+            return redirect()->route('timelines.show', $timeline->competition_id)
                 ->with('error', 'Error updating timeline: ' . $e->getMessage());
         }
     }

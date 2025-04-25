@@ -15,11 +15,17 @@
                     <span class="p-2 bg-tertiary/20 rounded-lg mr-3">
                         <x-icons.date width="24" height="24" class="text-tertiary" />
                     </span>
-                    <h3 class="text-xl font-bold">Registration Fee</h3>
+                    <h3 class="text-xl font-bold">Biaya Registrasi</h3>
                 </div>
                 <p class="text-3xl font-bold text-tertiary">Rp
                     {{ number_format($competition->competition_fee, 0, ',', '.') }}</p>
-                <p class="text-white/70 mt-2">Per team of 5 players</p>
+                <p class="text-white/70 mt-2">
+                    @if($competition->slug == 'dZ4AnskCXj')
+                        Per Orang
+                    @else
+                        Per Tim
+                    @endif
+                </p>
             </div>
             <div
                 class="stat-card bg-gradient-to-br from-white/10 to-transparent backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
@@ -38,7 +44,7 @@
                     <span class="p-2 bg-green-500/20 rounded-lg mr-3">
                         <x-icons.check width="24" height="24" class="text-green-400" />
                     </span>
-                    <h3 class="text-xl font-bold">Registration Status</h3>
+                    <h3 class="text-xl font-bold">Status Lomba</h3>
                 </div>
                 <p
                     class="text-3xl font-bold {{ $competition->competition_status == 'active' ? 'text-green-400' : 'text-red-400' }}">
@@ -185,6 +191,7 @@
                             <div class="text-2xl text-gray-300 mb-2">Rp{{ number_format($competition->achievements[1]->achievement_price, 0, ',', '.') }}</div>
                             <div class="h-1 w-16 bg-gray-400 mx-auto mb-4 rounded-full"></div>
                             <p class="text-gray-300">Runner-up Trophy + Certificate</p>
+                            {{-- <p class="text-gray-300">{{ $competition->achievements[1]->achievement_description }}</p> --}}
                         </div>
                     </div>
                 @endif
@@ -200,7 +207,8 @@
                             <div class="text-4xl font-bold mb-4">{{ $competition->achievements[0]->achievement_name }}</div>
                             <div class="text-3xl text-yellow-400 mb-2">Rp{{ number_format($competition->achievements[0]->achievement_price, 0, ',', '.') }}</div>
                             <div class="h-1 w-24 bg-yellow-400 mx-auto mb-4 rounded-full"></div>
-                            <p class="text-gray-300">Champion Trophy + Certificate</p>
+                            <p class="text-gray-300">First Place</p>
+                            {{-- <p class="text-gray-300">{{ $competition->achievements[0]->achievement_description }}</p> --}}
                         </div>
                     </div>
                 @endif
@@ -216,6 +224,7 @@
                             <div class="text-2xl text-amber-600 mb-2">Rp{{ number_format($competition->achievements[2]->achievement_price, 0, ',', '.') }}</div>
                             <div class="h-1 w-16 bg-amber-600 mx-auto mb-4 rounded-full"></div>
                             <p class="text-gray-300">Second Runner-up Trophy + Certificate</p>
+                            {{-- <p class="text-gray-300">{{ $competition->achievements[2]->achievement_description }}</p> --}}
                         </div>
                     </div>
                 @endif

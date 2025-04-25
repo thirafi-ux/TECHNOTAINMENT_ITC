@@ -8,7 +8,7 @@
         [
             'icon' => 'components.icons.announcement',
             'name' => 'Announcements',
-            'link' => route('announcements.index'),
+            'link' => route('announcements.index', ['status' => 'active']),
         ],
         [
             'icon' => 'components.icons.event',

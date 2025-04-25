@@ -15,7 +15,11 @@
         </div>
 
         <!-- Add Achievement Button -->
-        <div class="mb-6 flex justify-end">
+        <div class="mb-6 flex justify-between">
+            <a href="{{ route('achievements.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="openAddModal()"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -100,6 +104,7 @@
                 @csrf
 
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
+
                 <!-- Achievement name -->
                 <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name"
                     type="text" required />
@@ -136,7 +141,7 @@
                     <!-- Achievement Price -->
                     <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
                         type="number" required />
-
+                    
                     <!-- Submit button -->
                     <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
                         Update Achievement
@@ -195,7 +200,7 @@
                     document.getElementById('edit_achievement_price').value = data.achievement_price;
 
                     // Set the current logo
-                    document.getElementById('current-logo').src = `/storage/${data.achievement_logo}`;
+                    // document.getElementById('current-logo').src = `/storage/${data.achievement_logo}`;
 
                     // Set the form action URL
                     document.getElementById('editAchievementForm').action = `/achievements/${achievementId}`;
@@ -204,7 +209,7 @@
                     document.getElementById('editAchievementModal').classList.remove('hidden');
                 })
                 .catch(error => {
-                    console.error('Error fetching achievement data:', error);
+                    // console.error('Error fetching achievement data:', error);
                     alert('Failed to load achievement data. Please try again.');
                 });
         }
@@ -214,52 +219,52 @@
         }
 
         // Preview image before upload - Add form
-        document.getElementById('achievement_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.querySelector('.file-name-add');
-            const preview = document.querySelector('.logo-preview-add');
+        // document.getElementById('achievement_logo').addEventListener('change', function(e) {
+        //     const fileInput = e.target;
+        //     const fileName = document.querySelector('.file-name-add');
+        //     const preview = document.querySelector('.logo-preview-add');
 
-            console.log(fileName);
-            console.log(preview);
+        //     // console.log(fileName);
+        //     // console.log(preview);
 
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
+        //     if (fileInput.files && fileInput.files[0]) {
+        //         fileName.textContent = fileInput.files[0].name;
 
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
+        //         const reader = new FileReader();
+        //         reader.onload = function(e) {
+        //             preview.src = e.target.result;
+        //             preview.classList.remove('hidden');
+        //         }
+        //         reader.readAsDataURL(fileInput.files[0]);
+        //     } else {
+        //         fileName.textContent = 'No file selected';
+        //         preview.classList.add('hidden');
+        //     }
+        // });
 
         // Preview image before upload - Edit form
-        document.getElementById('edit_achievement_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.querySelector('.file-name-edit');
-            const preview = document.querySelector('.logo-preview-edit');
+        // document.getElementById('edit_achievement_logo').addEventListener('change', function(e) {
+        //     const fileInput = e.target;
+        //     const fileName = document.querySelector('.file-name-edit');
+        //     const preview = document.querySelector('.logo-preview-edit');
 
-            console.log(fileName);
-            console.log(preview);
+        //     console.log(fileName);
+        //     console.log(preview);
 
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
+        //     if (fileInput.files && fileInput.files[0]) {
+        //         fileName.textContent = fileInput.files[0].name;
 
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
+        //         const reader = new FileReader();
+        //         reader.onload = function(e) {
+        //             preview.src = e.target.result;
+        //             preview.classList.remove('hidden');
+        //         }
+        //         reader.readAsDataURL(fileInput.files[0]);
+        //     } else {
+        //         fileName.textContent = 'No file selected';
+        //         preview.classList.add('hidden');
+        //     }
+        // });
 
         // Close modals when clicking outside
         window.onclick = function(event) {

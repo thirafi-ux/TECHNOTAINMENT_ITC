@@ -78,7 +78,7 @@ class GuestController extends Controller
         ]);
 
         return view('guest.competition', [
-            'competition' => new CompetitionResource($competition)
+            'competition' => new CompetitionResource($competition),
         ]);
     }
 
@@ -90,6 +90,11 @@ class GuestController extends Controller
     public function registration(Competition $competition)
     {
         $event = Event::where('event_status', 'active')->first();
+
+        if($competition->competition_status == 'nonactive') {
+            abort('404');
+        }
+
         $data = [
             'competition' => new CompetitionResource($competition),
             'event' => $event,

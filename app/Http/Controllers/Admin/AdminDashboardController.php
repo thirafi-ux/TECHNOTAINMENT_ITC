@@ -15,12 +15,20 @@ class AdminDashboardController extends Controller
     public function index()
     {
         // Get counts from your database
-        $eventCount = Event::count();
-        $competitionCount = Competition::count();
-        $teamCount = Team::count();
-        $sponsorCount = Sponsor::count();
-        $mediaPartnerCount = MediaPartner::count();
-        $timelineCount = Timeline::count();
+
+        $event = Event::all();
+        $competition = Competition::with('event');
+        $team = Team::with('competition');
+        $sponsor = Sponsor::with('event');
+        $mediaPartner = MediaPartner::with('event');
+        $timeline = Timeline::with('competition');
+
+        $eventCount = $event->count();
+        $competitionCount = $competition->count();
+        $teamCount = $team->count();
+        $sponsorCount = $sponsor->count();
+        $mediaPartnerCount = $mediaPartner->count();
+        $timelineCount = $timeline->count();
 
         // Calculate total for percentage calculation
         $total = $eventCount + $competitionCount + $teamCount +
@@ -92,7 +100,7 @@ class AdminDashboardController extends Controller
         $stats = [
             [
                 'icon' => 'components.icons.event',
-                'title' => 'Total Events',
+                'title' => 'Events',
                 'value' => $eventCount,
                 'trend' => ($eventPercentage > 0 ? '+' : '') . $eventPercentage . '%',
                 'trend_up' => $eventPercentage >= 0,
@@ -172,6 +180,27 @@ class AdminDashboardController extends Controller
             ],
         ];
 
-        return view('admin.dashboard', compact('menu', 'stats'));
+        $activeTemp = [
+            $eventActive = $event->where('event_status', 'active'),
+            $competitionActive = $competition
+                ->where('competition_status', 'active'),
+            $teamActive = $team
+                ->whereHas('competition', fn($query) => $query->where('competition_status', 'active')),
+            $sponsorActive = $sponsor
+                ->whereHas('event', fn($query) => $query->where('event_status', 'active')),
+            $mediaPartnerActive = $mediaPartner
+                ->whereHas('event', fn($query) => $query->where('event_status', 'active')),
+        ];
+
+        // dd($teamActive);
+        
+        $statsActive = [];
+
+        for($i = 0; $i < count($stats); $i++) {
+            $statsActive[] = $stats[$i];
+            $statsActive[$i]['value'] = $activeTemp[$i]->count();
+        }
+
+        return view('admin.dashboard', compact(['menu', 'stats', 'statsActive']));
     }
 }

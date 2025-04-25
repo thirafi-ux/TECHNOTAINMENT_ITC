@@ -74,9 +74,6 @@
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Prize
                                                 Pool: Rp{{ number_format($esport->achievements->sum('achievement_price'),  0, ',', '.') }}</li>
                                             <li class="flex items-center gap-4"><span
-                                                    class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Format:
-                                                1v1 Single Elimination</li>
-                                            <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Registration
                                                 Fee: Rp{{ number_format($esport->competition_fee, 0, ',', '.') }}</li>
                                         </ul>

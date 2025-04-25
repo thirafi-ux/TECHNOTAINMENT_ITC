@@ -25,40 +25,54 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create();
 
-        // // Buat satu event
-        // $event = Event::factory()->create();
+        // Buat satu event
+        $event = Event::factory()->create();
 
-        // // Buat 20 competition untuk event ini
-        // $competitions = Competition::factory(20)->create(['event_id' => $event->event_id]);
+        $slugs = [
+            "Ia1Dh6sZdQ",
+            "dZ4AnskCXj",
+            "7lTI2n5EDK",
+            "I5njJtbe5J",
+        ];
 
-        // // Buat 20 media partner untuk event ini
-        // MediaPartner::factory(20)->create(['event_id' => $event->event_id]);
+        $competitions = [];
 
-        // // Buat 20 sponsor untuk event ini
-        // Sponsor::factory(20)->create(['event_id' => $event->event_id]);
+        foreach($slugs as $slug) {
+            // Buat 20 competition untuk event ini
+            $competitions[] = Competition::factory()->create([
+                'event_id' => $event->event_id,
+                'slug' => $slug,
+            ]);
+        }
 
-        // // Looping setiap competition untuk menambahkan achievement & timeline
-        // foreach ($competitions as $competition) {
-        //     // Buat 3 achievement untuk setiap competition
-        //     Achievement::factory(3)->create(['competition_id' => $competition->competition_id]);
+        // Buat 20 media partner untuk event ini
+        MediaPartner::factory(10)->create(['event_id' => $event->event_id]);
 
-        //     // Buat 3 timeline untuk setiap competition
-        //     Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
+        // Buat 20 sponsor untuk event ini
+        Sponsor::factory(5)->create(['event_id' => $event->event_id]);
 
-        //     // Buat 3 announcement untuk setiap competition
-        //     Announcement::factory(3)->create(['competition_id' => $competition->competition_id]);
+        // Looping setiap competition untuk menambahkan achievement & timeline
+        foreach ($competitions as $competition) {
+            // Buat 3 achievement untuk setiap competition
+            Achievement::factory(3)->create(['competition_id' => $competition->competition_id]);
 
-        //     $teams = Team::factory(3)
-        //         ->create(['competition_id' => $competition->competition_id])
-        //         ->each(function($team) use ($competition) {
-        //         if($competition->competition_type == 'Non-E-Sports') {
-        //             Work::factory()->create(['team_id' => $team->team_id]);
-        //         }
-        //     });
+            // Buat 3 timeline untuk setiap competition
+            Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
 
-        //     foreach ($teams as $team) {
-        //         MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
-        //     }
-        // }
+            // Buat 3 announcement untuk setiap competition
+            Announcement::factory(3)->create(['competition_id' => $competition->competition_id]);
+
+            $teams = Team::factory(3)
+                ->create(['competition_id' => $competition->competition_id])
+                ->each(function($team) use ($competition) {
+                if($competition->competition_type == 'Non-E-Sports') {
+                    Work::factory()->create(['team_id' => $team->team_id]);
+                }
+            });
+
+            foreach ($teams as $team) {
+                MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
+            }
+        }
     }
 }

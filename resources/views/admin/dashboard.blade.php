@@ -20,7 +20,7 @@
                             exploring the dashboard or creating a new event.
                         </p>
                         <div class="mt-8 flex gap-4">
-                            <a href="{{ route('events.index') }}"
+                            <a href="{{ route('events.create') }}"
                                 class="bg-gradient-to-r from-blue-500 to-indigo-600 py-2.5 px-5 rounded-lg text-white font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-300/50 flex items-center gap-2">
                                 <span>Get Started</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
@@ -63,7 +63,7 @@
                                         <h4 class="text-xl font-bold text-gray-800">{{ $stat['value'] }}</h4>
                                         <span
                                             class="text-xs font-medium {{ $stat['trend_up'] ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100' }} px-2 py-0.5 rounded-full flex items-center">
-                                            {{ $stat['trend'] }}
+                                            {{ $stat['trend'] }} {{ $stat['value'] }}
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-0.5"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -80,13 +80,13 @@
 
             <!-- Statistics Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                @foreach ($stats as $stat)
+                @foreach ($statsActive as $stat)
                     <div
                         class="w-full bg-white shadow-lg rounded-xl flex flex-col justify-between overflow-hidden border {{ $stat['colors']['border-100'] }} transition-all duration-300 hover:shadow-xl">
                         <div class="p-5">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <p class="text-sm text-gray-500">{{ $stat['title'] }}</p>
+                                    <p class="text-sm text-gray-500">{{ $stat['title'] }} <span class="text-green-500">Active</span></p>
                                     <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stat['value'] }}</h3>
                                 </div>
                                 <div class="{{ $stat['colors']['bg-100'] }} {{ $stat['colors']['text-600'] }} p-2 rounded-lg">
@@ -137,7 +137,7 @@
                                     @include($item['icon'], [
                                         'width' => '32',
                                         'height' => '32',
-                                        'class' => 'text-blue-600',
+                                        // 'class' => 'text-blue-600',
                                     ])
                                 </div>
                                 <p

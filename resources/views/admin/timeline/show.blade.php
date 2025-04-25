@@ -9,16 +9,16 @@
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-                <div class="prose">
-                    <x-markdown>
-                        {!! $competition->competition_description !!}
-                    </x-markdown>
-                </div>
+                <p>{{ $competition->competition_description }}</p>
             </div>
         </div>
 
         <!-- Add Timeline Button -->
-        <div class="mb-6 flex justify-end">
+        <div class="mb-6 flex justify-between">
+            <a href="{{ route('timelines.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="openAddModal()"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -121,8 +121,8 @@
                     type="text" required />
 
                 <!-- Timeline start date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline_start" type="date"
-                    required />
+                <x-form.input class="mb-4" label="Timeline Start Date" id="timeline" name="timeline_start"
+                    type="date" required />
 
                 <!-- Timeline end date -->
                 <x-form.input class="mb-4" label="Timeline End Date" id="timeline_end" name="timeline_end"
@@ -156,11 +156,11 @@
                     type="text" required />
 
                 <!-- Timeline start date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline_start"
+                <x-form.input class="mb-4" label="Timeline Start Date" id="edit_timeline_start" name="timeline_start"
                     type="date" required />
 
                 <!-- Timeline end optional date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline_end"
+                <x-form.input class="mb-4" label="Timeline End Date" id="edit_timeline_end" name="timeline_end"
                     type="date" />
 
                 <!-- Timeline descriptions -->
@@ -220,7 +220,8 @@
                 .then(data => {
                     // Populate the form
                     document.getElementById('edit_timeline_name').value = data.timeline_name;
-                    document.getElementById('edit_timeline').value = data.timeline;
+                    document.getElementById('edit_timeline_start').value = data.timeline_start;
+                    document.getElementById('edit_timeline_end').value = data.timeline_end;
                     document.getElementById('edit_timeline_description').value = data.timeline_description;
 
                     // Set the form action URL
@@ -230,8 +231,8 @@
                     document.getElementById('editTimelineModal').classList.remove('hidden');
                 })
                 .catch(error => {
-                    console.error('Error fetching timeline data:', error);
-                    alert('Failed to load timeline data. Please try again.');
+                    // console.error('Error fetching timeline data:', error);
+                    alert('Error fetching timeline data. Please try again.');
                 });
         }
 

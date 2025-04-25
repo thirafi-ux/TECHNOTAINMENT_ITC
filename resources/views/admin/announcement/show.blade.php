@@ -7,17 +7,16 @@
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-                <div class="prose">
-                    <x-markdown>
-                        {!! $competition->competition_description !!}
-                    </x-markdown>
-                </div>
+                <p>{{ $competition->competition_description }}</p>
             </div>
         </div>
 
         <!-- Add announcement Button -->
         <div class="mb-6 flex justify-between flex-wrap gap-y-4 items-center">
-            <p class="text-gray-500 italic">NB: Tap photo to view</p>
+            <a href="{{ route('announcements.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="addAnnouncement({{ $competition->competition_id }})"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -28,6 +27,7 @@
                 Add announcement
             </button>
         </div>
+        <p class="text-gray-500 italic mt-2">NB: Tap photo to view</p>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
             <!-- announcements table -->

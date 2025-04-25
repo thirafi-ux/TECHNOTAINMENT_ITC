@@ -23,7 +23,7 @@ class StoreAnnouncementRequest extends FormRequest
     {
         return [
             'announcement_title' => 'required|string|max:30',
-            'announcement_photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'announcement_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'announcement_description' => 'required|string',
             'competition_id' => 'required|exists:competitions,competition_id',
         ];
