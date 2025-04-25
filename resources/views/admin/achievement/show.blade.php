@@ -33,7 +33,6 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT LOGO</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT NAME</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT PRICE</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
@@ -47,10 +46,6 @@
                                     <div class="font-medium text-gray-900">{{ $achievement->achievement_id }}
                                     </div>
                                 </div>
-                            </td>
-                            <td class="px-6 py-4">
-                                <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
-                                    src="{{ Storage::url($achievement->achievement_logo) }}" alt="logo">
                             </td>
                             <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
                             <td class="px-6 py-4">Rp{{ number_format($achievement->achievement_price, 0, ',', '.') }}
@@ -108,9 +103,6 @@
                 <!-- Achievement name -->
                 <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name"
                     type="text" required />
-                <!-- Achievement logo -->
-                <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
-                    accept="image/*" required />
 
                 <!-- Achievement price -->
                 <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price"
@@ -140,17 +132,6 @@
                     <!-- Achievement Name -->
                     <x-form.input class="mb-4" label="Achievement Name" id="edit_achievement_name"
                         name="achievement_name" type="text" required />
-
-                    <!-- Achievement Logo -->
-                    <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo"
-                        name="achievement_logo" accept="image/*" type="file" mode="edit">
-                        <!-- Current Image Preview -->
-                        <div class="mt-2 mb-3" id="current-logo-container">
-                            <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                            <img id="current-logo" src="/placeholder.svg"
-                                class="h-32 w-auto object-contain border rounded-md" alt="Current image">
-                        </div>
-                    </x-form.file>
 
                     <!-- Achievement Price -->
                     <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"

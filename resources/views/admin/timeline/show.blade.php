@@ -4,7 +4,8 @@
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
-                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}"
+                    alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
@@ -49,7 +50,11 @@
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-800">{{ $timeline->timeline_name }}</h3>
                                     <p class="text-sm text-gray-500">
-                                        {{ \Carbon\Carbon::parse($timeline->timeline)->format('F d, Y') }}</p>
+                                        {{ \Carbon\Carbon::parse($timeline->timeline_start)->format('F d, Y') }}
+                                        @if ($timeline->timeline_end)
+                                            - {{ \Carbon\Carbon::parse($timeline->timeline_end)->format('F d, Y') }}
+                                        @endif
+                                    </p>
                                 </div>
                             </div>
                             <div class="flex space-x-2">
@@ -115,9 +120,13 @@
                 <x-form.input class="mb-4" label="Timeline Name" id="timeline_name" name="timeline_name"
                     type="text" required />
 
-                <!-- Timeline date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline" type="date"
+                <!-- Timeline start date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline_start" type="date"
                     required />
+
+                <!-- Timeline end date -->
+                <x-form.input class="mb-4" label="Timeline End Date" id="timeline_end" name="timeline_end"
+                    type="date" />
 
                 <!-- Timeline descriptions -->
                 <x-form.textarea class="mb-4" label="Timeline Description" id="timeline_description"
@@ -146,9 +155,13 @@
                 <x-form.input class="mb-4" label="Timeline Name" id="edit_timeline_name" name="timeline_name"
                     type="text" required />
 
-                <!-- Timeline date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline"
+                <!-- Timeline start date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline_start"
                     type="date" required />
+
+                <!-- Timeline end optional date -->
+                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline_end"
+                    type="date" />
 
                 <!-- Timeline descriptions -->
                 <x-form.textarea class="mb-4" label="Timeline Description" id="edit_timeline_description"

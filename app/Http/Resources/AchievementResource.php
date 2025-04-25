@@ -18,7 +18,6 @@ class AchievementResource extends JsonResource
             'achievement_id' => $this->achievement_id,
             'achievement_name' => $this->achievement_name,
             'achievement_price' => $this->achievement_price,
-            'achievement_logo' => $this->achievement_logo,
             'competition' => new CompetitionResource($this->competition),
         ];
     }
