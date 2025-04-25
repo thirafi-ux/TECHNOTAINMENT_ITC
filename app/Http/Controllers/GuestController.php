@@ -66,12 +66,16 @@ class GuestController extends Controller
             ->whereHas('competitions', function($query) use ($slug) {
                 $query->where('slug', $slug);
             })->first();
+        // if event is not active
         if(!$event) {
             abort('404');
         }
-        if($competition->competition_status != 'active') {
-            abort('404');
-        }
+
+        $competitionData = Competition::with([
+            'achievements',
+            'timelines',
+            'announcements',
+        ]);
 
         return view('guest.competition', [
             'competition' => new CompetitionResource($competition)

@@ -62,7 +62,7 @@ class AdminAchievementController extends Controller
             Alert::success('Success', 'Achievement created successfully.');
 
             // Redirect with success message
-            return redirect()->route('achievement.index')
+            return redirect()->back()
                 ->with('success', 'Achievement created successfully.');
         } catch (\Exception $e) {
             // Log the error
@@ -72,7 +72,7 @@ class AdminAchievementController extends Controller
             Alert::error('Error', 'Failed to create achievement. Please try again.');
 
             // Redirect with error message
-            return redirect()->route('achievement.create')
+            return redirect()->back()
                 ->with('error', 'Failed to create achievement. Please try again.');
         }
     }
@@ -132,7 +132,7 @@ class AdminAchievementController extends Controller
             Alert::success('Success', 'Achievement updated successfully.');
 
             // Redirect with success message
-            return redirect()->route('achievement.index')
+            return redirect()->back()
                 ->with('success', 'Achievement updated successfully.');
         } catch (\Exception $e) {
             // Log the error
@@ -142,7 +142,7 @@ class AdminAchievementController extends Controller
             Alert::error('Error', 'Error updating achievement, please try again.' . $e->getMessage());
 
             // Redirect with error message
-            return redirect()->route('achievement.edit')
+            return redirect()->back()
                 ->with('error', 'Error updating achievement, please try again.' . $e->getMessage());
         }
     }

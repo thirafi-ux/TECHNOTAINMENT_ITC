@@ -52,6 +52,34 @@ export default {
                     "50%": { transform: "translateY(-20px)" },
                 },
             },
+            typography: (theme) => ({
+                DEFAULT: {
+                    css: {
+                        strong: {
+                            color: theme("colors.quaternary"),
+                            fontWeight: "800",
+                        },
+                        p: {
+                            color: theme("colors.quaternary"),
+                        },
+                        h1: {
+                            color: theme("colors.quaternary"),
+                        },
+                        ul: {
+                            color: theme("colors.quaternary"),
+                            'li::marker': {
+                                color: theme("colors.quaternary"),
+                            },
+                        },
+                        ol: {
+                            color: theme("colors.quaternary"),
+                            'li::marker': {
+                                color: theme("colors.quaternary"),
+                            },
+                        }
+                    }
+                }
+            }),
         },
     },
     plugins: [require("@tailwindcss/typography")],

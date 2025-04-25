@@ -37,12 +37,12 @@ class Competition extends Model
 
     public function achievements(): HasMany
     {
-        return $this->hasMany(Achievement::class, 'competition_id', 'competition_id');
+        return $this->hasMany(Achievement::class, 'competition_id', 'competition_id')->orderBy('achievement_name', 'asc');
     }
 
     public function timelines(): HasMany
     {
-        return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
+        return $this->hasMany(Timeline::class, 'competition_id', 'competition_id')->orderBy('created_at', 'asc');
     }
 
     public function announcements(): HasMany
