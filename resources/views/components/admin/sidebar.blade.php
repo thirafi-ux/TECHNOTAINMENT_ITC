@@ -6,6 +6,11 @@
             'link' => route('dashboard'),
         ],
         [
+            'icon' => 'components.icons.announcement',
+            'name' => 'Announcements',
+            'link' => route('announcements.index'),
+        ],
+        [
             'icon' => 'components.icons.event',
             'name' => 'Events',
             'link' => route('events.index'),
@@ -45,11 +50,6 @@
             'name' => 'Works',
             'link' => route('works.index'),
         ],
-        [
-            'icon' => 'components.icons.announcement',
-            'name' => 'Announcements',
-            'link' => route('announcements.index'),
-        ]
     ],
 ])
 
