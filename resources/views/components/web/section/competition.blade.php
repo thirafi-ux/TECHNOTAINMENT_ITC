@@ -18,12 +18,12 @@
             <div
                 class="inline-flex rounded-full bg-gradient-to-br from-white/10 to-gray-900/10 backdrop-blur-2xl p-2 shadow-xl border border-white/20">
                 <button onclick="switchTab('esport')" id="esportTab"
-                    class="px-4 md:px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] text-white shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
+                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] text-white shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
                     <x-icons.gamepad width="28" height="28" />
                     <span class="font-semibold text-lg">E-Sport</span>
                 </button>
                 <button onclick="switchTab('nonesport')" id="nonesportTab"
-                    class="px-4 md:px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-3 group">
+                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 group">
                     <x-icons.light width="28" height="28" />
                     <span class="font-semibold text-lg">Non E-Sport</span>
                 </button>

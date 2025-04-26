@@ -15,7 +15,7 @@
             <div class="bg-white/[0.05] backdrop-blur-xl rounded-3xl border border-white/[0.15] p-8 shadow-2xl">
                 <!-- Tab Navigation -->
                 <div class="flex justify-center mb-8">
-                    <div class="inline-flex rounded-full bg-white/10 p-1.5 shadow-inner">
+                    <div class="inline-flex rounded-full bg-white/10 p-1.5 shadow-inner text-quaternary">
                         <button onclick="switchDetailTab('overview')" id="overviewTab"
                             class="tab-btn active px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Overview</button>
                         <button onclick="switchDetailTab('guidebook')" id="guidebookTab"

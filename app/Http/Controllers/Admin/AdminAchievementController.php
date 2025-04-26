@@ -92,6 +92,7 @@ class AdminAchievementController extends Controller
             'achievement_id' => $achievement->achievement_id,
             'achievement_name' => $achievement->achievement_name,
             'achievement_logo' => $achievement->achievement_logo,
+            'achievement_description' => $achievement->achievement_description,
             'achievement_price' => $achievement->achievement_price,
         ]);
     }

@@ -86,7 +86,7 @@
                         <div class="p-5">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <p class="text-sm text-gray-500">{{ $stat['title'] }}</p>
+                                    <p class="text-sm text-gray-500">{{ $stat['title'] }} Total</p>
                                     <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stat['value'] }}</h3>
                                 </div>
                                 <div class="{{ $stat['colors']['bg-100'] }} {{ $stat['colors']['text-600'] }} p-2 rounded-lg">

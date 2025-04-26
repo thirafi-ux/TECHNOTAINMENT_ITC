@@ -1,6 +1,5 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
@@ -29,6 +28,14 @@
                 </svg>
                 Add Achievement
             </button>
+        </div>
+
+        <div class="w-full">
+            @if($errors->any())
+                @foreach($errors->all() as $error)
+                    <p class="text-red-700 text-md font-semibold mt-1 bg-red-100 outline outline-1 outline-red-400 rounded-md p-3 mb-3">{{ $error }}</p>
+                @endforeach
+            @endif
         </div>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
@@ -112,6 +119,10 @@
                 <!-- Achievement price -->
                 <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price"
                     type="number" required />
+                
+                <!-- Achievement descriptio -->
+                <x-form.textarea class="mb-4" label="Achievement Description" id="achievement_description"
+                    name="achievement_description" required />
 
                 <!-- Submit button -->
                 <x-form.submit as="button" onclick="closeAddModal()" class="flex justify-end space-x-3 mt-6">
@@ -139,9 +150,13 @@
                         name="achievement_name" type="text" required />
 
                     <!-- Achievement Price -->
-                    <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
+                    <x-form.input class="mb-4" label="Achievement Price" id="edit_achievement_price" name="achievement_price"
                         type="number" required />
                     
+                    <!-- Achievement Description -->
+                    <x-form.textarea class="mb-4" label="Achievement Description" id="edit_achievement_description"
+                        name="achievement_description" required />
+
                     <!-- Submit button -->
                     <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
                         Update Achievement
@@ -198,6 +213,7 @@
                     // Populate the form
                     document.getElementById('edit_achievement_name').value = data.achievement_name;
                     document.getElementById('edit_achievement_price').value = data.achievement_price;
+                    document.getElementById('edit_achievement_description').value = data.achievement_description;
 
                     // Set the current logo
                     // document.getElementById('current-logo').src = `/storage/${data.achievement_logo}`;

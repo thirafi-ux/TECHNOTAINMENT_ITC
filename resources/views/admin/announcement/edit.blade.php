@@ -1,5 +1,5 @@
 <x-admin.layout>
-    <div class="w-full h-full bg-white shadow-lg rounded-3xl md:p-5">
+    <div class="w-full h-full bg-white shadow-lg md:rounded-3xl p-2 p-5">
         <h1 class="text-3xl font-semibold">Edit Announcement</h1>
         <form id="createEventForm" action="{{ route('announcements.update', $announcement->announcement_id) }}" method="POST" enctype="multipart/form-data"
             class="space-y-6">
@@ -13,6 +13,7 @@
             <!-- announcement photo -->
             <x-form.file label="Announcement Photo" id="announcement_photo" name="announcement_photo" type="file"
                 accept="image/*" />
+            <p class="text-sm text-gray-500 italic">*Image</p>
 
                 @if ($announcement->announcement_photo)
                     <div class="mt-2 mb-3">

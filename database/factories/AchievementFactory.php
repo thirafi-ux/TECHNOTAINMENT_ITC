@@ -20,6 +20,7 @@ class AchievementFactory extends Factory
         return [
             'achievement_name' => fake()->sentence(),
             'achievement_price' => fake()->numberBetween(10000, 100000),
+            'achievement_description' => fake()->sentence(),
             'competition_id' => Competition::factory(),
         ];
     }

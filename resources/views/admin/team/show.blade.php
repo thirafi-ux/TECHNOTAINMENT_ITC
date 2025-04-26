@@ -109,9 +109,9 @@
 
                 <!-- member role  -->
                 <x-form.select label="Member Role" id="edit_member_team_role" name="member_team_role" required>
-                    <option value="Leader">Leader</option>
-                    <option value="Member">Member</option>
-                    <option value="backup">Backup</option>
+                    <option class="member-role" value="Leader">Leader</option>
+                    <option class="member-role" value="Member">Member</option>
+                    <option class="member-role" value="Backup">Backup</option>
                 </x-form.select>
 
                 <!-- Submit button -->
@@ -179,6 +179,12 @@
                     document.getElementById('edit_member_team_name').value = data.member_team_name;
                     document.getElementById('edit_member_team_identity').value[0] = data.member_team_identity;
                     document.getElementById('edit_member_team_role').value = data.member_team_role;
+                    document.querySelectorAll('.member-role').forEach(role => {
+                        console.log(role.value, data.member_team_role)
+                        if (role.value == data.member_team_role) {
+                            role.selected = true;
+                        }
+                    })
 
                     document.getElementById('editModalMember').action = `/members/${memberId}`;
 

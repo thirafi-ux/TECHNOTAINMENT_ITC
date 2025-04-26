@@ -1,9 +1,9 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <!-- Competition Info -->
-        <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
+        <div class="flex items-center flex-col md:flex-row mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
-                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+                <img class="h-20 md:h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
@@ -24,7 +24,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
-                Add announcement
+                Add Announcement
             </button>
         </div>
         <p class="my-4 text-gray-500 italic mt-2">*NB: Tap photo to view</p>

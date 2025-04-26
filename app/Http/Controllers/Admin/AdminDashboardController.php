@@ -100,7 +100,7 @@ class AdminDashboardController extends Controller
         $stats = [
             [
                 'icon' => 'components.icons.event',
-                'title' => 'Events',
+                'title' => 'Event',
                 'value' => $eventCount,
                 'trend' => ($eventPercentage > 0 ? '+' : '') . $eventPercentage . '%',
                 'trend_up' => $eventPercentage >= 0,
@@ -116,7 +116,7 @@ class AdminDashboardController extends Controller
             ],
             [
                 'icon' => 'components.icons.competition',
-                'title' => 'Competitions',
+                'title' => 'Competition',
                 'value' => $competitionCount,
                 'trend' => ($competitionPercentage > 0 ? '+' : '') . $competitionPercentage . '%',
                 'trend_up' => $competitionPercentage >= 0,
@@ -148,7 +148,7 @@ class AdminDashboardController extends Controller
             ],
             [
                 'icon' => 'components.icons.sponsor',
-                'title' => 'Sponsors',
+                'title' => 'Sponsor',
                 'value' => $sponsorCount,
                 'trend' => ($sponsorPercentage > 0 ? '+' : '') . $sponsorPercentage . '%',
                 'trend_up' => $sponsorPercentage >= 0,
@@ -164,7 +164,7 @@ class AdminDashboardController extends Controller
             ],
             [
                 'icon' => 'components.icons.medpart',
-                'title' => 'Media Partners',
+                'title' => 'Media Partner',
                 'value' => $mediaPartnerCount,
                 'trend' => ($mediaPartnerPercentage > 0 ? '+' : '') . $mediaPartnerPercentage . '%',
                 'trend_up' => $mediaPartnerPercentage >= 0,

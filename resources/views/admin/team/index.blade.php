@@ -1,5 +1,28 @@
 <x-admin.layout header="Teams">
-    <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4">
+    <div class="flex items-center justify-between md:justify-end mb-5 flex-wrap space-y-2 space-x-1 md:space-x-4">
+        <div class="flex items-center space-x-1 md:space-x-2">
+            <label for="status" class="text-sm font-medium text-gray-700">Competition Status:</label>
+            <div class="relative">
+                <select name="competition_status" id="competitionStatus"
+                    class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    onchange="applyFilters()">
+                    <option class="text-gray-900" value="">All Status</option>
+                    <option class="text-gray-900" value="active" {{ request('competition_status') == 'active' ? 'selected' : '' }}>
+                        Active</option>
+                    <option class="text-gray-900" value="nonactive"
+                        {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
         <div class="flex items-center space-x-1 md:space-x-2">
             <label for="status" class="text-xs md:text-sm font-medium text-gray-700">Payment Status:</label>
             <div class="relative">
@@ -26,7 +49,7 @@
             <label for="type" class="text-xs md:text-sm font-medium text-gray-700">Type:</label>
             <div class="relative">
                 <select name="type" id="type"
-                    class="text-xs md:text-sm appearance-none w-fit px-3 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
+                    class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
                     <option class="text-black" value="">All Types</option>
                     <option class="text-black" value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
@@ -167,6 +190,7 @@
         function applyFilters() {
             const status = document.getElementById('status').value;
             const type = document.getElementById('type').value;
+            const competitionStatus = document.getElementById('competitionStatus').value;
 
             let url = new URL(window.location.href);
             let params = new URLSearchParams(url.search);
@@ -185,8 +209,15 @@
                 params.delete('type');
             }
 
+            // Update or remove competition status parameter
+            if (competitionStatus) {
+                params.set('competition_status', competitionStatus);
+            } else {
+                params.delete('competition_status');
+            }
+
             // Redirect to the filtered URL
-            window.location.href = `${url.pathname}?${params.toString()}`;
+            window.location.href = `${url.pathname}${params.size != 0 ? '?'+params.toString() : ''}`;
         }
     </script>
 </x-admin.layout>

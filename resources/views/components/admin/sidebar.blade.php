@@ -43,7 +43,7 @@
         [
             'icon' => 'components.icons.team',
             'name' => 'Teams',
-            'link' => route('teams.index'),
+            'link' => route('teams.index', ['competition_status' => 'active']),
         ],
         [
             'icon' => 'components.icons.work',
@@ -80,7 +80,7 @@
                     </svg>
                 </div>
                 <p
-                    class="text-black text-lg md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-bold">
+                    class="text-black text-lg md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 font-bold">
                     Technotaiment
                 </p>
             </a>
@@ -115,7 +115,7 @@
                         </svg>
                     </div>
                     <p
-                        class="cursor-pointer text-black font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
+                        class="cursor-pointer text-black font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2">
                         Logout
                     </p>
                 </div>

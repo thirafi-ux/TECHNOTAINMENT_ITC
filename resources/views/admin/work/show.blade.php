@@ -10,16 +10,18 @@
             <x-form.input label="Work Title" id="work_title" name="work_title" type="text" disabled :default="$work->work_title" />
             
             <!-- Team Token -->
-            <x-form.input label="Team Token" id="team_token" name="team_token" type="text" disabled />
-            <a id="createTeamToken"
-                class="cursor-pointer text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex w-fit items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-                        clip-rule="evenodd" />
-                </svg>
-                Create Token
-            </a>
+            <x-form.input label="Team Token" id="token" name="token" type="text" :default="$work->token" />
+            @if(!$work->token)
+                <a id="createTeamToken"
+                    class="cursor-pointer text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex w-fit items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Create Token
+                </a>
+            @endif
             
             <!-- Work -->
             <p class="text-sm font-medium text-gray-700">Work</p>
@@ -96,7 +98,7 @@
                     Cancel
                 </a>
                 <button type="submit" id="submitButton" disabled
-                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    class="cursor-not-allowed inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                     Update Event
                 </button>
             </div>
@@ -104,12 +106,17 @@
     </div>
 
     <script>
-        const tokenInput = document.getElementById('team_token');
+        const tokenInput = document.getElementById('token');
+        if(tokenInput) {
+            tokenInput.disabled = true;
+        }
         const createTeamTokenButton = document.getElementById('createTeamToken');
         const submitButton = document.getElementById('submitButton');
         createTeamTokenButton.addEventListener('click', function() {
             tokenInput.value = generateUUID();
             submitButton.disabled = false;
+            submitButton.classList.remove('cursor-not-allowed');
+            submitButton.classList.add('hover:bg-indigo-700')
         });
         function generateUUID() {
             return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>

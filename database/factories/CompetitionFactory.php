@@ -21,6 +21,7 @@ class CompetitionFactory extends Factory
             'competition_type' => fake()->randomElement(['E-Sports', 'Non-E-Sports']),
             'slug' => fake()->slug(),
             'competition_name' => fake()->company(),
+            'competition_end_date' => fake()->date(),
             'competition_logo' => 'competition-logos/aFNBQbhAYKSPuZ7mRufIbxPvujFgamWSedY4FXKi.png',
             'competition_second_logo' => 'competition-logos/aFNBQbhAYKSPuZ7mRufIbxPvujFgamWSedY4FXKi.png',
             'competition_third_logo' => 'competition-logos/aFNBQbhAYKSPuZ7mRufIbxPvujFgamWSedY4FXKi.png',

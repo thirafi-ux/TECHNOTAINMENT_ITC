@@ -23,7 +23,7 @@ class UpdateMediaPartnerRequest extends FormRequest
     {
         return [
             'media_partner_name' => 'required|string|max:255',
-            'media_partner_logo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'media_partner_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'event_id' => 'required',
         ];
     }

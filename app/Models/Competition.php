@@ -17,12 +17,13 @@ class Competition extends Model
     protected $primaryKey = 'competition_id';
     protected $fillable = [
         'competition_name',
+        'slug',
+        'competition_end_date',
         'competition_logo',
         'competition_second_logo',
         'competition_third_logo',
         'competition_type',
         'competition_guide_book',
-        'slug',
         'competition_description',
         'competition_information',
         'competition_instance_level',

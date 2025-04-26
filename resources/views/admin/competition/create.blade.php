@@ -12,11 +12,14 @@
             <x-form.input label="Competition Slug" id="slug" name="slug" type="text" required />
             <p class="text-sm mt-0 italic">*NB : (Untuk slug tanya litbang bang)</p>
 
+            <!-- competition end date -->
+            <x-form.input label="Competition End Date" id="competition_end_date" name="competition_end_date" type="date" required />
+
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
                 accept="image/*" required />
-
             <div class="rounded-md">
+                <p class="text-sm text-gray-500 italic">*Image</p>
                 <p class="text-sm text-gray-500">Logo Placement</p>
                 <img class="h-32 mt-2 rounded-md" src="{{ asset('images/primary_logo.png') }}" alt="primary logo">
             </div>
@@ -26,6 +29,7 @@
                 accept="image/*" fileName="second-file-name" preview="second-logo-preview" required />
 
             <div class="rounded-md">
+                <p class="text-sm text-gray-500 italic">*Image</p>
                 <p class="text-sm text-gray-500">Second Logo Placement</p>
                 <img class="h-32 mt-2 rounded-md" src="{{ asset('images/second_logo.png') }}" alt="second logo">
             </div>
@@ -35,6 +39,7 @@
                 accept="image/*" fileName="third-file-name" preview="third-logo-preview" required />
 
             <div class="rounded-md">
+                <p class="text-sm text-gray-500 italic">*Image</p>
                 <p class="text-sm text-gray-500">Third Logo Placement</p>
                 <img class="h-32 mt-2 rounded-md" src="{{ asset('images/third_logo.png') }}" alt="third logo">
             </div>
@@ -53,8 +58,9 @@
                         file:text-indigo-700
                         cursor-pointer hover:file:bg-indigo-100
                         file:border file:border-gray-300"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required />
+                        accept=".pdf" required />
                 </div>
+                <p class="text-sm text-gray-500 italic">*PDF</p>
                 @error('competition_guide_book')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror

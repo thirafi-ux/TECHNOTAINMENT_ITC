@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center space-x-2 md:space-x-2">
             <label for="type" class="text-xs md:text-sm font-medium text-gray-700">Type:</label>
             <div class="relative">
                 <select name="type" id="type"

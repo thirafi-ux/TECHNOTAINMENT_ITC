@@ -23,7 +23,8 @@ class StoreAchievementRequest extends FormRequest
     {
         return [
             'achievement_name' => 'required|string|max:255',
-            'achievement_price' => 'required|string',
+            'achievement_price' => 'required|numeric|gt:0',
+            'achievement_description' => 'required|string',
             'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }

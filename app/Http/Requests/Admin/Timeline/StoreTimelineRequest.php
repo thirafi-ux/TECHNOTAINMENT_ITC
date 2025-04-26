@@ -25,7 +25,7 @@ class StoreTimelineRequest extends FormRequest
             'timeline_name' => 'required|string|max:255',
             'timeline_description' => 'required|string',
             'timeline_start' => 'required|date',
-            'timeline_end' => 'nullable|date',
+            'timeline_end' => 'nullable|date|after_or_equal:timeline_start',
             'competition_id' => 'required|exists:competitions,competition_id',
         ];
     }

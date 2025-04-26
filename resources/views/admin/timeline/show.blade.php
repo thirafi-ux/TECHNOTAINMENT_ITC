@@ -29,6 +29,13 @@
                 Add Timeline
             </button>
         </div>
+        <div class="w-full">
+            @if($errors->any())
+                @foreach($errors->all() as $error)
+                    <p class="text-red-700 text-md font-semibold mt-1 bg-red-100 outline outline-1 outline-red-400 rounded-md p-3 mb-3">{{ $error }}</p>
+                @endforeach
+            @endif
+        </div>
 
         <!-- Timeline Display -->
         <div class="relative">
