@@ -1,7 +1,7 @@
 <footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800">
     <div
         class="container flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-4 md:px-6">
-        <div class="lg:w-1/3">
+        <div class="lg:w-1/4">
             <div
                 class="flex justify-center space-x-4 lg:justify-start">
                 <div
@@ -12,7 +12,7 @@
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">TECHNOTAINMENT25</span>
             </div>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:w-2/3">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:w-3/4">
             <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
                 <ul class="space-y-2">

@@ -47,7 +47,7 @@
             </div>
             <div class="hidden md:flex items-center">
                 @if ($event)
-                    <a href="#register"
+                    <a href="#competition"
                         class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
                         <span
                             class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>

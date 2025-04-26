@@ -39,7 +39,7 @@
                     <x-icons.arrowRight width="20" height="20"
                         class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                 </a>
-                <p class="mt-4 text-white/70">Limited slots available. Registration closes on August 30, 2024.</p>
+                <p class="mt-4 text-white/70">Tersedia slot terbatas. pendaftaran ditutup pada {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
             </div>
         </div>
     </div>

@@ -1,6 +1,6 @@
 @props(['announcement'])
 
-<div id="announcement" class="relative pb-24 pt-4 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary p">
+<div id="announcement" class="relative pb-24 pt-8 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary p">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 relative pt-12">
             <span

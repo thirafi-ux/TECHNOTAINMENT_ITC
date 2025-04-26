@@ -37,7 +37,7 @@ export default {
                 quinary: "#d0d7e1",
             },
             fontFamily: {
-                sans: ["Figtree", ...defaultTheme.fontFamily.sans],
+                sans: ["Poppins", ...defaultTheme.fontFamily.sans],
             },
             animation: {
                 float: "float 6s ease-in-out infinite",

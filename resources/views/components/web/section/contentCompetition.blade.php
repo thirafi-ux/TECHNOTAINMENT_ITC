@@ -36,7 +36,7 @@
                     <h3 class="text-xl font-bold">Total Prize Pool</h3>
                 </div>
                 <p class="text-3xl font-bold text-quaternary">Rp{{ number_format($competition->achievements->sum('achievement_price'), 0, ',', '.') }}</p>
-                <p class="text-white/70 mt-2">Split between winners</p>
+                <p class="text-white/70 mt-2">Dibagi untuk setiap pemenang</p>
             </div>
             <div
                 class="stat-card bg-gradient-to-br from-white/10 to-transparent backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
@@ -49,7 +49,7 @@
                 <p
                     class="text-3xl font-bold {{ $competition->competition_status == 'active' ? 'text-green-400' : 'text-red-400' }}">
                     {{ $competition->competition_status == 'active' ? 'Open' : 'Close' }}</p>
-                <p class="text-white/70 mt-2">Until August 30, 2024</p>
+                <p class="text-white/70 mt-2">{{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
             </div>
         </div>
     </div>

@@ -93,7 +93,7 @@
                                 @include($item['icon'])
                             </div>
                             <p
-                                class="{{ request()->url() === explode('?', $item['link'])[0] ? 'text-gray-900' : 'text-neutral-500' }} font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === explode('?', $item['link'])[0] ? 'text-blue-primary' : '' }}">
+                                class="{{ request()->url() === explode('?', $item['link'])[0] ? 'text-gray-900' : 'text-neutral-500' }} whitespace-nowrap font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === explode('?', $item['link'])[0] ? 'text-blue-primary' : '' }}">
                                 {{ $item['name'] }}</p>
                         </div>
                     </a>
