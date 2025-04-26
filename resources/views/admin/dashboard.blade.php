@@ -46,7 +46,7 @@
                         Quick Overview
                     </h3>
                     <div class="space-y-4">
-                        @foreach ($stats as $stat)
+                        @foreach ($statsActive as $stat)
                             <div
                                 class="flex items-center p-3 rounded-lg transition-all duration-200 hover:{{ $stat['colors']['bg-100'] }}">
                                 <div
@@ -58,7 +58,7 @@
                                     ])
                                 </div>
                                 <div class="ml-4">
-                                    <p class="text-sm text-gray-500">{{ $stat['title'] }}</p>
+                                    <p class="text-sm text-gray-500">{{ $stat['title'] }} <span class="text-green-500">Active</span></p>
                                     <div class="flex items-center gap-2">
                                         <h4 class="text-xl font-bold text-gray-800">{{ $stat['value'] }}</h4>
                                         <span
@@ -80,13 +80,13 @@
 
             <!-- Statistics Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                @foreach ($statsActive as $stat)
+                @foreach ($stats as $stat)
                     <div
                         class="w-full bg-white shadow-lg rounded-xl flex flex-col justify-between overflow-hidden border {{ $stat['colors']['border-100'] }} transition-all duration-300 hover:shadow-xl">
                         <div class="p-5">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <p class="text-sm text-gray-500">{{ $stat['title'] }} <span class="text-green-500">Active</span></p>
+                                    <p class="text-sm text-gray-500">{{ $stat['title'] }}</p>
                                     <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stat['value'] }}</h3>
                                 </div>
                                 <div class="{{ $stat['colors']['bg-100'] }} {{ $stat['colors']['text-600'] }} p-2 rounded-lg">

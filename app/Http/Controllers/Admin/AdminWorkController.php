@@ -54,7 +54,9 @@ class AdminWorkController extends Controller
      */
     public function show(Work $work)
     {
-        //
+        return view('admin.work.show', [
+            'work' => new WorkResource($work)
+        ]);
     }
 
     /**

@@ -4,7 +4,7 @@
     @if ($event)
     <x-web.section.about :event="$event" />
     <x-web.section.competition :esports="$esports" :nonesports="$nonesports" />
-    <x-web.section.announcement />
+    <x-web.section.announcement :announcement="$announcement" />
     @endif
     <x-web.section.footer :event="$event" />
 </x-layout>

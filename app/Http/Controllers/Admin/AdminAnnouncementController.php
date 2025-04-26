@@ -101,7 +101,17 @@ class AdminAnnouncementController extends Controller
     public function update(UpdateAnnouncementRequest $request, Announcement $announcement)
     {
         try {
+            // delete photo
+            if($request->delete_photo_status && $request->delete_photo_status == 'a8Zx9BdL1mP0QwE') {
+                if($announcement->announcement_photo && Storage::disk('public')->exists($announcement->announcement_photo)) {
+                    Storage::disk('public')->delete($announcement->announcement_photo);
+                }
+                $announcement->announcement_photo = null;
+            }
+
+            // validate
             $validated = $request->validated();
+            unset($validated['delete_photo_status']);
 
             // handle file upload
             if ($request->hasFile('announcement_photo')) {

@@ -1,4 +1,4 @@
-<div id="competition" class="relative px-4 pt-24 bg-gradient-to-br from-primary to-secondary">
+<div id="competition" class="relative px-4 pt-4 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary">
     <x-web.section.background />
     <div class="relative z-10">
         <!-- Header Section -->
