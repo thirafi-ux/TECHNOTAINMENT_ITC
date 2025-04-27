@@ -63,9 +63,9 @@
                         class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
                         <x-icons.youtube width="26" height="26" />
                     </a>
-                    <a href="mailto:technotainment.itc@gmail.com?subject=Contact%20Technotainment" target="_blank"
+                    <a href="https://www.tiktok.com/@technotainment.itc" target="_blank"
                         class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <x-icons.email width="26" height="26" />
+                        <x-icons.tiktok width="26" height="26" />
                     </a>
                 </div>
             </div>

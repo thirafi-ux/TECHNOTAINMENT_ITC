@@ -109,17 +109,3 @@
         });
     </script>
 </div>
-
-<style>
-    .mobile-menu-open {
-        opacity: 1;
-        transform: translateX(0);
-        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .mobile-menu-closed {
-        opacity: 0;
-        transform: translateX(-10%);
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-</style>
