@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('achievement_id');
             $table->string('achievement_name');
             $table->string('achievement_price');
-            $table->string('achievement_logo');
+            $table->string('achievement_description');
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');
             $table->timestamps();

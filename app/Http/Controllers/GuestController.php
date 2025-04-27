@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Sponsor;
 use App\Models\Competition;
+use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
 use App\Http\Resources\CompetitionResource;
@@ -32,12 +33,21 @@ class GuestController extends Controller
                 ->where('competition_type', 'Non-E-Sports')
                 ->with(['achievements'])
                 ->get();
+            $announcement = Announcement::
+                whereHas('competition.event', function($query) {
+                        $query->where('event_status', 'active');
+                    }
+                )->with('competition')
+                ->orderBy('created_at', 'desc')
+                ->limit(3)
+                ->get();
             $data = [
                 'event' => $event,
                 'mediaPartners' => $mediaPartners,
                 'sponsors' => $sponsors,
                 'esports' => $esports,
                 'nonesports' => $nonesports,
+                'announcement' => $announcement
             ];
         } else {
             $data = [
@@ -66,15 +76,19 @@ class GuestController extends Controller
             ->whereHas('competitions', function($query) use ($slug) {
                 $query->where('slug', $slug);
             })->first();
+        // if event is not active
         if(!$event) {
             abort('404');
         }
-        if($competition->competition_status != 'active') {
-            abort('404');
-        }
+
+        $competitionData = Competition::with([
+            'achievements',
+            'timelines',
+            'announcements',
+        ]);
 
         return view('guest.competition', [
-            'competition' => new CompetitionResource($competition)
+            'competition' => new CompetitionResource($competition),
         ]);
     }
 
@@ -86,6 +100,11 @@ class GuestController extends Controller
     public function registration(Competition $competition)
     {
         $event = Event::where('event_status', 'active')->first();
+
+        if($competition->competition_status == 'nonactive') {
+            abort('404');
+        }
+
         $data = [
             'competition' => new CompetitionResource($competition),
             'event' => $event,

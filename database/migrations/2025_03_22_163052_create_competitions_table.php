@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('competition_type', ['E-Sports', 'Non-E-Sports']);
             $table->string('slug')->unique();
             $table->string('competition_name');
+            $table->date('competition_end_date');
             $table->string('competition_logo');
             $table->string('competition_second_logo');
             $table->string('competition_third_logo');

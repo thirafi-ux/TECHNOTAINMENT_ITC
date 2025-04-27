@@ -1,6 +1,5 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
-
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
@@ -15,7 +14,11 @@
         </div>
 
         <!-- Add Achievement Button -->
-        <div class="mb-6 flex justify-end">
+        <div class="mb-6 flex justify-between">
+            <a href="{{ route('achievements.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="openAddModal()"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -27,13 +30,20 @@
             </button>
         </div>
 
+        <div class="w-full">
+            @if($errors->any())
+                @foreach($errors->all() as $error)
+                    <p class="text-red-700 text-md font-semibold mt-1 bg-red-100 outline outline-1 outline-red-400 rounded-md p-3 mb-3">{{ $error }}</p>
+                @endforeach
+            @endif
+        </div>
+
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
             <!-- Achievements table -->
             <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                 <thead class="bg-gray-50">
                     <tr>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT LOGO</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT NAME</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT PRICE</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
@@ -47,10 +57,6 @@
                                     <div class="font-medium text-gray-900">{{ $achievement->achievement_id }}
                                     </div>
                                 </div>
-                            </td>
-                            <td class="px-6 py-4">
-                                <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
-                                    src="{{ Storage::url($achievement->achievement_logo) }}" alt="logo">
                             </td>
                             <td class="px-6 py-4">{{ $achievement->achievement_name }}</td>
                             <td class="px-6 py-4">Rp{{ number_format($achievement->achievement_price, 0, ',', '.') }}
@@ -105,16 +111,18 @@
                 @csrf
 
                 <input type="hidden" name="competition_id" value="{{ $competition->competition_id }}">
+
                 <!-- Achievement name -->
                 <x-form.input class="mb-4" label="Achievement Name" id="achievement_name" name="achievement_name"
                     type="text" required />
-                <!-- Achievement logo -->
-                <x-form.file label="Achievement Image" id="achievement_logo" name="achievement_logo" type="file"
-                    accept="image/*" required />
 
                 <!-- Achievement price -->
                 <x-form.input class="mb-4" label="Achievement Price" id="achievement_price" name="achievement_price"
                     type="number" required />
+                
+                <!-- Achievement descriptio -->
+                <x-form.textarea class="mb-4" label="Achievement Description" id="achievement_description"
+                    name="achievement_description" required />
 
                 <!-- Submit button -->
                 <x-form.submit as="button" onclick="closeAddModal()" class="flex justify-end space-x-3 mt-6">
@@ -141,20 +149,13 @@
                     <x-form.input class="mb-4" label="Achievement Name" id="edit_achievement_name"
                         name="achievement_name" type="text" required />
 
-                    <!-- Achievement Logo -->
-                    <x-form.file class="mb-4" label="Achievement Logo" id="edit_achievement_logo"
-                        name="achievement_logo" accept="image/*" type="file" mode="edit">
-                        <!-- Current Image Preview -->
-                        <div class="mt-2 mb-3" id="current-logo-container">
-                            <p class="text-sm text-gray-500 mb-1">Current Image:</p>
-                            <img id="current-logo" src="/placeholder.svg"
-                                class="h-32 w-auto object-contain border rounded-md" alt="Current image">
-                        </div>
-                    </x-form.file>
-
                     <!-- Achievement Price -->
-                    <x-form.input class="mb-4" label="Price" id="edit_achievement_price" name="achievement_price"
+                    <x-form.input class="mb-4" label="Achievement Price" id="edit_achievement_price" name="achievement_price"
                         type="number" required />
+                    
+                    <!-- Achievement Description -->
+                    <x-form.textarea class="mb-4" label="Achievement Description" id="edit_achievement_description"
+                        name="achievement_description" required />
 
                     <!-- Submit button -->
                     <x-form.submit as="button" onclick="closeEditModal()" class="flex justify-end space-x-3 mt-6">
@@ -212,9 +213,10 @@
                     // Populate the form
                     document.getElementById('edit_achievement_name').value = data.achievement_name;
                     document.getElementById('edit_achievement_price').value = data.achievement_price;
+                    document.getElementById('edit_achievement_description').value = data.achievement_description;
 
                     // Set the current logo
-                    document.getElementById('current-logo').src = `/storage/${data.achievement_logo}`;
+                    // document.getElementById('current-logo').src = `/storage/${data.achievement_logo}`;
 
                     // Set the form action URL
                     document.getElementById('editAchievementForm').action = `/achievements/${achievementId}`;
@@ -223,7 +225,7 @@
                     document.getElementById('editAchievementModal').classList.remove('hidden');
                 })
                 .catch(error => {
-                    console.error('Error fetching achievement data:', error);
+                    // console.error('Error fetching achievement data:', error);
                     alert('Failed to load achievement data. Please try again.');
                 });
         }
@@ -233,52 +235,52 @@
         }
 
         // Preview image before upload - Add form
-        document.getElementById('achievement_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.querySelector('.file-name-add');
-            const preview = document.querySelector('.logo-preview-add');
+        // document.getElementById('achievement_logo').addEventListener('change', function(e) {
+        //     const fileInput = e.target;
+        //     const fileName = document.querySelector('.file-name-add');
+        //     const preview = document.querySelector('.logo-preview-add');
 
-            console.log(fileName);
-            console.log(preview);
+        //     // console.log(fileName);
+        //     // console.log(preview);
 
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
+        //     if (fileInput.files && fileInput.files[0]) {
+        //         fileName.textContent = fileInput.files[0].name;
 
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
+        //         const reader = new FileReader();
+        //         reader.onload = function(e) {
+        //             preview.src = e.target.result;
+        //             preview.classList.remove('hidden');
+        //         }
+        //         reader.readAsDataURL(fileInput.files[0]);
+        //     } else {
+        //         fileName.textContent = 'No file selected';
+        //         preview.classList.add('hidden');
+        //     }
+        // });
 
         // Preview image before upload - Edit form
-        document.getElementById('edit_achievement_logo').addEventListener('change', function(e) {
-            const fileInput = e.target;
-            const fileName = document.querySelector('.file-name-edit');
-            const preview = document.querySelector('.logo-preview-edit');
+        // document.getElementById('edit_achievement_logo').addEventListener('change', function(e) {
+        //     const fileInput = e.target;
+        //     const fileName = document.querySelector('.file-name-edit');
+        //     const preview = document.querySelector('.logo-preview-edit');
 
-            console.log(fileName);
-            console.log(preview);
+        //     console.log(fileName);
+        //     console.log(preview);
 
-            if (fileInput.files && fileInput.files[0]) {
-                fileName.textContent = fileInput.files[0].name;
+        //     if (fileInput.files && fileInput.files[0]) {
+        //         fileName.textContent = fileInput.files[0].name;
 
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                }
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                fileName.textContent = 'No file selected';
-                preview.classList.add('hidden');
-            }
-        });
+        //         const reader = new FileReader();
+        //         reader.onload = function(e) {
+        //             preview.src = e.target.result;
+        //             preview.classList.remove('hidden');
+        //         }
+        //         reader.readAsDataURL(fileInput.files[0]);
+        //     } else {
+        //         fileName.textContent = 'No file selected';
+        //         preview.classList.add('hidden');
+        //     }
+        // });
 
         // Close modals when clicking outside
         window.onclick = function(event) {

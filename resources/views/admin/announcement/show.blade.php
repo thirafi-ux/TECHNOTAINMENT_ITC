@@ -1,23 +1,22 @@
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <!-- Competition Info -->
-        <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
+        <div class="flex items-center flex-col md:flex-row mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
-                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+                <img class="h-20 md:h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-                <div class="prose">
-                    <x-markdown>
-                        {!! $competition->competition_description !!}
-                    </x-markdown>
-                </div>
+                <p>{{ $competition->competition_description }}</p>
             </div>
         </div>
 
         <!-- Add announcement Button -->
-        <div class="mb-6 flex justify-between flex-wrap gap-y-4 items-center">
-            <p class="text-gray-500 italic">NB: Tap photo to view</p>
+        <div class="flex justify-between flex-wrap gap-y-4 items-center">
+            <a href="{{ route('announcements.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="addAnnouncement({{ $competition->competition_id }})"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -25,9 +24,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
-                Add announcement
+                Add Announcement
             </button>
         </div>
+        <p class="my-4 text-gray-500 italic mt-2">*NB: Tap photo to view</p>
 
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
             <!-- announcements table -->

@@ -23,7 +23,7 @@ class AdminTeamController extends Controller
 
         $teams = $query
             ->with(['competition'])
-            ->filter(request(['search', 'status', 'type']))
+            ->filter(request(['search', 'status', 'type', 'competition_status']))
             ->paginate(10)
             ->onEachSide(1);
 

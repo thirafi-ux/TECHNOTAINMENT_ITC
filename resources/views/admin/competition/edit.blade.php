@@ -11,8 +11,12 @@
                 :default="$competition->competition_name" required />
 
             <!-- competition slug -->
-            <x-form.input label="Competition Slug" id="slug" name="slug" type="text" :default="$competition->slug" required />
+            <x-form.input label="Competition Slug" id="slug" name="slug" type="text" :default="$competition->slug" required disabled />
             <p class="text-sm mt-0 italic">*NB : (Untuk slug tanya litbang bang)</p>
+
+            <!-- competition end date -->
+            <x-form.input label="Competition End Date" id="competition_end_date" name="competition_end_date" type="date"
+                :default="$competition->competition_end_date" required />
 
             <!-- competition Logo -->
             <x-form.file label="Competition Logo" id="competition_logo" name="competition_logo" type="file"
@@ -85,12 +89,13 @@
                         file:text-indigo-700
                         cursor-pointer hover:file:bg-indigo-100
                         file:border file:border-gray-300"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
+                        accept=".pdf" />
                 </div>
+                <p class="text-sm text-gray-500 italic">*PDF</p>
+                <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current guidebook</p>
                 @error('competition_guide_book')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
-                <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current guidebook</p>
             </div>
 
             <!-- competition description -->
@@ -138,7 +143,7 @@
 
             <!-- Submit Button -->
             <div class="flex justify-end">
-                <a href="{{ route('competitions.index') }}"
+                <a href="{{ route('competitions.index', ['event_status' => 'active']) }}"
                     class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                     Cancel
                 </a>

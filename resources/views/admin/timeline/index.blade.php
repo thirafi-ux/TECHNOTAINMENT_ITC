@@ -1,7 +1,7 @@
 <x-admin.layout header="Timeline">
     <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4">
         <div class="flex items-center space-x-1 md:space-x-2">
-            <label for="status" class="text-sm font-medium text-gray-700">Status:</label>
+            <label for="status" class="text-sm font-medium text-gray-700">Competition Status:</label>
             <div class="relative">
                 <select name="status" id="status"
                     class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"

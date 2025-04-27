@@ -20,7 +20,8 @@ class TimelineFactory extends Factory
         return [
             'timeline_name' => fake()->sentence(),
             'timeline_description' => fake()->sentence(),
-            'timeline' => fake()->date(),
+            'timeline_start' => fake()->date(),
+            'timeline_end' => fake()->date(),
             'competition_id' => Competition::factory(),
         ];
     }

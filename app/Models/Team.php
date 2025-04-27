@@ -60,5 +60,11 @@ class Team extends Model
                 fn($query, $status) =>
                 $query->where('team_invoice_status', $status)
             );
+        $query
+            ->when(
+                $filters['competition_status'] ?? false,
+                fn($query, $status) =>
+                $query->whereHas('competition', fn($query) => $query->where('competition_status', $status))
+            );
     }
 }

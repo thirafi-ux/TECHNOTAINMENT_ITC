@@ -1,4 +1,4 @@
-<div id="competition" class="relative px-4 bg-gradient-to-br from-primary to-secondary">
+<div id="competition" class="relative px-4 pt-8 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary">
     <x-web.section.background />
     <div class="relative z-10">
         <!-- Header Section -->
@@ -18,12 +18,12 @@
             <div
                 class="inline-flex rounded-full bg-gradient-to-br from-white/10 to-gray-900/10 backdrop-blur-2xl p-2 shadow-xl border border-white/20">
                 <button onclick="switchTab('esport')" id="esportTab"
-                    class="px-4 md:px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] text-white shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
+                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] text-white shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
                     <x-icons.gamepad width="28" height="28" />
                     <span class="font-semibold text-lg">E-Sport</span>
                 </button>
                 <button onclick="switchTab('nonesport')" id="nonesportTab"
-                    class="px-4 md:px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-3 group">
+                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 group">
                     <x-icons.light width="28" height="28" />
                     <span class="font-semibold text-lg">Non E-Sport</span>
                 </button>
@@ -73,9 +73,6 @@
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Prize
                                                 Pool: Rp{{ number_format($esport->achievements->sum('achievement_price'),  0, ',', '.') }}</li>
-                                            <li class="flex items-center gap-4"><span
-                                                    class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Format:
-                                                1v1 Single Elimination</li>
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Registration
                                                 Fee: Rp{{ number_format($esport->competition_fee, 0, ',', '.') }}</li>

@@ -1,10 +1,10 @@
 
 <x-admin.layout>
-    {{-- <!-- Competition Info -->
+    <!-- Competition Info -->
     <div class="mb-6 bg-indigo-50 p-4 rounded-xl">
         <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
         <p class="text-indigo-600">{{ $team->team_name }}</p>
-    </div> --}}
+    </div>
 
     <!-- Add Member Form -->
     <div class="bg-white rounded-lg shadow-md p-6 mb-6">
@@ -27,7 +27,7 @@
                     <x-form.select label="Member Role" name="member_team_role" required>
                         <option value="Leader">Leader</option>
                         <option value="Member">Member</option>
-                        <option value="backup">Backup</option>
+                        <option value="Backup">Backup</option>
                     </x-form.select>
                 </div>
             </div>

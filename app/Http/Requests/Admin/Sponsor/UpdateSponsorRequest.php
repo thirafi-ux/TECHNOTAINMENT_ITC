@@ -23,7 +23,7 @@ class UpdateSponsorRequest extends FormRequest
     {
         return [
             'sponsor_name' => 'required|string|max:255',
-            'sponsor_logo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'sponsor_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'event_id' => 'required|exists:events,event_id',
         ];
     }

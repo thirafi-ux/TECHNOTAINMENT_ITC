@@ -24,7 +24,8 @@ class UpdateTimelineRequest extends FormRequest
         return [
             'timeline_name' => 'required|string|max:255',
             'timeline_description' => 'required|string',
-            'timeline' => 'required|date',
+            'timeline_start' => 'required|date',
+            'timeline_end' => 'nullable|date|after_or_equal:timeline_start',
         ];
     }
 }

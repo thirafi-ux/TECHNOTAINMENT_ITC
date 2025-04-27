@@ -17,14 +17,16 @@ class Competition extends Model
     protected $primaryKey = 'competition_id';
     protected $fillable = [
         'competition_name',
+        'slug',
+        'competition_end_date',
         'competition_logo',
         'competition_second_logo',
         'competition_third_logo',
         'competition_type',
         'competition_guide_book',
-        'slug',
         'competition_description',
         'competition_information',
+        'competition_instance_level',
         'competition_status',
         'competition_fee',
         'event_id',
@@ -37,12 +39,12 @@ class Competition extends Model
 
     public function achievements(): HasMany
     {
-        return $this->hasMany(Achievement::class, 'competition_id', 'competition_id');
+        return $this->hasMany(Achievement::class, 'competition_id', 'competition_id')->orderBy('achievement_name', 'asc');
     }
 
     public function timelines(): HasMany
     {
-        return $this->hasMany(Timeline::class, 'competition_id', 'competition_id');
+        return $this->hasMany(Timeline::class, 'competition_id', 'competition_id')->orderBy('created_at', 'asc');
     }
 
     public function announcements(): HasMany

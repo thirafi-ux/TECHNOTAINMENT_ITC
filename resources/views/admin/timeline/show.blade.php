@@ -4,20 +4,21 @@
         <!-- Competition Info -->
         <div class="flex items-center mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
-                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+                <img class="h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}"
+                    alt="{{ $competition->competition_name }}">
             </div>
             <div>
                 <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-                <div class="prose">
-                    <x-markdown>
-                        {!! $competition->competition_description !!}
-                    </x-markdown>
-                </div>
+                <p>{{ $competition->competition_description }}</p>
             </div>
         </div>
 
         <!-- Add Timeline Button -->
-        <div class="mb-6 flex justify-end">
+        <div class="mb-6 flex justify-between">
+            <a href="{{ route('timelines.index', ['status' => 'active']) }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <button type="button" onclick="openAddModal()"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -27,6 +28,13 @@
                 </svg>
                 Add Timeline
             </button>
+        </div>
+        <div class="w-full">
+            @if($errors->any())
+                @foreach($errors->all() as $error)
+                    <p class="text-red-700 text-md font-semibold mt-1 bg-red-100 outline outline-1 outline-red-400 rounded-md p-3 mb-3">{{ $error }}</p>
+                @endforeach
+            @endif
         </div>
 
         <!-- Timeline Display -->
@@ -49,7 +57,11 @@
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-800">{{ $timeline->timeline_name }}</h3>
                                     <p class="text-sm text-gray-500">
-                                        {{ \Carbon\Carbon::parse($timeline->timeline)->format('F d, Y') }}</p>
+                                        {{ \Carbon\Carbon::parse($timeline->timeline_start)->format('F d, Y') }}
+                                        @if ($timeline->timeline_end)
+                                            - {{ \Carbon\Carbon::parse($timeline->timeline_end)->format('F d, Y') }}
+                                        @endif
+                                    </p>
                                 </div>
                             </div>
                             <div class="flex space-x-2">
@@ -115,9 +127,13 @@
                 <x-form.input class="mb-4" label="Timeline Name" id="timeline_name" name="timeline_name"
                     type="text" required />
 
-                <!-- Timeline date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="timeline" name="timeline" type="date"
-                    required />
+                <!-- Timeline start date -->
+                <x-form.input class="mb-4" label="Timeline Start Date" id="timeline" name="timeline_start"
+                    type="date" required />
+
+                <!-- Timeline end date -->
+                <x-form.input class="mb-4" label="Timeline End Date" id="timeline_end" name="timeline_end"
+                    type="date" />
 
                 <!-- Timeline descriptions -->
                 <x-form.textarea class="mb-4" label="Timeline Description" id="timeline_description"
@@ -146,9 +162,13 @@
                 <x-form.input class="mb-4" label="Timeline Name" id="edit_timeline_name" name="timeline_name"
                     type="text" required />
 
-                <!-- Timeline date -->
-                <x-form.input class="mb-4" label="Timeline Date" id="edit_timeline" name="timeline"
+                <!-- Timeline start date -->
+                <x-form.input class="mb-4" label="Timeline Start Date" id="edit_timeline_start" name="timeline_start"
                     type="date" required />
+
+                <!-- Timeline end optional date -->
+                <x-form.input class="mb-4" label="Timeline End Date" id="edit_timeline_end" name="timeline_end"
+                    type="date" />
 
                 <!-- Timeline descriptions -->
                 <x-form.textarea class="mb-4" label="Timeline Description" id="edit_timeline_description"
@@ -207,7 +227,8 @@
                 .then(data => {
                     // Populate the form
                     document.getElementById('edit_timeline_name').value = data.timeline_name;
-                    document.getElementById('edit_timeline').value = data.timeline;
+                    document.getElementById('edit_timeline_start').value = data.timeline_start;
+                    document.getElementById('edit_timeline_end').value = data.timeline_end;
                     document.getElementById('edit_timeline_description').value = data.timeline_description;
 
                     // Set the form action URL
@@ -217,8 +238,8 @@
                     document.getElementById('editTimelineModal').classList.remove('hidden');
                 })
                 .catch(error => {
-                    console.error('Error fetching timeline data:', error);
-                    alert('Failed to load timeline data. Please try again.');
+                    // console.error('Error fetching timeline data:', error);
+                    alert('Error fetching timeline data. Please try again.');
                 });
         }
 

@@ -5,16 +5,20 @@
             <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
             <p class="text-indigo-600">{{ $team->team_name }}</p>
         </div>
-        <div class="flex items-center justify-end mb-5">
+        <div class="flex items-center justify-between my-5">
+            <a href="{{ route('teams.index') }}"
+                class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                Back
+            </a>
             <a href="/members/create?id={{ $team->team_id }}"
-            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd"
-                    d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-                    clip-rule="evenodd" />
-            </svg>
-            Create
-        </a>
+            class="bg-indigo-600 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                        clip-rule="evenodd" />
+                </svg>
+                Create
+            </a>
         </div>
     </div>
 
@@ -105,9 +109,9 @@
 
                 <!-- member role  -->
                 <x-form.select label="Member Role" id="edit_member_team_role" name="member_team_role" required>
-                    <option value="Leader">Leader</option>
-                    <option value="Member">Member</option>
-                    <option value="backup">Backup</option>
+                    <option class="member-role" value="Leader">Leader</option>
+                    <option class="member-role" value="Member">Member</option>
+                    <option class="member-role" value="Backup">Backup</option>
                 </x-form.select>
 
                 <!-- Submit button -->
@@ -175,6 +179,12 @@
                     document.getElementById('edit_member_team_name').value = data.member_team_name;
                     document.getElementById('edit_member_team_identity').value[0] = data.member_team_identity;
                     document.getElementById('edit_member_team_role').value = data.member_team_role;
+                    document.querySelectorAll('.member-role').forEach(role => {
+                        console.log(role.value, data.member_team_role)
+                        if (role.value == data.member_team_role) {
+                            role.selected = true;
+                        }
+                    })
 
                     document.getElementById('editModalMember').action = `/members/${memberId}`;
 

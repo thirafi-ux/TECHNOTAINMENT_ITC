@@ -23,8 +23,8 @@ class UpdateAchievementRequest extends FormRequest
     {
         return [
             'achievement_name' => 'required|string|max:255',
-            'achievement_price' => 'required|string',
-            'achievement_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'achievement_price' => 'required|numeric|gt:0',
+            'achievement_description' => 'required|string',
         ];
     }
 }

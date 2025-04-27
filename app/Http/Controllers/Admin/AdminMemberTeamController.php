@@ -45,7 +45,8 @@ class AdminMemberTeamController extends Controller
             $validated = $request->validated();
 
             if ($request->hasFile('member_team_identity')) {
-                $logoPath = $request->file('member_team_identity')->store('member-team-identity', 'public');
+                // buat upload ke private
+                $logoPath = Storage::disk('local')->put('member-team-identity', $request->file('member_team_identity'));
                 $validated['member_team_identity'] = $logoPath;
             }
 

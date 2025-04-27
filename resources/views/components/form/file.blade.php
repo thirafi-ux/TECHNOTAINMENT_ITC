@@ -6,7 +6,8 @@
     'class' => null,
     'mode' => 'add',
     'fileName' => 'file-name',
-    'preview' => 'logo-preview'
+    'preview' => 'logo-preview',
+    'fileRequirement' => '*Image'
 ])
 
 <div class="{{ $class }}">
@@ -28,6 +29,7 @@
     <div class="mt-2">
         <img id="{{ $preview }}" class="hidden h-32 w-auto object-contain border rounded-md logo-preview-{{ $mode }}" alt="Logo preview">
     </div>
+    <p class="text-sm text-gray-500 italic">{{ $fileRequirement }}</p>
     @if ($mode == 'edit')
         <p class="mt-1 text-sm text-gray-500">Leave empty to keep the current image/file</p>
     @endif

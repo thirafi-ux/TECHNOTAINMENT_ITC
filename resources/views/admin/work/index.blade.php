@@ -90,9 +90,16 @@
                                 <span class="text-gray-400">No document</span>
                             @endif
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="flex gap-2 items-center px-6 py-2">
+                            <form class="inline">
+                                <x-button.action icon="components.icons.info"
+                                    href="{{ route('works.show', $work->work_id) }}"
+                                    class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
+                                    Details
+                                </x-button.action>
+                            </form>
                             <form action="{{ route('works.destroy', $work->work_id) }}" method="POST"
-                                class="inline">
+                                class="block">
                                 @csrf
                                 @method('DELETE')
                                 <x-button.action as="button" type="submit" icon="components.icons.delete"

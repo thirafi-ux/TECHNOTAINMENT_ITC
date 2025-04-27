@@ -1,6 +1,6 @@
 @props(['mediaPartners', 'event', 'sponsors'])
 
-<div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden">
+<div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden pb-10">
     <x-web.section.background />
     <div
         class="relative container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen text-center">

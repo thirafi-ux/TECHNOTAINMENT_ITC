@@ -38,7 +38,7 @@ class AdminAnnouncementController extends Controller
     {
         $competition_id = request('competition_id');
 
-        return view('admin.announcement.create');
+        return view('admin.announcement.create', ['competition_id' => $competition_id]);
     }
 
     /**
@@ -59,7 +59,7 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement created successfully');
 
-            return redirect()->route('announcements.index')
+            return redirect()->route('announcements.show', $request->competition_id)
                 ->with('success', 'Announcement created successfully');
         } catch (\Exception $e) {
             // Log the error
@@ -68,7 +68,7 @@ class AdminAnnouncementController extends Controller
             Alert::error('Error', 'Something went wrong, please try again');
 
             // Redirect with error message
-            return redirect()->route('announcement.create')
+            return redirect()->route('announcement.show', $request->competition_id)
                 ->with('error', 'Something went wrong, please try again');
         }
     }
@@ -101,7 +101,17 @@ class AdminAnnouncementController extends Controller
     public function update(UpdateAnnouncementRequest $request, Announcement $announcement)
     {
         try {
+            // delete photo
+            if($request->delete_photo_status && $request->delete_photo_status == 'a8Zx9BdL1mP0QwE') {
+                if($announcement->announcement_photo && Storage::disk('public')->exists($announcement->announcement_photo)) {
+                    Storage::disk('public')->delete($announcement->announcement_photo);
+                }
+                $announcement->announcement_photo = null;
+            }
+
+            // validate
             $validated = $request->validated();
+            unset($validated['delete_photo_status']);
 
             // handle file upload
             if ($request->hasFile('announcement_photo')) {
@@ -119,7 +129,7 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement updated successfully');
 
-            return redirect()->route('announcements.index')
+            return redirect()->route('announcements.show', $announcement->competition_id)
                 ->with('success', 'Announcement updated successfully');
         } catch (\Exception $e) {
             Log::error("Error updating announcement: " . $e->getMessage());
@@ -127,7 +137,7 @@ class AdminAnnouncementController extends Controller
             Alert::error('Error', 'Something went wrong, please try again');
 
             // Redirect with error message
-            return redirect()->route('announcements.index')
+            return redirect()->route('announcements.show', $announcement->competition_id)
                 ->with('error', 'Something went wrong, please try again');
         }
     }

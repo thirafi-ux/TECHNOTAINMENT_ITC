@@ -54,7 +54,9 @@ class AdminWorkController extends Controller
      */
     public function show(Work $work)
     {
-        //
+        return view('admin.work.show', [
+            'work' => new WorkResource($work)
+        ]);
     }
 
     /**
@@ -70,7 +72,26 @@ class AdminWorkController extends Controller
      */
     public function update(UpdateWorkRequest $request, Work $work)
     {
-        //
+        try {
+            // Update the work
+            $work->update($request->validated());
+
+            // Sweet alert
+            Alert::success('Success', 'Work updated successfully.');
+
+            // Redirect with success message
+            return redirect()->route('works.index', ['status' => 'active']);
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating work: ' . $e->getMessage());
+
+            // Sweet alert
+            Alert::error('Error', 'Failed to update work. Please try again.' . $e->getMessage());
+
+            // Redirect with error message
+            return redirect()->route('works.index', ['status' => 'active'])
+                ->with('error', 'Failed to update work. Please try again.' . $e->getMessage());
+        }
     }
 
     /**

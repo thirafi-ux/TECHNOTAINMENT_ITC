@@ -22,9 +22,9 @@ class StoreCompetitionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'competition_name' => 'required|string|max:20',
-            // 'slug' => 'required|alpha_num|unique:competitions,slug|in:Ia1Dh6sZdQ,dZ4AnskCXj,7lTI2n5EDK,I5njJtbe5J',
-            'slug' => 'required|alpha_num|unique:competitions,slug',
+            'competition_name' => 'required|string|max:255',
+            'slug' => 'required|alpha_num|unique:competitions,slug|in:Ia1Dh6sZdQ,dZ4AnskCXj,7lTI2n5EDK,I5njJtbe5J',
+            'competition_end_date' => 'required|date',
             'competition_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_second_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'competition_third_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -32,6 +32,7 @@ class StoreCompetitionRequest extends FormRequest
             'competition_type' => 'required|in:E-Sports,Non-E-Sports',
             'competition_description' => 'required|string',
             'competition_information' => 'required|string',
+            'competition_instance_level' => 'required|string',
             'competition_status' => 'required|in:active,nonactive',
             'competition_fee' => 'required|numeric|gt:0',
             'event_id' => 'required|exists:events,event_id',

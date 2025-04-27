@@ -6,6 +6,11 @@
             'link' => route('dashboard'),
         ],
         [
+            'icon' => 'components.icons.announcement',
+            'name' => 'Announcements',
+            'link' => route('announcements.index', ['status' => 'active']),
+        ],
+        [
             'icon' => 'components.icons.event',
             'name' => 'Events',
             'link' => route('events.index'),
@@ -38,18 +43,13 @@
         [
             'icon' => 'components.icons.team',
             'name' => 'Teams',
-            'link' => route('teams.index'),
+            'link' => route('teams.index', ['competition_status' => 'active']),
         ],
         [
             'icon' => 'components.icons.work',
             'name' => 'Works',
             'link' => route('works.index', ['status' => 'active']),
         ],
-        [
-            'icon' => 'components.icons.announcement',
-            'name' => 'Announcements',
-            'link' => route('announcements.index'),
-        ]
     ],
 ])
 <button
@@ -80,7 +80,7 @@
                     </svg>
                 </div>
                 <p
-                    class="text-black text-lg md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2 font-bold">
+                    class="text-black text-lg md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 font-bold">
                     Technotaiment
                 </p>
             </a>
@@ -93,7 +93,7 @@
                                 @include($item['icon'])
                             </div>
                             <p
-                                class="{{ request()->url() === explode('?', $item['link'])[0] ? 'text-gray-900' : 'text-neutral-500' }} font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === explode('?', $item['link'])[0] ? 'text-blue-primary' : '' }}">
+                                class="{{ request()->url() === explode('?', $item['link'])[0] ? 'text-gray-900' : 'text-neutral-500' }} whitespace-nowrap font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2 {{ request()->url() === explode('?', $item['link'])[0] ? 'text-blue-primary' : '' }}">
                                 {{ $item['name'] }}</p>
                         </div>
                     </a>
@@ -115,7 +115,7 @@
                         </svg>
                     </div>
                     <p
-                        class="cursor-pointer text-black font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-5 group-hover:translate-x-0 hover:translate-x-2">
+                        class="cursor-pointer text-black font-semibold md:opacity-0 group-hover:opacity-100 transition-all duration-200 md:-translate-x-full group-hover:translate-x-0 hover:translate-x-2">
                         Logout
                     </p>
                 </div>
