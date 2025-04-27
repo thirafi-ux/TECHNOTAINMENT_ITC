@@ -2,8 +2,7 @@
     <div
         class="container flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-4 md:px-6">
         <div class="lg:w-1/3">
-            <div
-                class="flex justify-center space-x-4 lg:justify-start">
+            <div class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
                     <img src="{{ asset('images/technotainment.jpg') }}" alt="Technotainment"
@@ -63,9 +62,9 @@
                         class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
                         <x-icons.youtube width="26" height="26" />
                     </a>
-                    <a href="mailto:technotainment.itc@gmail.com?subject=Contact%20Technotainment" target="_blank"
+                    <a href="https://www.tiktok.com/@technotainment.itc" target="_blank"
                         class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <x-icons.email width="26" height="26" />
+                        <x-icons.tiktok width="26" height="26" />
                     </a>
                 </div>
             </div>
