@@ -2,14 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Team;
 use App\Models\Event;
 use App\Models\Sponsor;
 use App\Models\Competition;
+use Illuminate\Support\Arr;
 use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\StoreRegistrationRequest;
+use App\Http\Requests\Admin\MemberTeam\StoreMemberTeamRequest;
 
 class GuestController extends Controller
 {
@@ -129,6 +135,70 @@ class GuestController extends Controller
      */
     public function registrationStore(StoreRegistrationRequest $request)
     {
-        //
+        try{
+            // take competition id
+            $competition = Competition::where('slug', $request->slug)->first();
+
+            // set team data to store
+            $memberNames = $request->member_team_name;
+            $memberIdentities = $request->member_team_identity;
+            $members = [];
+            $validated = $request->validated();
+            unset($validated['member_team_name']);
+            unset($validated['member_team_identity']);
+            
+            $validated['competition_id'] = $competition->competition_id;
+
+            for($i = 0; $i < count($memberNames) - 1; $i++) {
+
+                // rules
+                $rules = [
+                    'member_team_name' => 'string|max:255',
+                    'member_team_identity' => 'string',
+                    'member_team_role' => 'in:Leader,Member,Backup',
+                    // 'team_id' => 'required|exists:teams,team_id',
+                ];
+
+                $temp = [
+                    'member_team_name' => $memberNames[$i],
+                    'member_team_identity' => $memberIdentities[$i],
+                ];
+                $isValidMember = false;
+                if($i == 0) {
+                    $temp['member_team_role'] = 'Leader';
+                    $isValidMember = Validator::make($temp, $rules);
+                }elseif($i == count($memberNames) - 1) {
+                    $isValidMember = Validator::make($temp, $rules);
+                    $temp['member_team_role'] = 'Member';
+                } else {
+                    $temp['member_team_role'] = 'Backup';
+                }
+                if($isValidMember) {
+                    $members[] = $temp;
+                } else {
+                    return back()->withError($isValidMember)->withInput();
+                }
+            }
+
+            dd($members);
+
+            // try to create team
+            $teamCreate = Team::create($validated);
+            $lastTeamId = $teamCreate->team_id;
+
+            for($i = 0; $i < $memberNames; $i++) {
+                
+            }
+            
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error updating achievement: ' . $e->getMessage());
+            throw $e;
+            // // Sweet alert
+            // Alert::error('Error', 'Error updating achievement, please try again.' . $e->getMessage());
+
+            // Redirect with error message
+            // dd($e);
+        }
     }
 }

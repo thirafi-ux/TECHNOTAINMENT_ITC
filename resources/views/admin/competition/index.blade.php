@@ -78,7 +78,7 @@
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
             <thead class="bg-gray-50">
                 <tr>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">SLUG</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION TYPE</th>
@@ -92,7 +92,7 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4">
                             <div class="flex items-center">
-                                <div class="font-medium text-gray-900">{{ $competition->competition_id }}
+                                <div class="font-medium text-gray-900">{{ $competition->slug }}
                                 </div>
                             </div>
                         </td>

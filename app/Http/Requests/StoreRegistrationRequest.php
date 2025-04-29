@@ -23,8 +23,14 @@ class StoreRegistrationRequest extends FormRequest
     {
         return [
             'team_name' => 'required|string',
-            'team_logo' => 'required|',
-            'members' => 'array'
+            'team_logo' => 'required',
+            'team_email' => 'required|string|email',
+            'team_contact' => 'required|string',
+            'team_instance' => 'in:YES,NO',
+            'team_instance_name' => 'nullable|string',
+            'slug' => 'required|exists:competitions,slug',
+            'team_invoice' => 'required|string',
+            'member_team_name' => 'required|array'
         ];
     }
 }
