@@ -337,8 +337,8 @@
                                     $memberCount = match ($competition->slug) {
                                         'Ia1Dh6sZdQ' => 5, // Mobile Legends (5 anggota + 1 cadangan)
                                         'dZ4AnskCXj' => 1, // PES (1 anggota)
-                                        '7lTI2n5EDK' => 3, // UI/UX (3 anggota)
-                                        'I5njJtbe5J' => 3, // Web Designer (3 anggota)
+                                        '7lTI2n5EDK' => 2, // UI/UX (3 anggota)
+                                        'I5njJtbe5J' => 2, // Web Designer (3 anggota)
                                         default => 4,
                                     };
                                 @endphp
@@ -646,8 +646,8 @@
             const memberCounts = {
                 'Ia1Dh6sZdQ': 5, // Mobile Legends (5 anggota + 1 cadangan)
                 'dZ4AnskCXj': 1, // PES (1 anggota)
-                '7lTI2n5EDK': 3, // UI/UX (3 anggota)
-                'I5njJtbe5J': 3, // Web Designer (3 anggota)
+                '7lTI2n5EDK': 2, // UI/UX (3 anggota)
+                'I5njJtbe5J': 2, // Web Designer (3 anggota)
             };
 
             const memberCount = memberCounts[slug] || 4;
