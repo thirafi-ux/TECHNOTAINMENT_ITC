@@ -6,16 +6,13 @@ use App\Models\Team;
 use App\Models\Event;
 use App\Models\Sponsor;
 use App\Models\Competition;
-use Illuminate\Support\Arr;
 use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use RealRashid\SweetAlert\Facades\Alert;
-use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\CompetitionResource;
-use App\Http\Requests\StoreRegistrationRequest;
-use App\Http\Requests\Admin\MemberTeam\StoreMemberTeamRequest;
+use Illuminate\Support\Facades\Validator;
+use App\Models\MemberTeam;
 
 class GuestController extends Controller
 {
@@ -26,7 +23,7 @@ class GuestController extends Controller
     public function index()
     {
         $event = Event::where('event_status', 'active')->first();
-        if($event) {
+        if ($event) {
             $mediaPartners = MediaPartner::where('event_id', $event->event_id)->get();
             $sponsors = Sponsor::where('event_id', $event->event_id)->get();
             $esports = Competition::where('event_id', $event->event_id)
@@ -39,11 +36,12 @@ class GuestController extends Controller
                 ->where('competition_type', 'Non-E-Sports')
                 ->with(['achievements'])
                 ->get();
-            $announcement = Announcement::
-                whereHas('competition.event', function($query) {
-                        $query->where('event_status', 'active');
-                    }
-                )->with('competition')
+            $announcement = Announcement::whereHas(
+                'competition.event',
+                function ($query) {
+                    $query->where('event_status', 'active');
+                }
+            )->with('competition')
                 ->orderBy('created_at', 'desc')
                 ->limit(3)
                 ->get();
@@ -79,11 +77,11 @@ class GuestController extends Controller
 
         // get event where slug right on url
         $event = Event::where('event_status', 'active')
-            ->whereHas('competitions', function($query) use ($slug) {
+            ->whereHas('competitions', function ($query) use ($slug) {
                 $query->where('slug', $slug);
             })->first();
         // if event is not active
-        if(!$event) {
+        if (!$event) {
             abort('404');
         }
 
@@ -107,7 +105,7 @@ class GuestController extends Controller
     {
         $event = Event::where('event_status', 'active')->first();
 
-        if($competition->competition_status == 'nonactive') {
+        if ($competition->competition_status == 'nonactive') {
             abort('404');
         }
 
@@ -115,13 +113,13 @@ class GuestController extends Controller
             'competition' => new CompetitionResource($competition),
             'event' => $event,
         ];
-        if($competition->slug == 'Ia1Dh6sZdQ') {
+        if ($competition->slug == 'Ia1Dh6sZdQ') {
             return view('guest.mobilelegend', $data);
-        } elseif($competition->slug == 'dZ4AnskCXj') {
+        } elseif ($competition->slug == 'dZ4AnskCXj') {
             return view('guest.pes', $data);
-        } elseif($competition->slug == '7lTI2n5EDK') {
+        } elseif ($competition->slug == '7lTI2n5EDK') {
             return view('guest.uiux', $data);
-        } elseif($competition->slug == 'I5njJtbe5J') {
+        } elseif ($competition->slug == 'I5njJtbe5J') {
             return view('guest.webdesign', $data);
         } else {
             abort('404');
@@ -133,72 +131,89 @@ class GuestController extends Controller
      * @param \App\Http\Requests\StoreRegistrationRequest $request
      * @return void
      */
-    public function registrationStore(StoreRegistrationRequest $request)
+
+    public function registrationStore(Request $request)
     {
-        try{
-            // take competition id
-            $competition = Competition::where('slug', $request->slug)->first();
+        try {
+            $slug = $request->input('slug');
 
-            // set team data to store
-            $memberNames = $request->member_team_name;
-            $memberIdentities = $request->member_team_identity;
-            $members = [];
-            $validated = $request->validated();
-            unset($validated['member_team_name']);
-            unset($validated['member_team_identity']);
-            
+            // Validasi dasar yang selalu diperlukan
+            $baseRules = [
+                'team_name' => 'required|string',
+                'team_logo' => 'required',
+                'team_email' => 'required|string|email',
+                'team_contact' => 'required|string',
+                'team_instance' => 'in:YES,NO',
+                'team_instance_name' => 'nullable|string',
+                'slug' => 'required|exists:competitions,slug',
+                'team_invoice' => 'required',
+            ];
+
+            // Konfigurasi aturan member berdasarkan slug
+            $slugMemberRules = [
+                'Ia1Dh6sZdQ' => 6, // Mobile Legends
+                'dZ4AnskCXj' => 1, // PES
+                '7lTI2n5EDK' => 3, // UI/UX
+                'I5njJtbe5J' => 3, // Web Designer
+            ];
+
+            if (!array_key_exists($slug, $slugMemberRules)) {
+                return back()->with('error', 'Kompetisi tidak dikenali.')->withInput();
+            }
+
+            $memberCount = $slugMemberRules[$slug];
+            $baseRules['members'] = "required|array|size:$memberCount";
+
+            for ($i = 0; $i < $memberCount; $i++) {
+                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5) ? 'nullable' : 'required';
+                $baseRules["members.$i.name"] = "$required|max:255";
+                $baseRules["members.$i.identity"] = "$required";
+            }
+
+            // Jalankan validasi
+            $validated = Validator::make($request->all(), $baseRules)->validate();
+
+            // Buat struktur anggota
+            $members = $validated['members'];
+            $finalMembers = [];
+
+            foreach ($members as $index => $member) {
+                $role = match (true) {
+                    $index === 0 => 'Leader',
+                    $index >= 1 && $index <= 4 => 'Member',
+                    $index === 5 => 'Backup',
+                    default => null,
+                };
+
+                if ($role === 'Backup' && (empty($member['name']) && empty($member['identity']))) {
+                    continue;
+                }
+
+                $finalMembers[] = [
+                    'member_team_name' => $member['name'],
+                    'member_team_identity' => $member['identity'],
+                    'member_team_role' => $role,
+                ];
+            }
+
+            dd($finalMembers, $validated);
+
+            // Simpan data
+            $competition = Competition::where('slug', $validated['slug'])->firstOrFail();
             $validated['competition_id'] = $competition->competition_id;
+            unset($validated['members']);
 
-            for($i = 0; $i < count($memberNames) - 1; $i++) {
+            $team = Team::create($validated);
 
-                // rules
-                $rules = [
-                    'member_team_name' => 'string|max:255',
-                    'member_team_identity' => 'string',
-                    'member_team_role' => 'in:Leader,Member,Backup',
-                    // 'team_id' => 'required|exists:teams,team_id',
-                ];
-
-                $temp = [
-                    'member_team_name' => $memberNames[$i],
-                    'member_team_identity' => $memberIdentities[$i],
-                ];
-                $isValidMember = false;
-                if($i == 0) {
-                    $temp['member_team_role'] = 'Leader';
-                    $isValidMember = Validator::make($temp, $rules);
-                }elseif($i == count($memberNames) - 1) {
-                    $isValidMember = Validator::make($temp, $rules);
-                    $temp['member_team_role'] = 'Member';
-                } else {
-                    $temp['member_team_role'] = 'Backup';
-                }
-                if($isValidMember) {
-                    $members[] = $temp;
-                } else {
-                    return back()->withError($isValidMember)->withInput();
-                }
+            foreach ($finalMembers as $member) {
+                $member['team_id'] = $team->team_id;
+                MemberTeam::create($member);
             }
 
-            dd($members);
-
-            // try to create team
-            $teamCreate = Team::create($validated);
-            $lastTeamId = $teamCreate->team_id;
-
-            for($i = 0; $i < $memberNames; $i++) {
-                
-            }
-            
+            return redirect()->route('some.route')->with('success', 'Registrasi berhasil!');
         } catch (\Exception $e) {
-            // Log the error
-            Log::error('Error updating achievement: ' . $e->getMessage());
-            throw $e;
-            // // Sweet alert
-            // Alert::error('Error', 'Error updating achievement, please try again.' . $e->getMessage());
-
-            // Redirect with error message
-            // dd($e);
+            Log::error('Error storing registration: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
     }
 }
