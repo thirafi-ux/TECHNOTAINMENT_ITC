@@ -485,6 +485,32 @@
                                     @endfor
                                 </div>
 
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-blue-primary">
+                                        Abstract <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="flex items-center">
+                                        <label
+                                            class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('members.0.identity') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-purple-primary transition-colors"
+                                                viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd"
+                                                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            <span
+                                                class="text-blue-tertiary group-hover:text-purple-primary transition-colors">Upload
+                                                Abstract</span>
+                                            <input name="work_abstract" type="file" accept="pdf,doc,docx*"
+                                                class="hidden member-file" data-index="0" />
+                                        </label>
+                                        <span id="member_file_0"
+                                            class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                                    </div>
+                                    
+                                </div>
+
                                 <!-- Navigation Buttons -->
                                 <div class="pt-4 flex justify-between">
                                     <button type="button" id="prev-step"
