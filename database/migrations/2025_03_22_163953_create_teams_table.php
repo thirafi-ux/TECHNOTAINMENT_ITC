@@ -23,7 +23,6 @@ return new class extends Migration
                 ->constrained('competitions', 'competition_id');
             $table->string('team_invoice');
             $table->enum('team_invoice_status', ['decline', 'pending', 'accept'])->default('pending');
-            $table->string('token')->nullable();
             $table->timestamps();
         });
     }

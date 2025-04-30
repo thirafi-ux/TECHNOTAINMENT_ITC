@@ -13,13 +13,11 @@ return new class extends Migration
     {
         Schema::create('works', function (Blueprint $table) {
             $table->id('work_id');
-            $table->string('token')->unique();
-            $table->string('work_title');
+            $table->string('token')->unique()->nullable();
+            $table->string('work_title')->nullable();
             $table->string('work')->nullable();
-            $table->string('work_abstract');
-            $table->boolean('final')->default(0);
+            $table->string('work_abstract')->nullable();
             $table->string('work_proposal')->nullable();
-            $table->string('work_ppt')->nullable();
             $table->foreignId('team_id')
                 ->constrained('teams', 'team_id');
             $table->timestamps();
