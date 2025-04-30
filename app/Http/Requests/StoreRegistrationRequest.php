@@ -30,7 +30,27 @@ class StoreRegistrationRequest extends FormRequest
             'team_instance_name' => 'nullable|string',
             'slug' => 'required|exists:competitions,slug',
             'team_invoice' => 'required|string',
-            'member_team_name' => 'required|array'
+
+            // Validasi anggota tim
+            'members' => 'required|array|size:6',
+
+            // Ketua (index 0) wajib
+            'members.0.name' => 'required|string|max:255',
+            'members.0.identity' => 'required|string',
+
+            // Anggota 1–4 wajib
+            'members.1.name' => 'required|string|max:255',
+            'members.1.identity' => 'required|string',
+            'members.2.name' => 'required|string|max:255',
+            'members.2.identity' => 'required|string',
+            'members.3.name' => 'required|string|max:255',
+            'members.3.identity' => 'required|string',
+            'members.4.name' => 'required|string|max:255',
+            'members.4.identity' => 'required|string',
+
+            // Cadangan (index 5) opsional
+            'members.5.name' => 'nullable|string|max:255',
+            'members.5.identity' => 'nullable|string',
         ];
     }
 }
