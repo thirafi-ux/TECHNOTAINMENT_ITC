@@ -242,8 +242,14 @@ class GuestController extends Controller
             if (isset($work_path)) {
                 Work::create([
                     'team_id' => $team->team_id,
-                    'work_file' => $work_path,
+                    'work_abstract' => $work_path,
                 ]);
+            }
+
+            if ($request['slug'] == 'I5njJtbe5J') { // Web Designer
+                Work::create([
+                    'team_id' => $team->team_id,
+                ]); // buat work kosong
             }
 
             return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
