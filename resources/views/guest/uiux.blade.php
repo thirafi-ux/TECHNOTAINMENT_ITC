@@ -239,38 +239,6 @@
                                     </div>
                                 </div>
 
-                                <div class="space-y-2">
-                                    <label for="team_invoice" class="block text-sm font-medium text-blue-primary">
-                                        Bukti Pembayaran <span class="text-red-500">*</span>
-                                    </label>
-                                    <div class="flex items-center">
-                                        <label
-                                            class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('team_invoice') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-purple-primary transition-colors"
-                                                viewBox="0 0 20 20" fill="currentColor">
-                                                <path fill-rule="evenodd"
-                                                    d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"
-                                                    clip-rule="evenodd" />
-                                            </svg>
-                                            <span
-                                                class="text-blue-tertiary group-hover:text-purple-primary transition-colors">Upload
-                                                bukti pembayaran</span>
-                                            <input id="team_invoice" name="team_invoice" type="file"
-                                                accept="image/*" class="hidden" />
-                                        </label>
-                                        <span id="team_invoice_name"
-                                            class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
-                                    </div>
-                                    <div id="invoice-preview" class="mt-2 hidden">
-                                        <img src="/placeholder.svg" alt="Invoice Preview"
-                                            class="h-16 w-auto object-cover rounded-lg border border-blue-quinary">
-                                    </div>
-                                    @error('team_invoice')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
                                 <div class="space-y-3">
                                     <label class="block text-sm font-medium text-blue-primary">
                                         Instansi <span class="text-red-500">*</span>
@@ -580,24 +548,6 @@
             }
         });
 
-        // Menampilkan nama file yang dipilih dan preview untuk invoice
-        document.getElementById('team_invoice').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                document.getElementById('team_invoice_name').textContent = file.name;
-
-                // Preview image
-                const preview = document.getElementById('invoice-preview');
-                preview.classList.remove('hidden');
-                const img = preview.querySelector('img');
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    img.src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
         // Menampilkan nama file untuk anggota dan preview
         document.querySelectorAll('.member-file').forEach(input => {
             input.addEventListener('change', function() {
@@ -648,11 +598,6 @@
                     name: 'Logo Team',
                     isFile: true
                 },
-                {
-                    id: 'team_invoice',
-                    name: 'Bukti Pembayaran',
-                    isFile: true
-                }
             ];
 
             // Reset error messages

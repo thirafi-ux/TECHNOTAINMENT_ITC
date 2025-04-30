@@ -332,7 +332,7 @@
                             <div class="space-y-8">
                                 <div class="flex items-center space-x-3">
                                     <div class="h-10 w-1 bg-purple-primary rounded-full"></div>
-                                    <h2 class="text-2xl font-semibold text-blue-primary">Informasi Anggota</h2>
+                                    <h2 class="text-2xl font-semibold text-blue-primary">Informasi Pemain</h2>
                                 </div>
 
                                 <!-- Ketua Tim -->
@@ -347,7 +347,7 @@
                                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                             </svg>
                                         </div>
-                                        <h3 class="text-lg font-medium text-blue-primary">Ketua Tim <span
+                                        <h3 class="text-lg font-medium text-blue-primary">Pemain <span
                                                 class="text-red-500">*</span></h3>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -416,7 +416,7 @@
                                     // Menentukan jumlah anggota berdasarkan slug kompetisi
                                     $memberCount = match ($competition->slug) {
                                         'Ia1Dh6sZdQ' => 5, // Mobile Legends (5 anggota + 1 cadangan)
-                                        'dZ4AnskCXj' => 1, // PES (1 anggota)
+                                        'dZ4AnskCXj' => 0, // PES (1 anggota)
                                         '7lTI2n5EDK' => 2, // UI/UX (3 anggota)
                                         'I5njJtbe5J' => 2, // Web Designer (3 anggota)
                                         default => 4,

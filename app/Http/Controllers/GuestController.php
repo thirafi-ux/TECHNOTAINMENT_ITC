@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Resources\CompetitionResource;
 use Illuminate\Support\Facades\Validator;
 use App\Models\MemberTeam;
+use Illuminate\Support\Facades\Storage;
 
 class GuestController extends Controller
 {
@@ -140,13 +141,13 @@ class GuestController extends Controller
             // Validasi dasar yang selalu diperlukan
             $baseRules = [
                 'team_name' => 'required|string',
-                'team_logo' => 'required',
+                'team_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'team_email' => 'required|string|email',
                 'team_contact' => 'required|string',
                 'team_instance' => 'in:YES,NO',
                 'team_instance_name' => 'nullable|string',
                 'slug' => 'required|exists:competitions,slug',
-                'team_invoice' => 'required',
+                'team_invoice' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ];
 
             // Konfigurasi aturan member berdasarkan slug
@@ -156,6 +157,12 @@ class GuestController extends Controller
                 '7lTI2n5EDK' => 3, // UI/UX
                 'I5njJtbe5J' => 3, // Web Designer
             ];
+
+            // jika ui/ux hapus team_invoice dan tambahkan work_abstract
+            if ($request['slug'] == '7lTI2n5EDK') {
+                unset($baseRules['team_invoice']);
+                $baseRules['work_abstract'] = 'required|file|mimes:pdf|max:5000';
+            }
 
             if (!array_key_exists($slug, $slugMemberRules)) {
                 return back()->with('error', 'Kompetisi tidak dikenali.')->withInput();
@@ -167,7 +174,7 @@ class GuestController extends Controller
             for ($i = 0; $i < $memberCount; $i++) {
                 $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5) ? 'nullable' : 'required';
                 $baseRules["members.$i.name"] = "$required|max:255";
-                $baseRules["members.$i.identity"] = "$required";
+                $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg,gif|max:2048";
             }
 
             // Jalankan validasi
@@ -189,6 +196,11 @@ class GuestController extends Controller
                     continue;
                 }
 
+                if ($member['identity']) {
+                    $logo_path = $member['identity']->store('team-identities', 'public');
+                    $member['identity'] = $logo_path;
+                }
+
                 $finalMembers[] = [
                     'member_team_name' => $member['name'],
                     'member_team_identity' => $member['identity'],
@@ -196,12 +208,20 @@ class GuestController extends Controller
                 ];
             }
 
-            dd($finalMembers, $validated);
-
             // Simpan data
             $competition = Competition::where('slug', $validated['slug'])->firstOrFail();
             $validated['competition_id'] = $competition->competition_id;
             unset($validated['members']);
+
+            if ($validated['team_logo']) {
+                $logo_path = $validated['team_logo']->store('team-logos', 'public');
+                $validated['team_logo'] = $logo_path;
+            }
+
+            if ($validated['team_invoice']) {
+                $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
+                $validated['team_invoice'] = $invoice_path;
+            }
 
             $team = Team::create($validated);
 
@@ -210,7 +230,7 @@ class GuestController extends Controller
                 MemberTeam::create($member);
             }
 
-            return redirect()->route('some.route')->with('success', 'Registrasi berhasil!');
+            return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
         } catch (\Exception $e) {
             Log::error('Error storing registration: ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
