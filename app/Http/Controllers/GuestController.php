@@ -238,11 +238,12 @@ class GuestController extends Controller
                 MemberTeam::create($member);
             }
 
-            Work::create([
-                'work_abstract' => $work_path,
-                'team_id' => $team->team_id,
-                // tambahkan kolom lain jika diperlukan
-            ]);
+            if (isset($work_path)) {
+                Work::create([
+                    'team_id' => $team->team_id,
+                    'work_file' => $work_path,
+                ]);
+            }
 
             return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
         } catch (\Exception $e) {

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('team_instance_name')->nullable();
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');
-            $table->string('team_invoice')->nullable();
+            $table->string('team_invoice')->nullable()->default(null);
             $table->enum('team_invoice_status', ['decline', 'pending', 'accept'])->default('pending');
             $table->timestamps();
         });

@@ -51,7 +51,7 @@
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>
 
-                <a href="#contact" data-section="contact"
+                <a href="#footer" data-section="footer"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.team class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Contact</span>
@@ -61,7 +61,7 @@
             </nav>
 
             <div class="mt-auto">
-                <a href="#register"
+                <a href="#competition" data-section="competition"
                     class="mobile-link w-full flex items-center justify-center gap-3 p-5 rounded-2xl bg-gradient-to-r from-quaternary to-quinary hover:from-quinary hover:to-quaternary transition-all duration-500 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-quaternary/20">
                     <x-icons.userAdd class="text-secondary" />
                     <span class="text-secondary font-bold text-lg">Daftar Sekarang</span>
