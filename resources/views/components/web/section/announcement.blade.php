@@ -1,6 +1,5 @@
 @props(['announcement'])
-
-<div id="announcement" class="relative pb-24 pt-8 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary p">
+<div id="announcement" class="relative pb-24 pt-8 md:pt-12 lg:pt-24 bg-gradient-to-br from-primary to-secondary">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 relative pt-12">
             <span
@@ -13,47 +12,107 @@
             </div>
         </div>
 
-        @if($announcement->count() > 0)
+        @if ($announcement->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach ($announcement as $anc)
+                @php
+                    $latestAnnouncements = $announcement->groupBy('competition_id')->map(function ($group) {
+                        return $group->sortByDesc('created_at')->first();
+                    });
+                @endphp
+                @foreach ($latestAnnouncements as $anc)
                     <div
-                        class="group bg-white/[0.03] backdrop-blur-lg rounded-3xl border border-white/[0.1] transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(6,68,105,0.25)] hover:border-white/[0.2] overflow-hidden flex flex-col justify-between">
-                        <div class="px-8 pt-8">
-                            <div class="h-48 w-full overflow-hidden">
-                                @if($anc->announcement_photo)
-                                    <img src="{{ Storage::url($anc->announcement_photo) }}" alt="Announcement 1"
-                                        class="w-full h-full object-cover rounded-t-2xl transition-transform duration-700 group-hover:scale-110">
-                                @endif
-                            </div>
-                            <div class="flex items-center my-4">
-                                <span
-                                    class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-quaternary/10 text-quaternary backdrop-blur-xl">
-                                    {{ $anc->competition->competition_name }}
-                                </span>
-                                <span class="ml-2 text-sm text-quinary">
-                                    15 Jan 2024
-                                </span>
-                            </div>
-                            <h3
-                                class="text-xl font-bold text-quaternary mb-3 group-hover:text-quinary group-hover:underline transition-colors duration-300">
-                                {{ $anc->announcement_title }}
-                            </h3>
+                        class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] backdrop-blur-lg border border-white/10 hover:border-white/20 transition-all duration-500 hover:shadow-2xl hover:shadow-quaternary/20">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-quaternary/10 to-tertiary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                         </div>
-                        <div class="px-8 pb-8 mt-4">
-                            <a href="#"
-                                class="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-quaternary to-tertiary hover:from-tertiary hover:to-quaternary text-primary font-semibold transition-all duration-300 transform group-hover:scale-105">
-                                Read More
-                            <svg class="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                            </svg>
-                            </a>
+
+                        <div class="relative p-6">
+                            @if ($anc->announcement_photo)
+                                <div class="aspect-[16/9] mb-6 overflow-hidden rounded-2xl">
+                                    <img src="{{ Storage::url($anc->announcement_photo) }}"
+                                        alt="{{ $anc->announcement_title }}" onclick="openModal(this.src)"
+                                        class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 cursor-pointer">
+                                </div>
+                            @endif
+
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class="px-4 py-1.5 rounded-full text-sm font-medium bg-quaternary/15 text-quaternary backdrop-blur-xl border border-quaternary/20">
+                                        {{ $anc->competition->competition_name }}
+                                    </span>
+                                    <time class="text-sm text-quinary/80 font-medium">
+                                        {{ $anc->created_at->format('d M Y') }}
+                                    </time>
+                                </div>
+
+                                <h3
+                                    class="text-xl font-bold text-quaternary group-hover:text-quinary transition-colors duration-300">
+                                    {{ $anc->announcement_title }}
+                                </h3>
+                            </div>
                         </div>
                     </div>
                 @endforeach
             </div>
         @else
-            <h1 class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary">No Announcements</h1>
+            <div class="text-center p-8">
+                <h1
+                    class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary animate-pulse">
+                    No Announcements Yet
+                </h1>
+            </div>
         @endif
     </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="relative max-w-7xl mx-auto p-4 w-full">
+            <button onclick="closeModal()"
+                class="absolute top-2 right-2 text-white/80 hover:text-white z-50 bg-black/20 rounded-full p-2 backdrop-blur-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+            <img id="modalImage" class="max-h-[80vh] w-auto mx-auto object-contain rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+
+        function openModal(imgSrc) {
+            modal.style.display = 'flex';
+            modalImg.src = imgSrc;
+            document.body.style.overflow = 'hidden';
+
+            modal.style.opacity = '0';
+            modal.offsetHeight;
+            modal.style.transition = 'opacity 0.3s ease-out';
+            modal.style.opacity = '1';
+        }
+
+        function closeModal() {
+            modal.style.opacity = '0';
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Tutup modal saat klik di luar gambar
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>
 </div>

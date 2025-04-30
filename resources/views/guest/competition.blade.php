@@ -15,15 +15,15 @@
             <div class="bg-white/[0.05] backdrop-blur-xl rounded-3xl border border-white/[0.15] p-8 shadow-2xl">
                 <!-- Tab Navigation -->
                 <div class="flex justify-center mb-8">
-                    <div class="inline-flex rounded-full bg-white/10 p-1.5 shadow-inner text-quaternary">
+                    <div class="inline-flex rounded-full bg-white/10 p-0 md:p-1.5 shadow-inner text-quaternary">
                         <button onclick="switchDetailTab('overview')" id="overviewTab"
-                            class="tab-btn active px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Overview</button>
+                            class="tab-btn active px-4 md:px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Overview</button>
                         <button onclick="switchDetailTab('guidebook')" id="guidebookTab"
-                            class="tab-btn px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Guidebook</button>
+                            class="tab-btn px-4 md:px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Guidebook</button>
                         <button onclick="switchDetailTab('timeline')" id="timelineTab"
-                            class="tab-btn px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Timeline</button>
+                            class="tab-btn px-4 md:px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Timeline</button>
                         <button onclick="switchDetailTab('prizes')" id="prizesTab"
-                            class="tab-btn px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Prizes</button>
+                            class="tab-btn px-4 md:px-6 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-200">Prizes</button>
                     </div>
                 </div>
 
@@ -39,7 +39,8 @@
                     <x-icons.arrowRight width="20" height="20"
                         class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                 </a>
-                <p class="mt-4 text-white/70">Tersedia slot terbatas. pendaftaran ditutup pada {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
+                <p class="mt-4 text-white/70">Tersedia slot terbatas. pendaftaran ditutup pada
+                    {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
             </div>
         </div>
     </div>

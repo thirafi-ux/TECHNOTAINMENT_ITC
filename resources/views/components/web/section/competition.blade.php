@@ -18,7 +18,7 @@
             <div
                 class="inline-flex rounded-full bg-gradient-to-br from-white/10 to-gray-900/10 backdrop-blur-2xl p-2 shadow-xl border border-white/20">
                 <button onclick="switchTab('esport')" id="esportTab"
-                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] text-white shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
+                    class="px-4 md:px-8 py-3 rounded-full text-quaternary transition-all duration-300 flex items-center gap-3 bg-gradient-to-br from-[#064469] to-[#5790ab] shadow-[0_6px_20px_rgba(6,68,105,0.3)] group">
                     <x-icons.gamepad width="28" height="28" />
                     <span class="font-semibold text-lg">E-Sport</span>
                 </button>
@@ -44,7 +44,8 @@
                             <div class="relative p-10">
                                 <div class="flex flex-col md:flex-row items-center justify-between gap-12">
                                     <div class="md:w-1/2 flex justify-center">
-                                        <div class="relative transform transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="relative transform transition-transform duration-500 group-hover:scale-105">
                                             <div
                                                 class="w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-gradient-to-r from-quaternary to-tertiary flex items-center justify-center overflow-hidden shadow-2xl">
                                                 <img src="{{ Storage::url($esport->competition_logo) }}" alt="PES Game"
@@ -52,13 +53,13 @@
                                             </div>
                                             <div
                                                 class="absolute -bottom-6 -left-6 w-44 h-44 rounded-full border-4 border-tertiary overflow-hidden shadow-lg">
-                                                <img src="{{ Storage::url($esport->competition_third_logo) }}" alt="Messi"
-                                                    class="w-full h-full object-cover">
+                                                <img src="{{ Storage::url($esport->competition_third_logo) }}"
+                                                    alt="Messi" class="w-full h-full object-cover">
                                             </div>
                                             <div
                                                 class="absolute -top-6 -right-6 w-44 h-44 rounded-full border-4 border-tertiary overflow-hidden shadow-lg">
-                                                <img src="{{ Storage::url($esport->competition_second_logo) }}" alt="Ronaldo"
-                                                    class="w-full h-full object-cover">
+                                                <img src="{{ Storage::url($esport->competition_second_logo) }}"
+                                                    alt="Ronaldo" class="w-full h-full object-cover">
                                             </div>
                                         </div>
                                     </div>
@@ -72,10 +73,12 @@
                                         <ul class="space-y-6 text-lg">
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Prize
-                                                Pool: Rp{{ number_format($esport->achievements->sum('achievement_price'),  0, ',', '.') }}</li>
+                                                Pool:
+                                                Rp {{ number_format($esport->achievements->sum('achievement_price'), 0, ',', '.') }}
+                                            </li>
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Registration
-                                                Fee: Rp{{ number_format($esport->competition_fee, 0, ',', '.') }}</li>
+                                                Fee: Rp {{ number_format($esport->competition_fee, 0, ',', '.') }}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -83,7 +86,9 @@
                         </div>
                     </a>
                 @empty
-                    <h1 class="text-2xl font-semibold bg-clip-text text-transparent text-center bg-gradient-to-r from-tertiary to-quaternary">E-Sport Competition Coming Soon</h1>
+                    <h1
+                        class="text-2xl font-semibold bg-clip-text text-transparent text-center bg-gradient-to-r from-tertiary to-quaternary">
+                        E-Sport Competition Coming Soon</h1>
                 @endforelse
             </div>
 
@@ -100,21 +105,23 @@
                             <div class="relative p-10">
                                 <div class="flex flex-col md:flex-row items-center justify-between gap-12">
                                     <div class="md:w-1/2 flex justify-center">
-                                        <div class="relative transform transition-transform duration-500 group-hover:scale-105">
+                                        <div
+                                            class="relative transform transition-transform duration-500 group-hover:scale-105">
                                             <div
                                                 class="w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-gradient-to-r from-quaternary to-tertiary flex items-center justify-center overflow-hidden shadow-2xl">
-                                                <img src="{{ Storage::url($nonesport->competition_logo) }}" alt="UI/UX Design"
+                                                <img src="{{ Storage::url($nonesport->competition_logo) }}"
+                                                    alt="UI/UX Design"
                                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                                             </div>
                                             <div
                                                 class="absolute -bottom-6 -left-6 w-44 h-44 rounded-full border-4 border-tertiary overflow-hidden shadow-lg">
-                                                <img src="{{ Storage::url($nonesport->competition_third_logo) }}" alt="Figma"
-                                                    class="w-full h-full object-cover">
+                                                <img src="{{ Storage::url($nonesport->competition_third_logo) }}"
+                                                    alt="Figma" class="w-full h-full object-cover">
                                             </div>
                                             <div
                                                 class="absolute -top-6 -right-6 w-44 h-44 rounded-full border-4 border-tertiary overflow-hidden shadow-lg">
-                                                <img src="{{ Storage::url($nonesport->competition_second_logo) }}" alt="Design"
-                                                    class="w-full h-full object-cover">
+                                                <img src="{{ Storage::url($nonesport->competition_second_logo) }}"
+                                                    alt="Design" class="w-full h-full object-cover">
                                             </div>
                                         </div>
                                     </div>
@@ -128,13 +135,16 @@
                                         <ul class="space-y-6 text-lg">
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Prize
-                                                Pool: Rp{{ number_format($nonesport->achievements->sum('achievement_price'), 0, ',', '.') }}</li>
+                                                Pool:
+                                                Rp {{ number_format($nonesport->achievements->sum('achievement_price'), 0, ',', '.') }}
+                                            </li>
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Team
                                                 Size: 1-2 People</li>
                                             <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Registration
-                                                Fee: Rp{{ number_format($nonesport->competition_fee, 0, ',', '.') }}</li>
+                                                Fee: Rp {{ number_format($nonesport->competition_fee, 0, ',', '.') }}
+                                            </li>
                                         </ul>
                                     </div>
                                 </div>
@@ -142,7 +152,9 @@
                         </div>
                     </a>
                 @empty
-                    <h1 class="text-2xl font-semibold bg-clip-text text-transparent text-center bg-gradient-to-r from-tertiary to-quaternary">Non-E-Sport Competition Coming Soon</h1>
+                    <h1
+                        class="text-2xl font-semibold bg-clip-text text-transparent text-center bg-gradient-to-r from-tertiary to-quaternary">
+                        Non-E-Sport Competition Coming Soon</h1>
                 @endforelse
             </div>
         </section>
