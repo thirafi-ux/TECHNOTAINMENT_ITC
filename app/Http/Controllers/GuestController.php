@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Resources\CompetitionResource;
 use Illuminate\Support\Facades\Validator;
 use App\Models\MemberTeam;
+use App\Models\Work;
 use Illuminate\Support\Facades\Storage;
 
 class GuestController extends Controller
@@ -218,9 +219,16 @@ class GuestController extends Controller
                 $validated['team_logo'] = $logo_path;
             }
 
-            if ($validated['team_invoice']) {
+            if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
                 $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
                 $validated['team_invoice'] = $invoice_path;
+            }
+
+            if (isset($validated['work_abstract'])) {
+                $workFile = $validated['work_abstract'];
+                $work_path = $workFile->store('works', 'public');
+
+                unset($validated['work_abstract']);
             }
 
             $team = Team::create($validated);
@@ -229,6 +237,12 @@ class GuestController extends Controller
                 $member['team_id'] = $team->team_id;
                 MemberTeam::create($member);
             }
+
+            Work::create([
+                'work_abstract' => $work_path,
+                'team_id' => $team->team_id,
+                // tambahkan kolom lain jika diperlukan
+            ]);
 
             return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
         } catch (\Exception $e) {
