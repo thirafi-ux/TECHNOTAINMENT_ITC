@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\WorkResource;
 use App\Models\Team;
 use App\Models\Event;
 use App\Models\Sponsor;
@@ -248,6 +249,34 @@ class GuestController extends Controller
         } catch (\Exception $e) {
             Log::error('Error storing registration: ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+        }
+    }
+
+    public function work(Competition $competition, Request $request)
+    {
+        if ($competition->competition_type != 'Non-E-Sports') {
+            abort(404);
+        }
+
+        $token = $request->query('token');
+
+
+        $work = Work::with('team')->where('token', $token)->first();
+
+        if (!$work) {
+            abort(404);
+        }
+
+        if ($competition->slug == '7lTI2n5EDK') {
+            return view('guest.work.uiux', [
+                'work' => $work,
+                'competition' => $competition,
+            ]);
+        } else if ($competition->slug == 'I5njJtbe5J') {
+            return view('guest.work.webdesign', [
+                'work' => $work,
+                'competition' => $competition,
+            ]);
         }
     }
 }
