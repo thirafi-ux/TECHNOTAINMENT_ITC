@@ -74,24 +74,6 @@
             }
         });
 
-        // Menampilkan nama file yang dipilih dan preview untuk invoice
-        document.getElementById('team_invoice').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                document.getElementById('team_invoice_name').textContent = file.name;
-
-                // Preview image
-                const preview = document.getElementById('invoice-preview');
-                preview.classList.remove('hidden');
-                const img = preview.querySelector('img');
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    img.src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
         // Menampilkan nama file untuk anggota dan preview
         document.querySelectorAll('.member-file').forEach(input => {
             input.addEventListener('change', function() {
@@ -131,11 +113,13 @@
                 },
                 {
                     id: 'team_email',
-                    name: 'Email'
+                    name: 'Email',
+                    isEmail: true
                 },
                 {
                     id: 'team_contact',
-                    name: 'Kontak'
+                    name: 'Kontak',
+                    isPhone: true
                 },
                 {
                     id: 'team_logo',
@@ -183,6 +167,28 @@
                         li.textContent = `${field.name} harus diisi`;
                         errorList.appendChild(li);
                         element.classList.add('border-red-500');
+                    } else if (field.isEmail) {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(element.value)) {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `${field.name} harus valid`;
+                            errorList.appendChild(li);
+                            element.classList.add('border-red-500');
+                        } else {
+                            element.classList.remove('border-red-500');
+                        }
+                    } else if (field.isPhone) {
+                        const phoneRegex = /^\d{10}$/;
+                        if (!phoneRegex.test(element.value)) {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `${field.name} harus valid`;
+                            errorList.appendChild(li);
+                            element.classList.add('border-red-500');
+                        } else {
+                            element.classList.remove('border-red-500');
+                        }
                     } else {
                         element.classList.remove('border-red-500');
                     }
@@ -221,10 +227,12 @@
             // Move to step 2
             step1.classList.add('hidden');
             step1.classList.remove('active');
-            step2.classList.remove('hidden');
+            step2.classList.remove(
+                'hidden');
             step2.classList.add('active');
             progressBar.style.width = '100%';
-            progressText.textContent = 'Informasi Anggota';
+            progressText
+                .textContent = 'Informasi Anggota';
             currentStepText.textContent = '2';
         });
 

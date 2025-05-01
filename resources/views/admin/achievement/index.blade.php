@@ -7,8 +7,10 @@
                     class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
                     <option class="text-gray-900" value="">All Status</option>
-                    <option class="text-gray-900" value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                    <option class="text-gray-900" value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
+                    <option class="text-gray-900" value="active" {{ request('status') == 'active' ? 'selected' : '' }}>
+                        Active</option>
+                    <option class="text-gray-900" value="nonactive"
+                        {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -28,8 +30,10 @@
                     class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
                     <option class="text-gray-900" value="">All Types</option>
-                    <option class="text-gray-900" value="E-Sports" {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
-                    <option class="text-gray-900" value="Non-E-Sports" {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
+                    <option class="text-gray-900" value="E-Sports"
+                        {{ request('type') == 'E-Sports' ? 'selected' : '' }}>E-Sports</option>
+                    <option class="text-gray-900" value="Non-E-Sports"
+                        {{ request('type') == 'Non-E-Sports' ? 'selected' : '' }}>Non-E-Sports</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -65,13 +69,16 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($competition->competition_logo) }}"
-                                alt="logo">
+                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain"
+                                src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
-                        <td class="px-6 py-4">{{ $competition->achievements[0]->achievement_price ?? '-' }}</td>
-                        <td class="px-6 py-4">{{ $competition->achievements[1]->achievement_price ?? '-' }}</td>
-                        <td class="px-6 py-4">{{ $competition->achievements[2]->achievement_price ?? '-' }}</td>
+                        <td class="px-6 py-4">
+                            Rp{{ number_format($competition->achievements[0]->achievement_price, 0, ',', '.') ?? '-' }}</td>
+                        <td class="px-6 py-4">
+                            Rp{{ number_format($competition->achievements[1]->achievement_price, 0, ',', '.') ?? '-' }}</td>
+                        <td class="px-6 py-4">
+                            Rp{{ number_format($competition->achievements[2]->achievement_price, 0, ',', '.') ?? '-' }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
                                 <x-button.action icon="components.icons.info"
@@ -97,7 +104,7 @@
     </div>
 
     <script>
-                function applyFilters() {
+        function applyFilters() {
             const status = document.getElementById('status').value;
             const type = document.getElementById('type').value;
 

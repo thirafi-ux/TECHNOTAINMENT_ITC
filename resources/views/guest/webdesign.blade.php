@@ -188,11 +188,34 @@
                         li.textContent = `${field.name} harus diisi`;
                         errorList.appendChild(li);
                         element.classList.add('border-red-500');
+                    } else if (field.isEmail) {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(element.value)) {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `${field.name} harus valid`;
+                            errorList.appendChild(li);
+                            element.classList.add('border-red-500');
+                        } else {
+                            element.classList.remove('border-red-500');
+                        }
+                    } else if (field.isPhone) {
+                        const phoneRegex = /^\d{10}$/;
+                        if (!phoneRegex.test(element.value)) {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `${field.name} harus valid`;
+                            errorList.appendChild(li);
+                            element.classList.add('border-red-500');
+                        } else {
+                            element.classList.remove('border-red-500');
+                        }
                     } else {
                         element.classList.remove('border-red-500');
                     }
                 }
             });
+
 
             // Validasi nama instansi jika Ya dipilih
             if (instanceYes.checked) {
