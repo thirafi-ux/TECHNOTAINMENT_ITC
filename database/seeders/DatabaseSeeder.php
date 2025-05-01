@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
             "Mobile Legend",
             "E-Football Console",
             "UI/UX",
-            "Web Designer",  
+            "Web Designer",
         ];
 
         $competition_types = [
@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
 
         $competitions = [];
 
-        foreach($slugs as $key => $slug) {
+        foreach ($slugs as $key => $slug) {
             // Buat 20 competition untuk event ini
             $competitions[] = Competition::factory()->create([
                 'event_id' => $event->event_id,
@@ -71,7 +71,12 @@ class DatabaseSeeder extends Seeder
         // Looping setiap competition untuk menambahkan achievement & timeline
         foreach ($competitions as $competition) {
             // Buat 3 achievement untuk setiap competition
-            Achievement::factory(3)->create(['competition_id' => $competition->competition_id]);
+            for ($i = 0; $i < 3; $i++) {
+                Achievement::factory()->create([
+                    'competition_id' => $competition->competition_id,
+                    'achievement_name' => 'Juara ' . ($i + 1)
+                ]);
+            }
 
             // Buat 3 timeline untuk setiap competition
             Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
@@ -81,11 +86,11 @@ class DatabaseSeeder extends Seeder
 
             $teams = Team::factory(3)
                 ->create(['competition_id' => $competition->competition_id])
-                ->each(function($team) use ($competition) {
-                if($competition->competition_type == 'Non-E-Sports') {
-                    Work::factory()->create(['team_id' => $team->team_id]);
-                }
-            });
+                ->each(function ($team) use ($competition) {
+                    if ($competition->competition_type == 'Non-E-Sports') {
+                        Work::factory()->create(['team_id' => $team->team_id]);
+                    }
+                });
 
             foreach ($teams as $team) {
                 MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
