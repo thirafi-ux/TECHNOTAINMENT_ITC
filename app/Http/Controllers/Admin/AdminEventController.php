@@ -105,9 +105,11 @@ class AdminEventController extends Controller
      */
     public function update(UpdateEventRequest $request, Event $event)
     {
+        // dd($request);
         try {
             // nonactive all event
             $eventActive = Event::where('event_status', 'active')
+                ->whereKeyNot($event->getKey())
                 ->with(['competitions' => function($query) {
                     $query->where('competition_status', 'active');
                 }])->first();
@@ -120,9 +122,12 @@ class AdminEventController extends Controller
                     $eventActive->update(['event_status' => 'nonactive']);
                 }
             } elseif ($request->event_status == 'nonactive') {
+                $event->update(['event_status' => 'nonactive']);
                 // Nonactive all competiton belongs to event
-                foreach($eventActive->competitions as $competition) {
-                    $competition->update(['competition_status' => 'nonactive']);
+                if($eventActive) {
+                    foreach($eventActive->competitions as $competition) {
+                        $competition->update(['competition_status' => 'nonactive']);
+                    }
                 }
             }
 

@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
             "Mobile Legend",
             "E-Football Console",
             "UI/UX",
-            "Web Designer",
+            "Web Design",
         ];
 
         $competition_types = [
