@@ -26,6 +26,7 @@
             <thead class="bg-gray-50">
                 <tr>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">NO.</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ABSTRACT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">PROPOSAL</th>
@@ -44,6 +45,7 @@
                         @php
                             $no++;
                         @endphp
+                        <td class="px-6 py-4">{{ $work->team->competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $work->team->team_name }}</td>
                         <td class="px-6 py-4">
                             @if ($work->work_abstract)

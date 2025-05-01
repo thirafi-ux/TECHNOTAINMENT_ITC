@@ -41,9 +41,6 @@
                             </svg>
                         </div>
                     </div>
-                    @error('members.0.name')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
                 <div class="space-y-2">
                     <label class="block text-sm font-medium text-blue-primary">
@@ -70,9 +67,6 @@
                         <img src="/placeholder.svg" alt="ID Preview"
                             class="h-12 w-auto object-cover rounded-lg border border-blue-quinary">
                     </div>
-                    @error('members.0.identity')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
             </div>
         </div>
@@ -134,9 +128,6 @@
                                     </svg>
                                 </div>
                             </div>
-                            @error('members.' . $i . '.name')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
                         </div>
                         <div class="space-y-2">
                             <label class="block text-sm font-medium text-blue-primary">
@@ -169,9 +160,6 @@
                                 <img src="/placeholder.svg" alt="ID Preview"
                                     class="h-12 w-auto object-cover rounded-lg border border-blue-quinary">
                             </div>
-                            @error('members.' . $i . '.identity')
-                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
                         </div>
                     </div>
                 </div>

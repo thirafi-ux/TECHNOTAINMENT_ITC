@@ -35,13 +35,30 @@ class DatabaseSeeder extends Seeder
             "I5njJtbe5J",
         ];
 
+        $competition_names = [
+            "Mobile Legend",
+            "E-Football Console",
+            "UI/UX",
+            "Web Designer",  
+        ];
+
+        $competition_types = [
+            "E-Sports",
+            "E-Sports",
+            "Non-E-Sports",
+            "Non-E-Sports",
+        ];
+
         $competitions = [];
 
-        foreach($slugs as $slug) {
+        foreach($slugs as $key => $slug) {
             // Buat 20 competition untuk event ini
             $competitions[] = Competition::factory()->create([
                 'event_id' => $event->event_id,
                 'slug' => $slug,
+                'competition_name' => $competition_names[$key],
+                'competition_type' => $competition_types[$key],
+                'competition_status' => 'active',
             ]);
         }
 
