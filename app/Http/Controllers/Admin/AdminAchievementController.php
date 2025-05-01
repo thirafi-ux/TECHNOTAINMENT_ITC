@@ -26,7 +26,7 @@ class AdminAchievementController extends Controller
             ->with('achievements')
             ->paginate(10)
             ->onEachSide(1);
-
+        
         return view('admin.achievement.index', [
             'competitions' => CompetitionResource::collection($competitions)
         ]);

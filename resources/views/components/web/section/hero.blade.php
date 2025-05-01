@@ -1,6 +1,6 @@
 @props(['mediaPartners', 'event', 'sponsors'])
 
-<div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden pb-10">
+<div id="home" class="relative min-h-[calc(100vh-64px)] bg-gradient-to-br from-primary to-secondary overflow-hidden pb-10">
     <x-web.section.background />
     <div
         class="relative container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen text-center">
@@ -32,6 +32,5 @@
                 <p>{{ $event ? '1 Triliun' : Str::upper('No Event') }}</p>
             </div>
         </div>
-        <x-web.section.mediaPartner :mediaPartners="$mediaPartners" :sponsors="$sponsors" :event="$event" />
     </div>
 </div>

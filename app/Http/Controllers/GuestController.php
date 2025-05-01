@@ -89,7 +89,7 @@ class GuestController extends Controller
             abort('404');
         }
 
-        $competitionData = Competition::with([
+        $competition->load([
             'achievements',
             'timelines',
             'announcements',
