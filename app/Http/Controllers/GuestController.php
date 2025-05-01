@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\MemberTeam;
 use App\Models\Work;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class GuestController extends Controller
 {
@@ -215,6 +216,7 @@ class GuestController extends Controller
             $validated['competition_id'] = $competition->competition_id;
             unset($validated['members']);
 
+            // upload file seperti logo team dll
             if ($validated['team_logo']) {
                 $logo_path = $validated['team_logo']->store('team-logos', 'public');
                 $validated['team_logo'] = $logo_path;
@@ -239,6 +241,7 @@ class GuestController extends Controller
                 MemberTeam::create($member);
             }
 
+            // kalo ui/ux tambahkan work_abstract
             if (isset($work_path)) {
                 Work::create([
                     'team_id' => $team->team_id,
@@ -246,8 +249,10 @@ class GuestController extends Controller
                 ]);
             }
 
+            // kalo web designer tambahkan work dengan token
             if ($request['slug'] == 'I5njJtbe5J') { // Web Designer
                 Work::create([
+                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
             }
@@ -285,5 +290,46 @@ class GuestController extends Controller
                 'competition' => $competition,
             ]);
         }
+    }
+
+    public function workStore(Request $request)
+    {
+        $slug = $request['slug'];
+        $token = $request->query('token');
+        $work = Work::with('team')->where('token', $token)->first();
+
+        if (!$work) {
+            abort(404);
+        }
+
+        $baseRules = [];
+
+        if ($slug == '7lTI2n5EDK') {
+            $baseRules = [
+                'work' => 'required|file|mimes:pdf|max:5000',
+                'work_proposal' => 'required|file|mimes:pdf|max:5000',
+            ];
+        } else if ($slug == 'I5njJtbe5J') {
+            $baseRules = [
+                'work' => 'required|file|mimes:pdf|max:5000',
+                'work_link' => 'required|url',
+            ];
+        }
+
+        $validated = Validator::make($request->all(), $baseRules)->validate();
+
+        if ($request->hasFile('work')) {
+            $workPath = $request->file('work')->store('works', 'public');
+            $validated['work'] = $workPath;
+        }
+
+        if ($request->hasFile('work_proposal')) {
+            $workProposalPath = $request->file('work_proposal')->store('works', 'public');
+            $validated['work_proposal'] = $workProposalPath;
+        }
+
+        $work->update($validated);
+
+        return redirect('/competition/' . $slug)->with('success', 'Work berhasil disubmit!');
     }
 }

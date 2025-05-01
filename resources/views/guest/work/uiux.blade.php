@@ -2,7 +2,7 @@
     <!-- Loading Overlay -->
     <div id="loading-overlay"
         class="fixed inset-0 bg-blue-primary bg-opacity-80 z-50 flex items-center justify-center hidden">
-        <div class="text-center">
+        <div class="text-center flex flex-col items-center">
             <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-primary mb-4"></div>
             <p class="text-white text-lg font-medium">Sedang memproses...</p>
         </div>
@@ -103,9 +103,12 @@
                 </div>
 
                 <!-- Form -->
-                <form id="pdf-upload-form" action="/" method="POST" enctype="multipart/form-data"
-                    class="px-8 py-6 space-y-8">
+                <form id="pdf-upload-form" action="/" method="POST"
+                    enctype="multipart/form-data" class="px-8 py-6 space-y-8">
                     @csrf
+                    @method('PATCH')
+
+                    <input type="hidden" name="token" id="token" value="{{ request()->query('token') }}">
 
                     <!-- Team Information Section -->
                     <div class="space-y-6">
