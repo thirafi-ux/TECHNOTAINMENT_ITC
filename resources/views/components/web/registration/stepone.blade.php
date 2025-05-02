@@ -1,5 +1,9 @@
 @props(['competition'])
 
+@if(session('error'))
+    <p class="text-md text-red-500">{{ session('error') }} Mungkin E-Mail yang anda masukkan sudah terdaftar atau digunakan</p>
+@endif
+
 <div id="step-1" class="step-content active transition-all duration-500">
     <div class="space-y-8">
         <div class="flex items-center space-x-3">

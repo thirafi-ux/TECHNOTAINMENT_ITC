@@ -11,10 +11,10 @@
                     class="flex flex-col-reverse md:flex-row gap-8 p-10 justify-between items-center">
                     @csrf
                     <!-- Left Side: Mascot and Bubble -->
-                    <div class="relative flex justify-center items-center">
+                    <div class="relative mt-10 flex justify-center items-center">
                         <!-- Bubble -->
                         <div
-                            class="absolute -top-12 left-0 bg-white/20 text-white px-4 py-2 rounded-lg shadow-lg max-w-xs text-sm backdrop-blur-sm border border-white/30">
+                            class="absolute z-20 -top-12 left-0 bg-white/20 text-white px-4 py-2 rounded-lg shadow-lg max-w-xs text-sm backdrop-blur-sm border border-white/30">
                             ✨ Masukkan token-mu ya! Kita siap menyambutmu! ✨
                             <div
                                 class="absolute -bottom-2 left-6 w-4 h-4 bg-white/20 rotate-45 border-l border-b border-white/30">
@@ -22,7 +22,7 @@
                         </div>
                         <!-- Mascot -->
                         <img src="/images/pose3.png" alt="maskot"
-                            class="w-40 md:w-56 hover:scale-110 hover:-rotate-6 transition-all duration-300 z-10">
+                            class="w-40 md:w-56 mt-20 md:mt-0 hover:scale-110 hover:-rotate-6 transition-all duration-300 z-10">
                     </div>
 
                     <!-- Right Side: Login Form -->
@@ -30,7 +30,10 @@
                         <h2 class="text-4xl font-extrabold text-blue-tertiary">Login</h2>
                         <p class="text-md text-slate-300">Masukkan token Anda untuk melanjutkan</p>
                         <input type="text" name="team_token" id="token" placeholder="Contoh: XJ29-L0PQ-AB12"
-                            class="px-4 py-2 bg-white/10 text-blue-quinary font-mono rounded-lg shadow-inner border border-blue-quinary text-sm focus:outline-none">
+                            class="px-4 py-2 bg-white/10 text-blue-quinary font-mono rounded-lg shadow-inner border {{ session('error') ? 'border-red-500' : 'border-blue-quinary' }} text-sm focus:outline-none" required>
+                            @if(session('error'))
+                                <p class="text-md text-red-500">{{ session('error') }}</p>
+                            @endif
                         <button type="submit"
                             class="px-4 py-2 bg-blue-tertiary text-white rounded hover:bg-blue-secondary transition">
                             Login
