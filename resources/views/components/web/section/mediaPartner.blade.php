@@ -1,7 +1,7 @@
 @props(['mediaPartners', 'event', 'sponsors'])
-<div class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden pb-10">
+<div class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden py-12">
     <x-web.section.background />
-    <div class="w-full max-w-5xl mt-16 mx-auto relative">
+    <div class="w-full max-w-5xl my-16 mx-auto relative">
         @if($event)
         <!-- Sponsorship Section -->
         <div class="mb-16 relative">
@@ -50,7 +50,7 @@
                     {{ '<Media Partners />' }}
                 </span>
             </h3>
-            <div class="flex flex-wrap justify-center gap-x-4 gap-y-14 md:gap-y-20">
+            <div class="flex flex-wrap justify-center gap-x-4 gap-y-20 md:gap-y-20">
                 @forelse ($mediaPartners as $mediaPartner)
                     <div class="group" title="{{ $mediaPartner->media_partner_name }}">
                         <div class="w-[150px] h-[150px] relative [perspective:1000px]">

@@ -27,12 +27,14 @@
         <tbody class="divide-y divide-gray-100 border-t border-gray-100">
             <tr class="hover:bg-gray-50">
                 <td class="px-6 py-4">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 w-10 h-10">
-                            <img class="w-10 h-10 rounded-full" src="{{ Storage::url($team->team_logo) }}"
-                                alt="{{ $team->team_name }}">
+                    <a href="{{ Storage::url($team->team_logo) }}">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 w-10 h-10">
+                                <img class="w-10 h-10 object-cover rounded-full" src="{{ Storage::url($team->team_logo) }}"
+                                    alt="{{ $team->team_name }}">
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </td>
                 <td class="px-6 py-4">
                     {{ $team->team_name }}

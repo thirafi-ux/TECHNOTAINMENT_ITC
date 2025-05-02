@@ -23,6 +23,7 @@ class StoreRegistrationRequest extends FormRequest
     {
         return [
             'team_name' => 'required|string',
+            'team_token' => 'required|string',
             'team_logo' => 'required',
             'team_email' => 'required|string|email',
             'team_contact' => 'required|string',

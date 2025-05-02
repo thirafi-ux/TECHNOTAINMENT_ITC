@@ -234,6 +234,9 @@ class GuestController extends Controller
                 unset($validated['work_abstract']);
             }
 
+            // generate token uuid
+            $validated['team_token'] = Str::uuid();
+
             $team = Team::create($validated);
 
             foreach ($finalMembers as $member) {
@@ -257,7 +260,8 @@ class GuestController extends Controller
                 ]); // buat work kosong
             }
 
-            return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
+            return redirect()->route('success.registration')
+                ->with('token', $validated['team_token']);
         } catch (\Exception $e) {
             Log::error('Error storing registration: ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
@@ -331,5 +335,12 @@ class GuestController extends Controller
         $work->update($validated);
 
         return redirect('/competition/' . $slug)->with('success', 'Work berhasil disubmit!');
+    }
+
+    public function successRegistration()
+    {
+        return view('guest.successRegistration', [
+            'token' => session('token'),
+        ]);
     }
 }

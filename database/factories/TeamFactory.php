@@ -19,6 +19,7 @@ class TeamFactory extends Factory
     {
         return [
             'team_name' => fake()->name(),
+            'team_token' => fake()->uuid(),
             'team_logo' => fake()->imageUrl(),
             'team_email' => fake()->email(),
             'team_contact' => fake()->phoneNumber(),
