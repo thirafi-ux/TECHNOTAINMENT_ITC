@@ -17,6 +17,7 @@ class TeamResource extends JsonResource
         return [
             'team_id' => $this->team_id,
             'team_name' => $this->team_name,
+            'team_token' => $this->team_token,
             'team_logo' => $this->team_logo,
             'team_email' => $this->team_email,
             'team_contact' => $this->team_contact,

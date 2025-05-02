@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
             "Mobile Legend",
             "E-Football Console",
             "UI/UX",
-            "Web Designer",
+            "Web Design",
         ];
 
         $competition_types = [
@@ -63,7 +63,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // Buat 20 media partner untuk event ini
-        MediaPartner::factory(10)->create(['event_id' => $event->event_id]);
+        MediaPartner::factory(30)->create(['event_id' => $event->event_id]);
 
         // Buat 20 sponsor untuk event ini
         Sponsor::factory(5)->create(['event_id' => $event->event_id]);

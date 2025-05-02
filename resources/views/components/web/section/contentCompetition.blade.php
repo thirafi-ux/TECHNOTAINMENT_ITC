@@ -119,7 +119,7 @@
         @else
             <h1
                 class="text-2xl font-semibold bg-clip-text text-center text-transparent bg-gradient-to-r from-tertiary to-quaternary">
-                No Timelines</h1>
+                Tidak ada Timeline</h1>
         @endif
     </div>
 </div>
@@ -188,7 +188,7 @@
         @else
             <h1
                 class="text-2xl font-semibold bg-clip-text text-center text-transparent bg-gradient-to-r from-tertiary to-quaternary">
-                No Prizes</h1>
+                Tidak ada Hadiah</h1>
         @endif
     </div>
 </div>

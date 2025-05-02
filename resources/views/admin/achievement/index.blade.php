@@ -53,9 +53,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 1</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 2</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT 3</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACHIEVEMENT COUNT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
             </thead>
@@ -73,12 +71,7 @@
                                 src="{{ Storage::url($competition->competition_logo) }}" alt="logo">
                         </td>
                         <td class="px-6 py-4">{{ $competition->competition_name }}</td>
-                        <td class="px-6 py-4">
-                            Rp{{ number_format($competition->achievements[0]->achievement_price, 0, ',', '.') ?? '-' }}</td>
-                        <td class="px-6 py-4">
-                            Rp{{ number_format($competition->achievements[1]->achievement_price, 0, ',', '.') ?? '-' }}</td>
-                        <td class="px-6 py-4">
-                            Rp{{ number_format($competition->achievements[2]->achievement_price, 0, ',', '.') ?? '-' }}</td>
+                        <td class="px-6 py-4">{{ $competition->achievements ? count($competition->achievements) : 'No Achievement' }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
                                 <x-button.action icon="components.icons.info"
@@ -91,7 +84,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No achievement found</td>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No achievement found</td>
                     </tr>
                 @endforelse
             </tbody>

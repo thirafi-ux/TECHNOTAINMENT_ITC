@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('teams', function (Blueprint $table) {
             $table->id('team_id');
             $table->string('team_name');
+            $table->string('team_token')->unique();
             $table->string('team_logo')->nullable();
             $table->string('team_email')->unique();
             $table->string('team_contact');
