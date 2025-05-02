@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\TeamResource;
 use App\Http\Resources\WorkResource;
 use App\Models\Team;
 use App\Models\Event;
@@ -342,6 +343,38 @@ class GuestController extends Controller
     {
         return view('guest.successRegistration', [
             'token' => session('token'),
+            // 'token' => Str::uuid(),
+        ]);
+    }
+
+    public function login()
+    {
+        return view('guest.login');
+    }
+
+    public function loginStore(Request $request)
+    {
+        $validated = Validator::make($request->all(), [
+            'team_token' => 'required|string',
+        ])->validate();
+
+        $team = Team::with(['members', 'competition', 'works'])->where('team_token', $validated['team_token'])->first();
+
+        if ($team) {
+            return redirect('/team/dashboard')->with('team', new TeamResource($team));
+        }
+
+        return back()->with('error', 'Token tidak valid');
+    }
+
+    public function dashboard()
+    {
+        if (!session('team')) {
+            abort(404);
+        }
+
+        return view('guest.dashboard', [
+            'team' => session('team'),
         ]);
     }
 }

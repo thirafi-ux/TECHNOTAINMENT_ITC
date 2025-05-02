@@ -46,4 +46,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/work/{competition:slug}', [GuestController::class, 'work']);
     Route::get('/success-registration', [GuestController::class, 'successRegistration'])->name('success.registration');
     Route::patch('/work/{slug}', [GuestController::class, 'workStore'])->name('work.store');
+    Route::get('/login', [GuestController::class, 'login'])->name('team.login');
+    Route::post('/login', [GuestController::class, 'loginStore'])->name('team.login.store');
+    Route::get('/team/dashboard', [GuestController::class, 'dashboard'])->name('team.dashboard');
 });
