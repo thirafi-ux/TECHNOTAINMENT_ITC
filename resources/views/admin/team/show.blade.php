@@ -25,7 +25,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM EMAIL</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEACM CONTACT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE INVOICE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INVOICE</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 border-t border-gray-100">

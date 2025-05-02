@@ -204,8 +204,6 @@ class GuestController extends Controller
 
                 if ($member['identity']) {
                     $identityPath = Storage::disk('local')->put($request->team_name . '/team-identities', $member['identity']);
-
-                    $identityPath = $member['identity']->store('team-identities', 'public');
                     $member['identity'] = $identityPath;
                 }
 
