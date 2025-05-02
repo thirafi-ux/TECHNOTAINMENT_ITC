@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\TeamResource;
 use App\Http\Resources\WorkResource;
 use App\Models\Team;
 use App\Models\Event;
@@ -17,6 +18,7 @@ use App\Models\MemberTeam;
 use App\Models\Work;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class GuestController extends Controller
 {
@@ -243,10 +245,10 @@ class GuestController extends Controller
                 $member['team_id'] = $team->team_id;
                 MemberTeam::create($member);
             }
-
             // kalo ui/ux tambahkan work_abstract
             if (isset($work_path)) {
                 Work::create([
+                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                     'work_abstract' => $work_path,
                 ]);
@@ -258,7 +260,7 @@ class GuestController extends Controller
                     'token' => Str::random(10),
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
-            }
+            };
 
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
@@ -341,6 +343,38 @@ class GuestController extends Controller
     {
         return view('guest.successRegistration', [
             'token' => session('token'),
+            // 'token' => Str::uuid(),
+        ]);
+    }
+
+    public function login()
+    {
+        return view('guest.login');
+    }
+
+    public function loginStore(Request $request)
+    {
+        $validated = Validator::make($request->all(), [
+            'team_token' => 'required|string',
+        ])->validate();
+
+        $team = Team::with(['members', 'competition', 'works'])->where('team_token', $validated['team_token'])->first();
+
+        if ($team) {
+            return redirect('/team/dashboard')->with('team', new TeamResource($team));
+        }
+
+        return back()->with('error', 'Token tidak valid');
+    }
+
+    public function dashboard()
+    {
+        if (!session('team')) {
+            abort(404);
+        }
+
+        return view('guest.dashboard', [
+            'team' => session('team'),
         ]);
     }
 }
