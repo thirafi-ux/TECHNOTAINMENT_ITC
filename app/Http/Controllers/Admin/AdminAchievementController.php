@@ -9,7 +9,6 @@ use App\Http\Requests\Admin\Achievement\UpdateAchievementRequest;
 use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminAchievementController extends Controller

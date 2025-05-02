@@ -17,6 +17,7 @@ use App\Models\MemberTeam;
 use App\Models\Work;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class GuestController extends Controller
 {
@@ -240,10 +241,10 @@ class GuestController extends Controller
                 $member['team_id'] = $team->team_id;
                 MemberTeam::create($member);
             }
-
             // kalo ui/ux tambahkan work_abstract
             if (isset($work_path)) {
                 Work::create([
+                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                     'work_abstract' => $work_path,
                 ]);
@@ -255,7 +256,7 @@ class GuestController extends Controller
                     'token' => Str::random(10),
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
-            }
+            };
 
             return redirect('/competition/' . $validated['slug'])->with('success', 'Registrasi berhasil!');
         } catch (\Exception $e) {
