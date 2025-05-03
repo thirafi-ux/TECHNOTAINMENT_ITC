@@ -99,6 +99,49 @@
                 </div>
             </div>
 
+            {{-- UI/UX --}}
+            @if($team->competition->slug == '7lTI2n5EDK')
+                <div class="mt-10">
+                    <div class="space-y-2 group">
+                        <label for="team_email"
+                            class="block text-sm font-medium text-white transition-colors">
+                            Karya {{ "(Link)" }} <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input
+                                class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:border-transparent bg-white"
+                                id="work" name="work" type="text"
+                                value="{{ old('work') }}" />
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-10">
+                    <form action="">
+                        <div class="space-y-2">
+                            <label for="work_abstract" class="block text-sm font-medium text-white">
+                                Proposal<span class="text-red-500">*</span>
+                            </label>
+                            <div class="flex items-center">
+                                <label
+                                    class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('work_abstract') ? 'border-red-500' : 'border-blue-quinary' }} bg-white cursor-pointer transition-all group">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-purple-primary transition-colors"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    <span class="text-blue-tertiary group-hover:text-blue-primary transition-colors">Upload
+                                        Proposal</span>
+                                    <input id="work_proposal" name="work_proposal" type="file" accept="image/*" class="hidden" />
+                                </label>
+                                <span id="work_proposal_text" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            @endif
+
             <!-- Action Buttons -->
             <div class="mt-10 flex justify-end gap-4">
                 <button onclick="window.print()"
@@ -115,6 +158,23 @@
             const copiedText = document.getElementById('successCopyToken');
             copiedText.classList.remove('hidden');
             setTimeout(() => copiedText.classList.add('hidden'), 2000);
+        });
+
+        document.getElementById('abstract_file').addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                document.getElementById('team_logo_name').textContent = file.name;
+
+                // Preview image
+                const preview = document.getElementById('logo-preview');
+                preview.classList.remove('hidden');
+                const img = preview.querySelector('img');
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
         });
     </script>
 </x-layout>
