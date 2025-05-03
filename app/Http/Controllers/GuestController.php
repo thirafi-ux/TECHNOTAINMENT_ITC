@@ -147,7 +147,7 @@ class GuestController extends Controller
             // Validasi dasar yang selalu diperlukan
             $baseRules = [
                 'team_name' => 'required|string',
-                'team_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'team_email' => 'required|string|email',
                 'team_contact' => 'required|string',
                 'team_instance' => 'in:YES,NO',
@@ -203,7 +203,7 @@ class GuestController extends Controller
                 }
 
                 if ($member['identity']) {
-                    $identityPath = Storage::disk('local')->put($request->team_name . '/team-identities', $member['identity']);
+                    $identityPath = $request->file('members.' . $index . '.identity')->store('team-identities', 'public');
                     $member['identity'] = $identityPath;
                 }
 
@@ -226,7 +226,7 @@ class GuestController extends Controller
             }
 
             if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
-                $invoice_path = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
+                $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
                 $validated['team_invoice'] = $invoice_path;
             }
 
@@ -262,7 +262,7 @@ class GuestController extends Controller
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
             };
-            
+
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
         } catch (\Exception $e) {
