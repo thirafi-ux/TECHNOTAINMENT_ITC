@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Work;
+use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\WorkResource;
@@ -19,17 +20,25 @@ class AdminWorkController extends Controller
     {
         $query = Work::query();
 
+        $competitions = Competition::select('*')
+            ->distinct()
+            ->where('competition_type', 'Non-E-Sports')
+            ->get();
+
         $works = $query
             ->with(['team.competition'])
             ->whereHas('team.competition', function($query) {
                 $query->where('competition_type', 'Non-E-Sports');
             })
-            ->filter(request(['search', 'status']))
+            ->filter(request(['search', 'status', 'competition_slug']))
             ->paginate(10)
             ->onEachSide(1);
 
         return view('admin.work.index',
-            ['works' => WorkResource::collection($works)]
+            [
+                'works' => WorkResource::collection($works),
+                'competitions' => $competitions
+            ]
         );
     }
 
@@ -54,6 +63,7 @@ class AdminWorkController extends Controller
      */
     public function show(Work $work)
     {
+        $work->with('team');
         return view('admin.work.show', [
             'work' => new WorkResource($work)
         ]);
@@ -72,26 +82,7 @@ class AdminWorkController extends Controller
      */
     public function update(UpdateWorkRequest $request, Work $work)
     {
-        try {
-            // Update the work
-            $work->update($request->validated());
-
-            // Sweet alert
-            Alert::success('Success', 'Work updated successfully.');
-
-            // Redirect with success message
-            return redirect()->route('works.index', ['status' => 'active']);
-        } catch (\Exception $e) {
-            // Log the error
-            Log::error('Error updating work: ' . $e->getMessage());
-
-            // Sweet alert
-            Alert::error('Error', 'Failed to update work. Please try again.' . $e->getMessage());
-
-            // Redirect with error message
-            return redirect()->route('works.index', ['status' => 'active'])
-                ->with('error', 'Failed to update work. Please try again.' . $e->getMessage());
-        }
+        //
     }
 
     /**

@@ -18,7 +18,6 @@ class Work extends Model
     protected $primaryKey = 'work_id';
 
     protected $fillable = [
-        'token',
         'work_title',
         'work',
         'work_abstract',
@@ -48,6 +47,12 @@ class Work extends Model
                 $query->whereHas('team.competition', fn($query) => $query
                     ->where('competition_status', $status)
                     ->where('competition_type', 'Non-E-sports'))
+            );
+        $query
+            ->when(
+                $filters['competition_slug'] ?? false,
+                fn($query, $slug) =>
+                $query->whereHas('team.competition', fn($query) => $query->where('slug', $slug))
             );
     }
 }

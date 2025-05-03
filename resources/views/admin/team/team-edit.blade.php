@@ -1,3 +1,5 @@
+{{-- {{ dd($team) }} --}}
+
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold mb-4">Edit Team</h1>
@@ -17,7 +19,8 @@
             <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
 
             <!-- Team Logo -->
-            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit" accept="image/*">
+            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit"
+                accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($team->team_logo)
                     <div class="mt-2 mb-3">
@@ -48,7 +51,8 @@
 
             <!-- Team Instance Name -->
             <div id="team_instance_name_wrapper" class="{{ $team->team_instance == 'NO' ? 'hidden' : '' }}">
-                <x-form.input label="Team Instance Name" id="team_instance_name" name="team_instance_name" :default="$team->team_instance_name" required />
+                <x-form.input label="Team Instance Name" id="team_instance_name" name="team_instance_name"
+                    :default="$team->team_instance_name" />
             </div>
 
             <!-- Team Competition -->
@@ -61,10 +65,33 @@
                 @endforeach
             </x-form.select>
 
+            {{-- Team invo status --}}
+            <x-form.select label="Team Instance Status" id="team_instance_status" name="team_instance_status" required>
+                <option value="decline"
+                    {{ old('team_instance_status', $team->team_invoice_status) == 'decline' ? 'selected' : '' }}>
+                    Decline
+                </option>
+                <option value="pending"
+                    {{ old('team_instance_status', $team->team_invoice_status) == 'pending' ? 'selected' : '' }}>
+                    Pending
+                </option>
+                <option value="accept"
+                    {{ old('team_instance_status', $team->team_invoice_status) == 'accept' ? 'selected' : '' }}>
+                    Accept
+                </option>
+            </x-form.select>
+
             <!-- Submit Button -->
-            <x-form.submit redirect="{{ route('teams.index') }}">
-                Update team
-            </x-form.submit>
+            <div class="flex justify-end">
+                <a href="{{ route('teams.index', ['competition_status' => 'active']) }}"
+                    class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Save Team
+                </button>
+            </div>
         </form>
     </div>
 
@@ -92,9 +119,9 @@
 
         document.getElementById('team_instance').addEventListener('change', function() {
             teamInstanceName = document.getElementById('team_instance_name_wrapper');
-            if(this.value == 'YES') {
+            if (this.value == 'YES') {
                 teamInstanceName.classList.remove('hidden');
-            } else if(this.value == 'NO') {
+            } else if (this.value == 'NO') {
                 teamInstanceName.classList.add('hidden');
             }
         });

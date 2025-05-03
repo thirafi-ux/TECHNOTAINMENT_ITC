@@ -9,7 +9,6 @@ use App\Http\Requests\Admin\Achievement\UpdateAchievementRequest;
 use App\Http\Resources\CompetitionResource;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminAchievementController extends Controller
@@ -26,7 +25,7 @@ class AdminAchievementController extends Controller
             ->with('achievements')
             ->paginate(10)
             ->onEachSide(1);
-
+        
         return view('admin.achievement.index', [
             'competitions' => CompetitionResource::collection($competitions)
         ]);

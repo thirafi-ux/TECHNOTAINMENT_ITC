@@ -17,6 +17,7 @@ class Team extends Model
 
     protected $fillable = [
         'team_name',
+        'team_token',
         'team_logo',
         'team_email',
         'team_contact',

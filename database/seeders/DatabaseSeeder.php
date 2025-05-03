@@ -35,18 +35,35 @@ class DatabaseSeeder extends Seeder
             "I5njJtbe5J",
         ];
 
+        $competition_names = [
+            "Mobile Legend",
+            "E-Football Console",
+            "UI/UX",
+            "Web Design",
+        ];
+
+        $competition_types = [
+            "E-Sports",
+            "E-Sports",
+            "Non-E-Sports",
+            "Non-E-Sports",
+        ];
+
         $competitions = [];
 
-        foreach($slugs as $slug) {
+        foreach ($slugs as $key => $slug) {
             // Buat 20 competition untuk event ini
             $competitions[] = Competition::factory()->create([
                 'event_id' => $event->event_id,
                 'slug' => $slug,
+                'competition_name' => $competition_names[$key],
+                'competition_type' => $competition_types[$key],
+                'competition_status' => 'active',
             ]);
         }
 
         // Buat 20 media partner untuk event ini
-        MediaPartner::factory(10)->create(['event_id' => $event->event_id]);
+        MediaPartner::factory(30)->create(['event_id' => $event->event_id]);
 
         // Buat 20 sponsor untuk event ini
         Sponsor::factory(5)->create(['event_id' => $event->event_id]);
@@ -54,7 +71,12 @@ class DatabaseSeeder extends Seeder
         // Looping setiap competition untuk menambahkan achievement & timeline
         foreach ($competitions as $competition) {
             // Buat 3 achievement untuk setiap competition
-            Achievement::factory(3)->create(['competition_id' => $competition->competition_id]);
+            for ($i = 0; $i < 3; $i++) {
+                Achievement::factory()->create([
+                    'competition_id' => $competition->competition_id,
+                    'achievement_name' => 'Juara ' . ($i + 1)
+                ]);
+            }
 
             // Buat 3 timeline untuk setiap competition
             Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
@@ -64,11 +86,11 @@ class DatabaseSeeder extends Seeder
 
             $teams = Team::factory(3)
                 ->create(['competition_id' => $competition->competition_id])
-                ->each(function($team) use ($competition) {
-                if($competition->competition_type == 'Non-E-Sports') {
-                    Work::factory()->create(['team_id' => $team->team_id]);
-                }
-            });
+                ->each(function ($team) use ($competition) {
+                    if ($competition->competition_type == 'Non-E-Sports') {
+                        Work::factory()->create(['team_id' => $team->team_id]);
+                    }
+                });
 
             foreach ($teams as $team) {
                 MemberTeam::factory(3)->create(['team_id' => $team->team_id]);

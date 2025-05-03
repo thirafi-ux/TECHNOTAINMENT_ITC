@@ -16,8 +16,10 @@ return new class extends Migration
             $table->string('token')->unique()->nullable();
             $table->string('work_title')->nullable();
             $table->string('work')->nullable();
+            $table->string('work_link')->nullable();
             $table->string('work_abstract')->nullable();
             $table->string('work_proposal')->nullable();
+            $table->enum('work_finalis', ['YES', 'NO', 'NONE'])->default('NONE');
             $table->foreignId('team_id')
                 ->constrained('teams', 'team_id');
             $table->timestamps();

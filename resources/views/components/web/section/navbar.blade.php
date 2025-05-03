@@ -47,15 +47,14 @@
             </div>
             <div class="hidden md:flex items-center">
                 @if ($event)
-                    <a href="#competition" data-section="competition"
+                    <a href="{{ route('team.login') }}" id="toLogin"
                         class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
                         <span
                             class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
                         <span
                             class="absolute bottom-0 left-0 h-full w-0 bg-gradient-to-r from-quinary to-quinary/80 transition-all duration-300 group-hover:w-full"></span>
                         <span
-                            class="relative text-secondary group-hover:text-secondary transition-all duration-300">Daftar
-                            Sekarang</span>
+                            class="relative text-secondary group-hover:text-secondary transition-all duration-300">Login</span>
                     </a>
                 @endif
             </div>
@@ -92,6 +91,11 @@
         const hamburgerButton = document.getElementById('hamburger-button');
         const mobileMenu = document.getElementById('mobile-menu');
         const hamburgerLines = document.querySelectorAll('.hamburger-line');
+
+        const toLogin = document.getElementById('toLogin');
+        toLogin.addEventListener('click', () => {
+            document.location.href = "{{ route('team.login') }}";
+        })
 
         hamburgerButton.addEventListener('click', () => {
             if (mobileMenu.classList.contains('hidden')) {

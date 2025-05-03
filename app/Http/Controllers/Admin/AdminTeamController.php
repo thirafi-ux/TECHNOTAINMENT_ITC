@@ -104,7 +104,7 @@ class AdminTeamController extends Controller
             Alert::success('Success', 'Team updated successfully.');
 
             // Redirect with success message
-            return redirect()->route('teams.index')
+            return redirect()->route('teams.index', ['competition_status' => 'active'])
                 ->with('success', 'Team updated successfully.');
         } catch (\Exception $e) {
             // Log the error
@@ -137,7 +137,7 @@ class AdminTeamController extends Controller
             Alert::success('Success', 'Team deleted successfully.');
 
             // Redirect with success message
-            return redirect()->route('teams.index')
+            return redirect()->route('teams.index', ['competition_status' => 'active'])
                 ->with('success', 'Team deleted successfully.');
         } catch (\Exception $e) {
             // Log the error

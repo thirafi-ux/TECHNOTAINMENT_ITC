@@ -62,7 +62,7 @@
             <div class="text-center p-8">
                 <h1
                     class="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-tertiary to-quaternary animate-pulse">
-                    No Announcements Yet
+                    Tidak ada pengumuman
                 </h1>
             </div>
         @endif
