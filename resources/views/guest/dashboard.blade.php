@@ -38,7 +38,7 @@
                                 class="ml-2 px-2 py-1 bg-blue-primary hover:bg-blue-quinary text-white text-xs rounded transition">
                                 Salin
                             </button>
-                            <p id="successCopyToken" class="hidden text-green-500">Token berhasil disalin!</p>
+                        <p id="successCopyToken" class="hidden text-green-500">Token berhasil disalin!</p>
                         </p>
                     </div>
                 </div>
@@ -163,10 +163,10 @@
 
                             <!-- Work File Upload -->
                             <div
-                                class="p-6 bg-gradient-to-r from-blue-quinary/30 to-blue-quinary/10 rounded-xl space-y-4 shadow-sm">
+                                class="p-6 bg-white border border-blue-quinary rounded-xl space-y-4 shadow-sm hover:shadow-md transition-shadow">
                                 <div class="flex items-center">
-                                    <div class="bg-purple-primary/10 rounded-full p-2 mr-3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-primary"
+                                    <div class="bg-blue-tertiary/10 rounded-full p-2 mr-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-tertiary"
                                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -206,9 +206,11 @@
                                                             d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                                                     </svg>
                                                     <div class="text-left">
-                                                        <p class="font-medium text-blue-primary" id="work-file-name">
-                                                            document.pdf</p>
-                                                        <p class="text-sm text-blue-tertiary" id="work-file-size">0 KB
+                                                        <p class="font-medium text-blue-primary"
+                                                            id="work-file-name">
+                                                            work.pdf</p>
+                                                        <p class="text-sm text-blue-tertiary" id="work-file-size">
+                                                            0 KB
                                                         </p>
                                                     </div>
                                                 </div>
@@ -224,7 +226,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="text-sm text-blue-tertiary">
                                         <p>File work harus berisi:</p>
                                         <ul class="list-disc pl-5 mt-1 space-y-1">
