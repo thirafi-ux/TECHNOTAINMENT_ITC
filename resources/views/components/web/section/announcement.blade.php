@@ -50,6 +50,9 @@
                                     class="text-xl font-bold text-quaternary group-hover:text-quinary transition-colors duration-300">
                                     {{ $anc->announcement_title }}
                                 </h3>
+                                <p class="text-quinary/80 text-sm">
+                                    {{ Str::limit($anc->announcement_description) }}
+                                </p>
                             </div>
                         </div>
                     </div>

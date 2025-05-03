@@ -1,5 +1,4 @@
 @props(['mediaPartners', 'event', 'sponsors'])
-
 <div id="home" class="relative min-h-screen bg-gradient-to-br from-primary to-secondary overflow-hidden pb-10">
     <x-web.section.background />
     <div
@@ -28,8 +27,8 @@
             </div>
             <div class="bg-secondary/30 backdrop-blur-lg rounded-xl p-6 text-quinary flex flex-col items-center">
                 <x-icons.trophy width="32" height="32" />
-                <h3 class="font-bold mb-2">Total Prize</h3>
-                <p>{{ $event ? '1 Triliun' : Str::upper('No Event') }}</p>
+                <h3 class="font-bold mb-2">Prizes</h3>
+                <p>{{ $event ? 'Exciting Rewards for Top Winners' : Str::upper('No Event') }}</p>
             </div>
         </div>
         <x-web.section.mediaPartner :mediaPartners="$mediaPartners" :sponsors="$sponsors" :event="$event" />
