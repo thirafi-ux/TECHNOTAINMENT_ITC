@@ -96,7 +96,7 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-medium text-blue-primary">
-                            @if ($competition->slug == 'Ia1Dh6sZdQ' && $i == 5)
+                            @if ($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2)
                                 Anggota Cadangan (Opsional)
                             @else
                                 Anggota {{ $i }} <span class="text-red-500">*</span>
@@ -108,7 +108,7 @@
                             <label
                                 class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
                                 Nama Lengkap
-                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5))
+                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2))
                                     <span class="text-red-500">*</span>
                                 @endif
                             </label>
@@ -132,7 +132,7 @@
                         <div class="space-y-2">
                             <label class="block text-sm font-medium text-blue-primary">
                                 KTP/Kartu Pelajar
-                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5))
+                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2))
                                     <span class="text-red-500">*</span>
                                 @endif
                             </label>
