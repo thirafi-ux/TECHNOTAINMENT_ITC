@@ -341,10 +341,9 @@
             // Validasi anggota lain (kecuali cadangan untuk Mobile Legends)
             for (let i = 1; i <= memberCount; i++) {
                 const isOptional = (slug === 'Ia1Dh6sZdQ' && i === 5);
+                const memberName = document.querySelector(`input[name="members[${i}][name]"]`);
+                const memberIdentity = document.querySelector(`input[name="members[${i}][identity]"]`);
                 if (!isOptional) {
-                    const memberName = document.querySelector(`input[name="members[${i}][name]"]`);
-                    const memberIdentity = document.querySelector(`input[name="members[${i}][identity]"]`);
-
                     if (!memberName.value.trim()) {
                         hasErrors = true;
                         const li = document.createElement('li');
@@ -362,6 +361,25 @@
                         errorList.appendChild(li);
                         memberIdentity.parentElement.classList.add('border-red-500');
                     } else {
+                        memberIdentity.parentElement.classList.remove('border-red-500');
+                    }
+                } else {
+                    // Jika optional dan nama terisi, maka identity juga wajib
+                    if (memberName.value.trim()) {
+                        memberName.classList.remove('border-red-500');
+
+                        if (!memberIdentity.files || memberIdentity.files.length === 0) {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `KTP/Kartu Pelajar Anggota ${i} harus diisi karena nama telah diisi`;
+                            errorList.appendChild(li);
+                            memberIdentity.parentElement.classList.add('border-red-500');
+                        } else {
+                            memberIdentity.parentElement.classList.remove('border-red-500');
+                        }
+                    } else {
+                        // Jika tidak diisi, hapus error styling (jaga-jaga)
+                        memberName.classList.remove('border-red-500');
                         memberIdentity.parentElement.classList.remove('border-red-500');
                     }
                 }
