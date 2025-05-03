@@ -156,6 +156,10 @@ class GuestController extends Controller
                 'team_invoice' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ];
 
+            if ($slug == 'dZ4AnskCXj') {
+                unset($baseRules['team_logo']);
+            }
+
             // Konfigurasi aturan member berdasarkan slug
             $slugMemberRules = [
                 'Ia1Dh6sZdQ' => 6, // Mobile Legends
@@ -220,7 +224,7 @@ class GuestController extends Controller
             unset($validated['members']);
 
             // upload file seperti logo team dll
-            if ($validated['team_logo']) {
+            if (!empty($validated['team_logo'])) {
                 $logo_path = $validated['team_logo']->store('team-logos', 'public');
                 $validated['team_logo'] = $logo_path;
             }
@@ -249,7 +253,6 @@ class GuestController extends Controller
             // kalo ui/ux tambahkan work_abstract
             if (isset($work_path)) {
                 Work::create([
-                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                     'work_abstract' => $work_path,
                 ]);
@@ -258,7 +261,6 @@ class GuestController extends Controller
             // kalo web designer tambahkan work dengan token
             if ($request['slug'] == 'I5njJtbe5J') { // Web Designer
                 Work::create([
-                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
             };

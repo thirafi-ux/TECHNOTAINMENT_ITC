@@ -19,8 +19,10 @@
                 <!-- Team Card -->
                 <div class="bg-blue-secondary/30 rounded-xl p-6 shadow-lg space-y-4 relative">
                     <div class="flex items-center gap-4">
-                        <img src="{{ asset('storage/' . $team->team_logo) }}" alt="Team Logo"
-                            class="w-20 h-20 rounded-full object-cover border-4 border-white/20 shadow-md">
+                        @if ($team->team_logo != null)
+                            <img src="{{ asset('storage/' . $team->team_logo) }}" alt="Team Logo"
+                                class="w-20 h-20 rounded-full object-cover border-4 border-white/20 shadow-md">
+                        @endif
                         <div>
                             <h2 class="text-xl font-semibold">{{ $team->team_name }}</h2>
                             <p class="text-sm text-blue-quaternary">{{ $team->team_email }}</p>
@@ -206,8 +208,7 @@
                                                             d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                                                     </svg>
                                                     <div class="text-left">
-                                                        <p class="font-medium text-blue-primary"
-                                                            id="work-file-name">
+                                                        <p class="font-medium text-blue-primary" id="work-file-name">
                                                             work.pdf</p>
                                                         <p class="text-sm text-blue-tertiary" id="work-file-size">
                                                             0 KB
@@ -322,11 +323,78 @@
 
                     <form action="/" method="POST" enctype="multipart/form-data" class="space-y-4">
                         @csrf
-                        <div>
-                            <label for="work" class="block text-sm font-medium text-blue-quaternary mb-1">Upload
-                                Karya</label>
-                            <input type="file" name="work" id="work"
-                                class="w-full p-2 rounded bg-white/20 text-white">
+                        <div
+                            class="p-6 bg-white border border-blue-quinary rounded-xl space-y-4 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center">
+                                <div class="bg-blue-tertiary/10 rounded-full p-2 mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-tertiary"
+                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-lg font-medium text-blue-primary">File Karya <span
+                                        class="text-red-500">*</span></h3>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="border-2 border-dashed border-blue-quinary rounded-lg p-6 text-center"
+                                    id="work-dropzone">
+                                    <input type="file" name="work_file" id="work_file" accept="application/pdf"
+                                        class="hidden" />
+                                    <div class="space-y-2" id="work-upload-prompt">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="mx-auto h-12 w-12 text-blue-tertiary" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                        <p class="text-blue-tertiary">Drag & drop file PDF di sini atau <span
+                                                class="text-purple-primary font-medium cursor-pointer">browse</span>
+                                        </p>
+                                        <p class="text-sm text-blue-tertiary/70">Maksimal 10MB</p>
+                                    </div>
+
+                                    <div id="work-file-preview" class="hidden">
+                                        <div
+                                            class="flex items-center justify-between bg-blue-quinary/20 p-3 rounded-lg">
+                                            <div class="flex items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="h-8 w-8 text-red-500 mr-3" fill="none"
+                                                    viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                                </svg>
+                                                <div class="text-left">
+                                                    <p class="font-medium text-blue-primary" id="work-file-name">
+                                                        work.pdf</p>
+                                                    <p class="text-sm text-blue-tertiary" id="work-file-size">
+                                                        0 KB
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <button type="button" id="work-file-remove"
+                                                class="text-red-500 hover:text-red-700 transition-colors">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+                                                    viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd"
+                                                        d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                                                        clip-rule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-blue-tertiary">
+                                    <p>File work harus berisi:</p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li>Dokumentasi proses pengerjaan</li>
+                                        <li>Screenshot hasil akhir</li>
+                                        <li>Penjelasan singkat tentang karya</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                         <div>
                             <label for="link_demo" class="block text-sm font-medium text-blue-quaternary mb-1">Link

@@ -56,24 +56,6 @@
             instanceNameContainer.classList.add('hidden');
         });
 
-        // Menampilkan nama file yang dipilih dan preview untuk logo
-        document.getElementById('team_logo').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                document.getElementById('team_logo_name').textContent = file.name;
-
-                // Preview image
-                const preview = document.getElementById('logo-preview');
-                preview.classList.remove('hidden');
-                const img = preview.querySelector('img');
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    img.src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
         // Menampilkan nama file yang dipilih dan preview untuk invoice
         document.getElementById('team_invoice').addEventListener('change', function() {
             const file = this.files[0];
