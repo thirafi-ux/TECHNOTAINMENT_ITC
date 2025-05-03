@@ -44,13 +44,17 @@ class GuestController extends Controller
                 ->with(['achievements'])
                 ->get();
             $announcement = Announcement::whereHas(
-                'competition.event',
+                'competition',
                 function ($query) {
-                    $query->where('event_status', 'active');
+                    $query->where('competition_status', 'active')
+                        ->whereHas('event', function ($q) {
+                            $q->where('event_status', 'active');
+                        });
                 }
-            )->with('competition')
+            )->with(['competition' => function ($query) {
+                $query->where('competition_status', 'active');
+            }])
                 ->orderBy('created_at', 'desc')
-                ->limit(3)
                 ->get();
             $data = [
                 'event' => $event,
