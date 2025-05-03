@@ -4,9 +4,12 @@
         <div>
             <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
         </div>
-        <div>
-            Team Token : {{ $team->team_token }}
+        <div class="mt-2">
+            <p class="text-md/8">
+                Team Token : <span class="text-indigo-800" id="token">{{ $team->team_token }}</span> <span id="copyButton" class="border border-indigo-800 text-indigo-800 ml-2 cursor-pointer p-1 rounded-lg hover:bg-indigo-200">Salin</span>
+            </p>
         </div>
+        <p id="copiedText" class="text-green-400 text-sm mt-2 hidden">Token berhasil disalin!</p>
         <div class="flex items-center justify-between my-5">
             <a href="{{ route('teams.index', ['competition_status' => 'active']) }}"
                 class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
@@ -25,6 +28,7 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM EMAIL</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEACM CONTACT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INVOICE</th>
                 </tr>
             </thead>
@@ -53,16 +57,11 @@
                         {{ $team->team_instance }}
                     </td>
                     <td class="px-6 py-4">
+                        <span class="text-gray-400">{{ $team->team_instance_name ? $team->team_instance_name : '-' }}</span>
+                    </td>
+                    <td class="px-6 py-4">
                         @if ($team->team_invoice)
-                            <a href="{{ Storage::url($team->team_invoice) }}" target="_blank"
-                                class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                </svg>
-                                View Invoice
-                            </a>
+                            <span class="text-gray-400">Yes</span>
                         @else
                             <span class="text-gray-400">No invoice</span>
                         @endif
@@ -95,15 +94,7 @@
                         <td class="px-6 py-4">{{ $member->member_team_name }}</td>
                         <td class="px-6 py-4">
                             @if ($member->member_team_identity)
-                                <a href="{{ Storage::url($member->member_team_identity) }}" target="_blank"
-                                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
-                                    View Document
-                                </a>
+                                <span class="text-gray-400">Yes</span>
                             @else
                                 <span class="text-gray-400">No document</span>
                             @endif
@@ -261,6 +252,18 @@
             if (event.target === editModal) {
                 closeEditModal();
             }
+        }
+
+        // copy button
+        const copyButton = document.getElementById('copyButton');
+        copyButton.addEventListener('click', copyToken);
+        function copyToken() {
+            const tokenText = document.getElementById('token').innerText;
+            navigator.clipboard.writeText(tokenText).then(() => {
+                const copiedText = document.getElementById('copiedText');
+                copiedText.classList.remove('hidden');
+                setTimeout(() => copiedText.classList.add('hidden'), 2000);
+            });
         }
     </script>
 </x-admin.layout>
