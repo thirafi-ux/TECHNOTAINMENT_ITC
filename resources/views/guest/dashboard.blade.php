@@ -100,62 +100,6 @@
 
                         <input type="hidden" name="token" id="token" value="{{ request()->query('token') }}">
 
-                        <!-- Team Information Section -->
-                        <div class="space-y-6">
-                            <div class="flex items-center space-x-3">
-                                <div class="h-10 w-1 bg-purple-primary rounded-full"></div>
-                                <h2 class="text-2xl font-semibold text-blue-primary">Informasi Tim</h2>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="space-y-2 group">
-                                    <label for="team_name"
-                                        class="block text-sm font-medium text-blue-primary group-focus-within:text-purple-primary transition-colors">
-                                        Nama Team <span class="text-red-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <input
-                                            class="w-full px-4 py-3 rounded-lg border {{ $errors->has('team_name') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-purple-primary focus:border-transparent transition-all bg-white"
-                                            id="team_name" name="team_name" type="text"
-                                            placeholder="Masukkan nama tim" value="{{ $team->team_name }}" />
-                                        <div
-                                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-primary"
-                                                viewBox="0 0 20 20" fill="currentColor">
-                                                <path
-                                                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    @error('team_name')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <div class="space-y-2 group">
-                                    <label for="team_email"
-                                        class="block text-sm font-medium text-blue-primary group-focus-within:text-purple-primary transition-colors">
-                                        Email <span class="text-red-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <input
-                                            class="w-full px-4 py-3 rounded-lg border {{ $errors->has('team_email') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-purple-primary focus:border-transparent transition-all bg-white"
-                                            id="team_email" name="team_email" type="email"
-                                            placeholder="email@example.com" value="{{ $team->team_email }}" />
-                                        <div
-                                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-primary"
-                                                viewBox="0 0 20 20" fill="currentColor">
-                                                <path
-                                                    d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-- Document Upload Section -->
                         <div class="space-y-6">
                             <div class="flex items-center space-x-3">

@@ -186,7 +186,7 @@ class GuestController extends Controller
             $baseRules['members'] = "required|array|size:$memberCount";
 
             for ($i = 0; $i < $memberCount; $i++) {
-                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5) ? 'nullable' : 'required';
+                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5 || $slug == '7lTI2n5EDK' && $i == 2) ? 'nullable' : 'required';
                 $baseRules["members.$i.name"] = "$required|max:255";
                 $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg,gif|max:2048";
             }
@@ -201,6 +201,7 @@ class GuestController extends Controller
             foreach ($members as $index => $member) {
                 $role = match (true) {
                     $index === 0 => 'Leader',
+                    $index === 2 && $slug == '7lTI2n5EDK' => 'Backup',
                     $index >= 1 && $index <= 4 => 'Member',
                     $index === 5 => 'Backup',
                     default => null,
@@ -274,34 +275,6 @@ class GuestController extends Controller
         } catch (\Exception $e) {
             Log::error('Error storing registration: ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan saat mendaftar. Silakan coba lagi.');
-        }
-    }
-
-    public function work(Competition $competition, Request $request)
-    {
-        if ($competition->competition_type != 'Non-E-Sports') {
-            abort(404);
-        }
-
-        $token = $request->query('token');
-
-
-        $work = Work::with('team')->where('token', $token)->first();
-
-        if (!$work) {
-            abort(404);
-        }
-
-        if ($competition->slug == '7lTI2n5EDK') {
-            return view('guest.work.uiux', [
-                'work' => $work,
-                'competition' => $competition,
-            ]);
-        } else if ($competition->slug == 'I5njJtbe5J') {
-            return view('guest.work.webdesign', [
-                'work' => $work,
-                'competition' => $competition,
-            ]);
         }
     }
 
