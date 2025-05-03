@@ -138,11 +138,6 @@
                     name: 'Kontak'
                 },
                 {
-                    id: 'team_logo',
-                    name: 'Logo Team',
-                    isFile: true
-                },
-                {
                     id: 'team_invoice',
                     name: 'Bukti Pembayaran',
                     isFile: true
