@@ -8,9 +8,8 @@
 
     <div class="relative z-10 flex items-center">
         <div class="mr-6 bg-white/10 p-3 rounded-xl backdrop-blur-sm">
-            <div class="w-16 h-16 bg-blue-quinary rounded-lg flex items-center justify-center">
-                <span
-                    class="text-blue-primary text-2xl font-bold">{{ substr($competition->competition_name, 0, 1) }}</span>
+            <div class="w-16 h-16 bg-blue-quinary rounded-lg flex items-center justify-center overflow-hidden">
+                <img class="w-16 h-16 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
             </div>
         </div>
         <div>

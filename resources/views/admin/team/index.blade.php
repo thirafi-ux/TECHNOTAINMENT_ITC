@@ -72,10 +72,7 @@
                 <tr>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">PAYMENT STATUS</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM LOGO</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM EMAIL</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM CONTACT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
             </thead>
@@ -94,12 +91,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">{{ $team->competition->competition_name }}</td>
-                        <td class="px-6 py-4">
-                            <img class="h-28 w-28 md:w-fit object-cover md:object-contain" src="{{ Storage::url($team->team_logo) }}" alt="logo">
-                        </td>
                         <td class="px-6 py-4">{{ $team->team_name }}</td>
-                        <td class="px-6 py-4">{{ $team->team_email }}</td>
-                        <td class="px-6 py-4">{{ $team->team_contact }}</td>
                         <td class="px-6 py-4">
                             <div class="flex gap-2">
                                 <x-button.action icon="components.icons.info"
@@ -128,7 +120,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No team found</td>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No team found</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -1,7 +1,8 @@
 @props(['competition'])
 
-@if(session('error'))
-    <p class="text-md text-red-500">{{ session('error') }} Mungkin E-Mail yang anda masukkan sudah terdaftar atau digunakan</p>
+@if (session('error'))
+    <p class="text-md text-red-500">{{ session('error') }} Mungkin E-Mail yang anda masukkan sudah terdaftar atau
+        digunakan</p>
 @endif
 
 <div id="step-1" class="step-content active transition-all duration-500">
@@ -54,31 +55,33 @@
                 </div>
             </div>
 
-            <div class="space-y-2">
-                <label for="team_logo" class="block text-sm font-medium text-blue-primary">
-                    Logo Team <span class="text-red-500">*</span>
-                </label>
-                <div class="flex items-center">
-                    <label
-                        class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('team_logo') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-blue-primary transition-colors"
-                            viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd"
-                                d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span class="text-blue-tertiary group-hover:text-blue-primary transition-colors">Pilih
-                            logo tim</span>
-                        <input id="team_logo" name="team_logo" type="file" accept="image/*" class="hidden" />
+            @if ($competition->slug != 'dZ4AnskCXj')
+                <div class="space-y-2">
+                    <label for="team_logo" class="block text-sm font-medium text-blue-primary">
+                        Logo Team <span class="text-red-500">*</span>
                     </label>
-                    <span id="team_logo_name" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                    <div class="flex items-center">
+                        <label
+                            class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('team_logo') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-blue-primary transition-colors"
+                                viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span class="text-blue-tertiary group-hover:text-blue-primary transition-colors">Pilih
+                                logo tim</span>
+                            <input id="team_logo" name="team_logo" type="file" accept="image/*" class="hidden" />
+                        </label>
+                        <span id="team_logo_name" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                    </div>
+                    <div id="logo-preview" class="mt-2 hidden">
+                        <img src="/placeholder.svg" alt="Logo Preview"
+                            class="h-16 w-16 object-cover rounded-lg border border-blue-quinary">
+                    </div>
                 </div>
-                <div id="logo-preview" class="mt-2 hidden">
-                    <img src="/placeholder.svg" alt="Logo Preview"
-                        class="h-16 w-16 object-cover rounded-lg border border-blue-quinary">
-                </div>
-            </div>
+            @endif
 
             <div class="space-y-2 group">
                 <label for="team_contact"
@@ -122,8 +125,7 @@
                             bukti pembayaran</span>
                         <input id="team_invoice" name="team_invoice" type="file" accept="image/*" class="hidden" />
                     </label>
-                    <span id="team_invoice_name"
-                        class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                    <span id="team_invoice_name" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
                 <div id="invoice-preview" class="mt-2 hidden">
                     <img src="/placeholder.svg" alt="Invoice Preview"

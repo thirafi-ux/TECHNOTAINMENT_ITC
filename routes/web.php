@@ -41,8 +41,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware('guest')->group(function () {
     Route::get('/', [GuestController::class, 'index']);
     Route::get('/competition/{competition:slug}', [GuestController::class, 'competition']);
-    Route::get('/registration/{competition:slug}', [GuestController::class, 'registration']);
-    Route::post('/registration{competition:slug}', [GuestController::class, 'registrationStore'])->name('registration.store');
+    Route::get('/registration/{competition:slug}', [GuestController::class, 'registration'])->middleware('throttle:60,1');
+    Route::post('/registration{competition:slug}', [GuestController::class, 'registrationStore'])->middleware('throttle:60,1')->name('registration.store');
     Route::get('/work/{competition:slug}', [GuestController::class, 'work']);
     Route::get('/success-registration', [GuestController::class, 'successRegistration'])->name('success.registration');
     Route::patch('/work/{slug}', [GuestController::class, 'workStore'])->name('work.store');
