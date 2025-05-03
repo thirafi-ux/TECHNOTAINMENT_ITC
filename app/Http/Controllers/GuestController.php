@@ -2,23 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\TeamResource;
-use App\Http\Resources\WorkResource;
 use App\Models\Team;
+use App\Models\Work;
 use App\Models\Event;
 use App\Models\Sponsor;
+use App\Models\MemberTeam;
 use App\Models\Competition;
+use Illuminate\Support\Str;
 use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use App\Http\Resources\CompetitionResource;
-use Illuminate\Support\Facades\Validator;
-use App\Models\MemberTeam;
-use App\Models\Work;
+use App\Http\Resources\TeamResource;
+use App\Http\Resources\WorkResource;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Facades\Validator;
+use App\Http\Resources\CompetitionResource;
 
 class GuestController extends Controller
 {
@@ -202,8 +203,8 @@ class GuestController extends Controller
                 }
 
                 if ($member['identity']) {
-                    $logo_path = $member['identity']->store('team-identities', 'public');
-                    $member['identity'] = $logo_path;
+                    $identityPath = Storage::disk('local')->put($request->team_name . '/team-identities', $member['identity']);
+                    $member['identity'] = $identityPath;
                 }
 
                 $finalMembers[] = [
@@ -225,7 +226,7 @@ class GuestController extends Controller
             }
 
             if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
-                $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
+                $invoice_path = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
                 $validated['team_invoice'] = $invoice_path;
             }
 
@@ -261,12 +262,12 @@ class GuestController extends Controller
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
             };
-
+            
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
         } catch (\Exception $e) {
             Log::error('Error storing registration: ' . $e->getMessage());
-            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat mendaftar. Silakan coba lagi.');
         }
     }
 
@@ -341,9 +342,11 @@ class GuestController extends Controller
 
     public function successRegistration()
     {
+        if(!session('token')) {
+            abort(404);
+        }
         return view('guest.successRegistration', [
             'token' => session('token'),
-            // 'token' => Str::uuid(),
         ]);
     }
 
@@ -361,6 +364,7 @@ class GuestController extends Controller
         $team = Team::with(['members', 'competition', 'works'])->where('team_token', $validated['team_token'])->first();
 
         if ($team) {
+            Session::put('Kf92xLmT1aZqW7bY4eU3', $validated['team_token']);
             return redirect('/team/dashboard')->with('team', new TeamResource($team));
         }
 
@@ -369,12 +373,15 @@ class GuestController extends Controller
 
     public function dashboard()
     {
-        if (!session('team')) {
+        if (!session('Kf92xLmT1aZqW7bY4eU3')) {
             abort(404);
         }
 
+        $team = Team::with(['members', 'competition', 'works'])->where('team_token', session('Kf92xLmT1aZqW7bY4eU3'))->first();
+
         return view('guest.dashboard', [
-            'team' => session('team'),
+            'Kf92xLmT1aZqW7bY4eU3' => session('Kf92xLmT1aZqW7bY4eU3'),
+            'team' => new TeamResource($team),
         ]);
     }
 }

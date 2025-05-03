@@ -29,15 +29,16 @@
 
                     <div class="text-sm text-blue-quaternary space-y-1">
                         <p><strong>Kontak:</strong> {{ $team->team_contact }}</p>
-                        <p><strong>Instansi:</strong> {{ $team->team_instance_name }} ({{ $team->team_instance }})</p>
+                        <p><strong>Instansi:</strong> ({{ $team->team_instance }}) {{ $team->team_instance_name }}</p>
                         <p><strong>Token:</strong>
-                            <span class="bg-white/10 px-2 py-1 rounded font-mono text-sm select-all">
+                            <span id="token" class="bg-white/10 px-2 py-1 rounded font-mono text-sm select-all">
                                 {{ $team->team_token }}
                             </span>
-                            <button onclick="navigator.clipboard.writeText('{{ $team->team_token }}')"
+                            <button id="copy-token" onclick="navigator.clipboard.writeText('{{ $team->team_token }}')"
                                 class="ml-2 px-2 py-1 bg-blue-primary hover:bg-blue-quinary text-white text-xs rounded transition">
                                 Salin
                             </button>
+                            <p id="successCopyToken" class="hidden text-green-500">Token berhasil disalin!</p>
                         </p>
                     </div>
                 </div>
@@ -47,7 +48,7 @@
                     <h3 class="text-xl font-bold mb-4 text-blue-quinary">Info Kompetisi</h3>
                     <div class="flex items-center gap-4">
                         <img src="{{ asset('storage/' . $team->competition->competition_logo) }}"
-                            alt="Competition Logo" class="w-16 h-16 object-contain">
+                            alt="Competition Logo" class="w-24 h-24 object-cover rounded-lg">
                         <div class="text-blue-quaternary text-sm space-y-1">
                             <p><strong>Nama:</strong> {{ $team->competition->competition_name }}</p>
                             <p><strong>Tipe:</strong> {{ $team->competition->competition_type }}</p>
@@ -73,8 +74,6 @@
                         {{ $team->team_invoice_status }}
                     </span>
                 </p>
-                <img src="{{ asset('storage/' . $team->team_invoice) }}" alt="Invoice"
-                    class="w-full max-w-md rounded-lg shadow">
             </div>
 
             <!-- Work Submission Section -->

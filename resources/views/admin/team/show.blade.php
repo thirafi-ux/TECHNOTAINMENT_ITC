@@ -4,132 +4,130 @@
         <div>
             <h2 class="text-xl font-semibold text-indigo-800">{{ $team->competition->competition_name }}</h2>
         </div>
+        <div class="mt-2">
+            <p class="text-md/8">
+                Team Token : <span class="text-indigo-800" id="token">{{ $team->team_token }}</span> <span id="copyButton" class="border border-indigo-800 text-indigo-800 ml-2 cursor-pointer p-1 rounded-lg hover:bg-indigo-200">Salin</span>
+            </p>
+        </div>
+        <p id="copiedText" class="text-green-400 text-sm mt-2 hidden">Token berhasil disalin!</p>
         <div class="flex items-center justify-between my-5">
-            <a href="{{ route('teams.index') }}"
+            <a href="{{ route('teams.index', ['competition_status' => 'active']) }}"
                 class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                 Back
             </a>
         </div>
     </div>
 
-    {{-- Team detail table --}}
-    <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
-        <thead class="bg-gray-50">
-            <tr>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM LOGO</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM EMAIL</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEACM CONTACT</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE INVOICE</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-            <tr class="hover:bg-gray-50">
-                <td class="px-6 py-4">
-                    <a href="{{ Storage::url($team->team_logo) }}">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0 w-10 h-10">
-                                <img class="w-10 h-10 object-cover rounded-full" src="{{ Storage::url($team->team_logo) }}"
-                                    alt="{{ $team->team_name }}">
-                            </div>
-                        </div>
-                    </a>
-                </td>
-                <td class="px-6 py-4">
-                    {{ $team->team_name }}
-                </td>
-                <td class="px-6 py-4">
-                    {{ $team->team_email }}
-                </td>
-                <td class="px-6 py-4">
-                    {{ $team->team_contact }}
-                </td>
-                <td class="px-6 py-4">
-                    {{ $team->team_instance }}
-                </td>
-                <td class="px-6 py-4">
-                    @if ($team->team_invoice)
-                        <a href="{{ Storage::url($team->team_invoice) }}" target="_blank"
-                            class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                            View Invoice
-                        </a>
-                    @else
-                        <span class="text-gray-400">No invoice</span>
-                    @endif
-                </td>
-        </tbody>
-    </table>
-
-    {{-- Member team table --}}
-    <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
-        <thead class="bg-gray-50">
-            <tr>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER NAME</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER IDENTITY</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER ROLE</th>
-                <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-            @forelse($team->members as $member)
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
+    <!-- Team detail table -->
+        <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM LOGO</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM EMAIL</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEACM CONTACT</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INSTANCE NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM INVOICE</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 border-t border-gray-100">
                 <tr class="hover:bg-gray-50">
                     <td class="px-6 py-4">
-                        <div class="flex items-center">
-                            <div class="font-medium text-gray-900">{{ $member->member_team_id }}
+                        <a href="{{ Storage::url($team->team_logo) }}">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 w-10 h-10">
+                                    <img class="w-10 h-10 object-cover rounded-full" src="{{ Storage::url($team->team_logo) }}"
+                                        alt="{{ $team->team_name }}">
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </td>
-                    <td class="px-6 py-4">{{ $member->member_team_name }}</td>
                     <td class="px-6 py-4">
-                        @if ($member->member_team_identity)
-                            <a href="{{ Storage::url($member->member_team_identity) }}" target="_blank"
-                                class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                </svg>
-                                View Document
-                            </a>
+                        {{ $team->team_name }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ $team->team_email }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ $team->team_contact }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ $team->team_instance }}
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-gray-400">{{ $team->team_instance_name ? $team->team_instance_name : '-' }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        @if ($team->team_invoice)
+                            <span class="text-gray-400">Yes</span>
                         @else
-                            <span class="text-gray-400">No document</span>
+                            <span class="text-gray-400">No invoice</span>
                         @endif
                     </td>
-                    <td class="px-6 py-4">{{ $member->member_team_role }}</td>
-                    <td class="px-6 py-4">
-                        <div class="flex gap-2">
-                            <x-button.action as="button" type="button"
-                                onclick="openEditModal({{ $member->member_team_id }})" icon="components.icons.edit"
-                                class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
-                                Edit
-                            </x-button.action>
-                            <form action="{{ route('members.destroy', $member->member_team_id) }}" method="POST"
-                                class="inline">
-                                @csrf
-                                @method('DELETE')
-                                <x-button.action as="button" type="submit" icon="components.icons.delete"
-                                    onclick="event.preventDefault(); alertDeleteModal({{ $member->member_team_id }})"
-                                    class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
-                                    Delete
-                                </x-button.action>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            @empty
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Member team table -->
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
+        <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
+            <thead class="bg-gray-50">
                 <tr>
-                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found</td>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER NAME</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER IDENTITY</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">MEMBER ROLE</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTIONS</th>
                 </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-gray-100 border-t border-gray-100">
+                @forelse($team->members as $member)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="font-medium text-gray-900">{{ $member->member_team_id }}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">{{ $member->member_team_name }}</td>
+                        <td class="px-6 py-4">
+                            @if ($member->member_team_identity)
+                                <span class="text-gray-400">Yes</span>
+                            @else
+                                <span class="text-gray-400">No document</span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4">{{ $member->member_team_role }}</td>
+                        <td class="px-6 py-4">
+                            <div class="flex gap-2">
+                                <x-button.action as="button" type="button"
+                                    onclick="openEditModal({{ $member->member_team_id }})" icon="components.icons.edit"
+                                    class="bg-blue-50 text-blue-700 ring-blue-700/10 hover:bg-blue-100">
+                                    Edit
+                                </x-button.action>
+                                <form action="{{ route('members.destroy', $member->member_team_id) }}" method="POST"
+                                    class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-button.action as="button" type="submit" icon="components.icons.delete"
+                                        onclick="event.preventDefault(); alertDeleteModal({{ $member->member_team_id }})"
+                                        class="bg-red-50 text-red-700 ring-red-700/10 hover:bg-red-100">
+                                        Delete
+                                    </x-button.action>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 
     <!-- edit modal -->
     <div id="editModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50 hidden">
@@ -254,6 +252,18 @@
             if (event.target === editModal) {
                 closeEditModal();
             }
+        }
+
+        // copy button
+        const copyButton = document.getElementById('copyButton');
+        copyButton.addEventListener('click', copyToken);
+        function copyToken() {
+            const tokenText = document.getElementById('token').innerText;
+            navigator.clipboard.writeText(tokenText).then(() => {
+                const copiedText = document.getElementById('copiedText');
+                copiedText.classList.remove('hidden');
+                setTimeout(() => copiedText.classList.add('hidden'), 2000);
+            });
         }
     </script>
 </x-admin.layout>

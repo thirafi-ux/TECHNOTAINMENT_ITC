@@ -1,3 +1,16 @@
+<div class="w-full">
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            <p class="text-red-700 text-md font-semibold mt-1 bg-red-100 outline outline-1 outline-red-400 rounded-md p-3 mb-3">{{ $error }}</p>
+        @endforeach
+    @endif
+    @if (session('error'))
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            {{ session('error') }}
+        </div>
+    @endif
+</div>
+
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg md:rounded-3xl p-2 p-5">
         <h1 class="text-3xl font-semibold">Edit Announcement</h1>
@@ -22,16 +35,18 @@
                             alt="{{ $announcement->announcement_title }} logo" id="currentPhoto">
                     </div>
                 @endif
-            <span class="text-sm text-red-500 italic inline-block space-y-0" id="deletePhotoStatus"></span>
-            <a id="deletePhoto"
-                class="cursor-pointer text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex w-fit items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-                        clip-rule="evenodd" />
-                </svg>
-                Delete Photo
-            </a>
+            @if($announcement->announcement_photo)
+                <span class="text-sm text-red-500 italic inline-block space-y-0" id="deletePhotoStatus"></span>
+                <a id="deletePhoto"
+                    class="cursor-pointer text-sm bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 pr-4 pl-2 rounded-lg shadow-sm transition-all duration-200 flex w-fit items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Delete Photo
+                </a>
+            @endif
 
             <!-- announcement description -->
             <x-form.editor editorId="editor_announcement_description" label="Announcement Description"
