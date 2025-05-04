@@ -44,13 +44,17 @@ class GuestController extends Controller
                 ->with(['achievements'])
                 ->get();
             $announcement = Announcement::whereHas(
-                'competition.event',
+                'competition',
                 function ($query) {
-                    $query->where('event_status', 'active');
+                    $query->where('competition_status', 'active')
+                        ->whereHas('event', function ($q) {
+                            $q->where('event_status', 'active');
+                        });
                 }
-            )->with('competition')
+            )->with(['competition' => function ($query) {
+                $query->where('competition_status', 'active');
+            }])
                 ->orderBy('created_at', 'desc')
-                ->limit(3)
                 ->get();
             $data = [
                 'event' => $event,
@@ -147,7 +151,7 @@ class GuestController extends Controller
             // Validasi dasar yang selalu diperlukan
             $baseRules = [
                 'team_name' => 'required|string',
-                'team_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'team_email' => 'required|string|email',
                 'team_contact' => 'required|string',
                 'team_instance' => 'in:YES,NO',
@@ -155,6 +159,10 @@ class GuestController extends Controller
                 'slug' => 'required|exists:competitions,slug',
                 'team_invoice' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ];
+
+            if ($slug == 'dZ4AnskCXj') {
+                unset($baseRules['team_logo']);
+            }
 
             // Konfigurasi aturan member berdasarkan slug
             $slugMemberRules = [
@@ -178,7 +186,7 @@ class GuestController extends Controller
             $baseRules['members'] = "required|array|size:$memberCount";
 
             for ($i = 0; $i < $memberCount; $i++) {
-                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5) ? 'nullable' : 'required';
+                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5 || $slug == '7lTI2n5EDK' && $i == 2) ? 'nullable' : 'required';
                 $baseRules["members.$i.name"] = "$required|max:255";
                 $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg,gif|max:2048";
             }
@@ -193,6 +201,7 @@ class GuestController extends Controller
             foreach ($members as $index => $member) {
                 $role = match (true) {
                     $index === 0 => 'Leader',
+                    $index === 2 && $slug == '7lTI2n5EDK' => 'Backup',
                     $index >= 1 && $index <= 4 => 'Member',
                     $index === 5 => 'Backup',
                     default => null,
@@ -203,7 +212,7 @@ class GuestController extends Controller
                 }
 
                 if ($member['identity']) {
-                    $identityPath = Storage::disk('local')->put($request->team_name . '/team-identities', $member['identity']);
+                    $identityPath = $request->file('members.' . $index . '.identity')->store('team-identities', 'public');
                     $member['identity'] = $identityPath;
                 }
 
@@ -220,13 +229,13 @@ class GuestController extends Controller
             unset($validated['members']);
 
             // upload file seperti logo team dll
-            if ($validated['team_logo']) {
+            if (!empty($validated['team_logo'])) {
                 $logo_path = $validated['team_logo']->store('team-logos', 'public');
                 $validated['team_logo'] = $logo_path;
             }
 
             if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
-                $invoice_path = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
+                $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
                 $validated['team_invoice'] = $invoice_path;
             }
 
@@ -249,7 +258,6 @@ class GuestController extends Controller
             // kalo ui/ux tambahkan work_abstract
             if (isset($work_path)) {
                 Work::create([
-                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                     'work_abstract' => $work_path,
                 ]);
@@ -258,11 +266,10 @@ class GuestController extends Controller
             // kalo web designer tambahkan work dengan token
             if ($request['slug'] == 'I5njJtbe5J') { // Web Designer
                 Work::create([
-                    'token' => Str::random(10),
                     'team_id' => $team->team_id,
                 ]); // buat work kosong
             };
-            
+
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
         } catch (\Exception $e) {
