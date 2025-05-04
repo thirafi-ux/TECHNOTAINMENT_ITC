@@ -17,7 +17,6 @@ class TimelineResource extends JsonResource
         return [
             'timeline_id' => $this->timeline_id,
             'timeline_name' => $this->timeline_name,
-            'timeline_logo' => $this->timeline_logo,
             'timeline_description' => $this->timeline_description,
             'timeline_start' => $this->timeline_start,
             'timeline_end' => $this->timeline_end,

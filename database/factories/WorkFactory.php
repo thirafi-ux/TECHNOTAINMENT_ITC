@@ -19,7 +19,7 @@ class WorkFactory extends Factory
     {
         return [
             'work_title' => fake()->sentence(),
-            'work' => fake()->sentence(),
+            'work_abstract' => fake()->sentence(),
             'team_id' => Team::factory(),
         ];
     }

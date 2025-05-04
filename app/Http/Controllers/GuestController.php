@@ -306,7 +306,7 @@ class GuestController extends Controller
         // UI/UX
         if ($competition->slug == '7lTI2n5EDK') {
             $baseRules = [
-                'work' => 'required|url',
+                'work' => 'required|string|url',
                 'work_proposal' => 'required|file|mimes:pdf|max:5000',
             ];
             $errorText = [

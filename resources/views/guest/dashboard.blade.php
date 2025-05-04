@@ -54,7 +54,7 @@
                 <div class="bg-blue-tertiary/30 rounded-xl p-6 shadow-lg">
                     <h3 class="text-xl font-bold mb-4 text-blue-quinary">Info Kompetisi</h3>
                     <div class="flex items-center gap-4">
-                        <img src="{{ asset('storage/' . $team->competition->competition_logo) }}"
+                        <img src="{{ Storage::url($team->competition->competition_logo) }}"
                             alt="Competition Logo" class="w-24 h-24 object-cover rounded-lg">
                         <div class="text-blue-quaternary text-sm space-y-1">
                             <p><strong>Nama:</strong> {{ $team->competition->competition_name }}</p>
@@ -94,7 +94,7 @@
                     <strong>Status:</strong>
                     <span
                         class="font-semibold capitalize">
-                        {{ $team->team_finalis_status }}
+                        {{ $team->team_final_status }}
                     </span>
                 </p>
             </div>
@@ -152,7 +152,7 @@
 
             <!-- Work Submission Section UI/UX -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
-                @if(!$team->works[0]->work && !$team->works[0]->work_proposal)
+                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final')
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         <div id="error-container"></div>

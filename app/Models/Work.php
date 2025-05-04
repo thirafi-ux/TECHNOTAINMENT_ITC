@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Team;
-use App\Models\Competition;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,8 +19,8 @@ class Work extends Model
     protected $fillable = [
         'work_title',
         'work',
+        'work_link',
         'work_abstract',
-        'final',
         'work_proposal',
         'work_ppt',
         'team_id',
