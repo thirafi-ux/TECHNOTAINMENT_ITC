@@ -10,10 +10,14 @@
             </p>
         </div>
         <p id="copiedText" class="text-green-400 text-sm mt-2 hidden">Token berhasil disalin!</p>
-        <div class="flex items-center justify-between my-5">
+        <div class="flex items-center justify-start my-5">
             <a href="{{ route('teams.index', ['competition_status' => 'active']) }}"
                 class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                 Back
+            </a>
+            <a href="{{ route('teams.edit', $team->team_id) }}"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Edit Team
             </a>
         </div>
     </div>

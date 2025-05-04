@@ -25,8 +25,8 @@ class TeamResource extends JsonResource
             'team_instance_name' => $this->team_instance_name,
             'competition' => new CompetitionResource($this->competition),
             'members' => MemberTeamResource::collection($this->members),
-            'invoice' => $this->team_invoice,
-            'invoice_status' => $this->team_invoice_status
+            'team_invoice' => $this->team_invoice,
+            'team_invoice_status' => $this->team_invoice_status
         ];
     }
 }

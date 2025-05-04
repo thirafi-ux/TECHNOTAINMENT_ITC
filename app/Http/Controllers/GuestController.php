@@ -271,73 +271,68 @@ class GuestController extends Controller
         }
     }
 
-    public function work(Competition $competition, Request $request)
+    public function workStore(Request $request, Team $slug)
     {
-        if ($competition->competition_type != 'Non-E-Sports') {
-            abort(404);
-        }
+        $team_token = $request->team_token;
+        $team = $slug;
+        $work = Work::whereHas('team', function($query) use ($team_token) {
+            $query->where('team_token', $team_token);
+        })->first();
+        $competition = Competition::where('competition_id', $team->competition_id)->first();
 
-        $token = $request->query('token');
+        // dd($work, $team, $competition, $team_token);
+        // dd($request->all());
 
-
-        $work = Work::with('team')->where('token', $token)->first();
-
+        // cek work table
         if (!$work) {
             abort(404);
         }
-
-        if ($competition->slug == '7lTI2n5EDK') {
-            return view('guest.work.uiux', [
-                'work' => $work,
-                'competition' => $competition,
-            ]);
-        } else if ($competition->slug == 'I5njJtbe5J') {
-            return view('guest.work.webdesign', [
-                'work' => $work,
-                'competition' => $competition,
-            ]);
-        }
-    }
-
-    public function workStore(Request $request)
-    {
-        $slug = $request['slug'];
-        $token = $request->query('token');
-        $work = Work::with('team')->where('token', $token)->first();
-
-        if (!$work) {
+        
+        // cek competition
+        if(!$competition || $competition->conpetition_status == 'nonactive') {
             abort(404);
         }
 
         $baseRules = [];
+        $errorText = [];
 
-        if ($slug == '7lTI2n5EDK') {
+        // UI/UX
+        if ($competition->slug == '7lTI2n5EDK') {
             $baseRules = [
-                'work' => 'required|file|mimes:pdf|max:5000',
+                'work' => 'required|url',
                 'work_proposal' => 'required|file|mimes:pdf|max:5000',
             ];
-        } else if ($slug == 'I5njJtbe5J') {
+            $errorText = [
+                'work.required' => 'Work harus diisi',
+                'work.url' => 'Work harus berupa Link/URL',
+                'work_proposal.required' => 'Proposal harus diisi',
+            ];
+        
+        // Web Design
+        } else if ($competition->slug == 'I5njJtbe5J') {
             $baseRules = [
-                'work' => 'required|file|mimes:pdf|max:5000',
-                'work_link' => 'required|url',
+                'work' => 'required|file|mimes:zip',
+            ];
+            $errorText = [
+                'work.required' => 'Work harus diisi',
             ];
         }
 
-        $validated = Validator::make($request->all(), $baseRules)->validate();
+        $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
 
         if ($request->hasFile('work')) {
-            $workPath = $request->file('work')->store('works', 'public');
+            $workPath = $request->file('work')->store($team->team_name . '/work', 'public');
             $validated['work'] = $workPath;
         }
 
         if ($request->hasFile('work_proposal')) {
-            $workProposalPath = $request->file('work_proposal')->store('works', 'public');
+            $workProposalPath = $request->file('work_proposal')->store($team->team_name.'/work-proposal', 'public');
             $validated['work_proposal'] = $workProposalPath;
         }
 
         $work->update($validated);
 
-        return redirect('/competition/' . $slug)->with('success', 'Work berhasil disubmit!');
+        return redirect()->route('team.dashboard')->with('success', 'Work berhasil disubmit!');
     }
 
     public function successRegistration()
@@ -352,17 +347,27 @@ class GuestController extends Controller
 
     public function login()
     {
+        // lewat session
+        if(session('Kf92xLmT1aZqW7bY4eU3')) {
+            $team = Team::with(['members', 'competition', 'works'])->where('team_token', session('Kf92xLmT1aZqW7bY4eU3'))->first();
+            return redirect('/team/dashboard')->with('team', new TeamResource($team));
+        }
+
         return view('guest.login');
     }
 
     public function loginStore(Request $request)
     {
+
         $validated = Validator::make($request->all(), [
             'team_token' => 'required|string',
+        ],[
+            'team_token.required' => 'Token harus diisi',
         ])->validate();
 
         $team = Team::with(['members', 'competition', 'works'])->where('team_token', $validated['team_token'])->first();
 
+        // lewat request
         if ($team) {
             Session::put('Kf92xLmT1aZqW7bY4eU3', $validated['team_token']);
             return redirect('/team/dashboard')->with('team', new TeamResource($team));
@@ -374,7 +379,7 @@ class GuestController extends Controller
     public function dashboard()
     {
         if (!session('Kf92xLmT1aZqW7bY4eU3')) {
-            abort(404);
+            return redirect()->route('team.login');
         }
 
         $team = Team::with(['members', 'competition', 'works'])->where('team_token', session('Kf92xLmT1aZqW7bY4eU3'))->first();
@@ -383,5 +388,11 @@ class GuestController extends Controller
             'Kf92xLmT1aZqW7bY4eU3' => session('Kf92xLmT1aZqW7bY4eU3'),
             'team' => new TeamResource($team),
         ]);
+    }
+
+    public function logout()
+    {
+        Session::forget('Kf92xLmT1aZqW7bY4eU3');
+        return redirect('/');
     }
 }

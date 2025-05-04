@@ -47,11 +47,14 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">NO.</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
+                    @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')
+
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ABSTRACT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">PROPOSAL</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">PPT</th>
+
+                    @endif
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">WORK</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">ACTION</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900"></th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 border-t border-gray-100">
@@ -66,6 +69,8 @@
                         @endphp
                         <td class="px-6 py-4">{{ $work->team->competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $work->team->team_name }}</td>
+                        @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')
+                        
                         <td class="px-6 py-4">
                             @if ($work->work_abstract)
                                 <a href="{{ Storage::url($work->work_abstract) }}" target="_blank"
@@ -96,19 +101,25 @@
                                 <span class="text-gray-400">No document</span>
                             @endif
                         </td>
+
+                        @endif
                         <td class="px-6 py-4">
-                            @if ($work->work_ppt)
-                                <a href="{{ Storage::url($work->work_ppt) }}" target="_blank"
-                                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
-                                    View Document
-                                </a>
+                            @if ($work->work)
+                                @if($work->team->competition->slug == '7lTI2n5EDK')
+                                    <a class="text-indigo-600 hover:text-indigo-900" href="{{ $work->work }}">View Work</a>
+                                @elseif($work->team->competition->slug == 'I5njJtbe5J')
+                                    <a href="{{ Storage::url($work->work) }}" target="_blank"
+                                        class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                        View Work
+                                    </a>
+                                @endif
                             @else
-                                <span class="text-gray-400">No document</span>
+                                <span class="text-gray-400">No Work</span>
                             @endif
                         </td>
                         <td class="flex gap-2 items-center px-6 py-2">
@@ -133,7 +144,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">No work found</td>
+                        <td colspan="{{ request()->query('competition_slug') == 'I5njJtbe5J' || request()->query('competition_slug') == '' ? '7' : '5' }}" class="px-6 py-4 text-center text-gray-500">No work found</td>
                     </tr>
                 @endforelse
             </tbody>

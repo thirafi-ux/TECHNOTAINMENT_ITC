@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('team_contact');
             $table->enum('team_instance', ['YES', 'NO'])->default('NO');
             $table->string('team_instance_name')->nullable();
+            $table->enum('team_final_status', ['Penyisihan', 'Semi Final', 'Final'])->default('Penyisihan');
             $table->foreignId('competition_id')
                 ->constrained('competitions', 'competition_id');
             $table->string('team_invoice')->nullable()->default(null);

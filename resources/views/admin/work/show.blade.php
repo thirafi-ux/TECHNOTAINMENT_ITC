@@ -28,6 +28,7 @@
                 <span class="text-gray-400">No document</span>
             @endif
 
+            @if($work->team->competition->slug == '7lTI2n5EDK')
             <!-- Work Abstract -->
             <p class="text-sm font-medium text-gray-700">Work Abstract</p>
             @if ($work->work_abstract)
@@ -74,6 +75,7 @@
                 </a>
             @else
                 <span class="text-gray-400">No PPT</span>
+            @endif
             @endif
 
             <!-- Work Created at -->

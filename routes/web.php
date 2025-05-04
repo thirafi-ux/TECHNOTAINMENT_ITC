@@ -49,4 +49,5 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [GuestController::class, 'login'])->name('team.login');
     Route::post('/login', [GuestController::class, 'loginStore'])->name('team.login.store');
     Route::get('/team/dashboard', [GuestController::class, 'dashboard'])->name('team.dashboard');
+    route::get('/team/logout', [GuestController::class, 'logout'])->name('team.logout');
 });

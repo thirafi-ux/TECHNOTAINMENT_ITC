@@ -1,8 +1,16 @@
-{{-- {{ dd($team) }} --}}
-
 <x-admin.layout>
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold mb-4">Edit Team</h1>
+
+        @if ($errors->any())
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <!-- Team Info -->
         <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
@@ -55,6 +63,35 @@
                     :default="$team->team_instance_name" />
             </div>
 
+            {{-- Team invoice status --}}
+            <x-form.select label="Team Invoice Status" id="team_invoice_status" name="team_invoice_status" required>
+                <option value="decline"
+                    {{ old('team_invoice_status', $team->team_invoice_status) == 'decline' ? 'selected' : '' }}>
+                    Decline
+                </option>
+                <option value="pending"
+                    {{ old('team_invoice_status', $team->team_invoice_status) == 'pending' ? 'selected' : '' }}>
+                    Pending
+                </option>
+                <option value="accept"
+                    {{ old('team_invoice_status', $team->team_invoice_status) == 'accept' ? 'selected' : '' }}>
+                    Accept
+                </option>
+            </x-form.select>
+
+            <!-- Team Instance -->
+            <x-form.select label="Team Final Status" id="team_final_status" name="team_final_status" required>
+                <option value="Penyisihan" {{ old('team_final_status', $team->team_final_status) == 'Penyisihan' ? 'selected' : '' }}>
+                    Penyisihan
+                </option>
+                <option value="Semi Final" {{ old('team_final_status', $team->team_final_status) == 'Semi Final' ? 'selected' : '' }}>
+                    Semi Final
+                </option>
+                <option value="Final" {{ old('team_final_status', $team->team_final_status) == 'Final' ? 'selected' : '' }}>
+                    Final
+                </option>
+            </x-form.select>
+
             <!-- Team Competition -->
             <x-form.select label="Team Competition" id="team_competition" name="competition_id" required>
                 @foreach ($competitions as $competition)
@@ -63,22 +100,6 @@
                         {{ $competition->competition_name }}
                     </option>
                 @endforeach
-            </x-form.select>
-
-            {{-- Team invo status --}}
-            <x-form.select label="Team Instance Status" id="team_instance_status" name="team_instance_status" required>
-                <option value="decline"
-                    {{ old('team_instance_status', $team->team_invoice_status) == 'decline' ? 'selected' : '' }}>
-                    Decline
-                </option>
-                <option value="pending"
-                    {{ old('team_instance_status', $team->team_invoice_status) == 'pending' ? 'selected' : '' }}>
-                    Pending
-                </option>
-                <option value="accept"
-                    {{ old('team_instance_status', $team->team_invoice_status) == 'accept' ? 'selected' : '' }}>
-                    Accept
-                </option>
             </x-form.select>
 
             <!-- Submit Button -->
