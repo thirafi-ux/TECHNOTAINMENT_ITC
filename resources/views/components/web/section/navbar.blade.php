@@ -4,7 +4,8 @@
         <div class="flex justify-between h-16">
             <div class="flex items-center">
                 <div class="flex items-center group">
-                    <h1 class="text-quinary font-bold transform group-hover:scale-105 transition-transform duration-300">
+                    <h1 class="text-quinary font-bold transform group-hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+                        <img src="/images/technotainment.jpg" alt="technotainment" class="w-10 h-10 rounded">
                         TECHNO
                     </h1>
                     <span

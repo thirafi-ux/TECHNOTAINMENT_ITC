@@ -2,8 +2,7 @@
     <div
         class="container flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-4 md:px-6">
         <div class="lg:w-1/4">
-            <div
-                class="flex justify-center space-x-4 lg:justify-start">
+            <div class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
                     <img src="{{ Storage::url($event->event_logo) }}" alt="Technotainment"
@@ -18,7 +17,8 @@
                 <ul class="space-y-2">
                     @foreach ($event->competitions as $competition)
                         <li>
-                            <a href="{{ '/competition/' . $competition->slug }}" class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
+                            <a href="{{ '/competition/' . $competition->slug }}"
+                                class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
                                 {{ $competition->competition_name }}
                             </a>
                         </li>
@@ -43,9 +43,10 @@
                         <img src="{{ asset('images/logo_utm.png') }}" alt="ITC Logo"
                             class="h-14 w-14 md:h-16 md:w-16 hover:opacity-90 transition-opacity duration-300">
                     </div>
-                    <div class="block transform hover:scale-105 transition-transform duration-300">
-                        <img src="{{ asset('images/logo_utm.png') }}" alt="UTM Logo"
-                            class="h-14 w-14 md:h-16 md:w-16 hover:opacity-90 transition-opacity duration-300">
+                    <div
+                        class="block transform hover:scale-105 transition-transform duration-300 h-14 w-14 md:h-16 md:w-16">
+                        <img src="{{ asset('images/ITC HD-01.png') }}" alt="UTM Logo"
+                            class=" hover:opacity-90 transition-opacity duration-300 w-full h-full object-cover">
                     </div>
                 </div>
             </div>
