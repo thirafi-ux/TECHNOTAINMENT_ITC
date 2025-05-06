@@ -212,7 +212,7 @@ class GuestController extends Controller
                 }
 
                 if ($member['identity']) {
-                    $identityPath = $request->file('members.' . $index . '.identity')->store('team-identities', 'public');
+                    $identityPath = Storage::disk('local')->put($request->team_name . '/team-identities', $member['identity']);
                     $member['identity'] = $identityPath;
                 }
 
@@ -235,7 +235,7 @@ class GuestController extends Controller
             }
 
             if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
-                $invoice_path = $validated['team_invoice']->store('team-invoices', 'public');
+                $invoice_path = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
                 $validated['team_invoice'] = $invoice_path;
             }
 

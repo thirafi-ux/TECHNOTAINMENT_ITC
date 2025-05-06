@@ -42,7 +42,7 @@
                         </button>
                     </div>
                     <p id="copiedText" class="text-green-400 text-sm mt-2 hidden">Token berhasil disalin!</p>
-                    <p class="text-sm text-slate-300 mt-2">Simpan token ini untuk <a
+                    <p id="goToLogin" class="text-sm text-slate-300 mt-2">Simpan token ini untuk <a
                             class="text-blue-quaternary underline" href="{{ route('team.login') }}">login</a> ke
                         dashboard</p>
                 </div>
@@ -52,6 +52,9 @@
 
     <!-- Inline JavaScript -->
     <script>
+        document.getElementById('goToLogin').addEventListener('click', function() {
+            document.location.href = "{{ route('team.login') }}";
+        })
         function copyToken() {
             const tokenText = document.getElementById('tokenText').innerText;
             navigator.clipboard.writeText(tokenText).then(() => {
