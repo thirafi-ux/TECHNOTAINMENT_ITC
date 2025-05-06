@@ -373,9 +373,21 @@
                             const li = document.createElement('li');
                             li.textContent = `KTP/Kartu Pelajar Anggota ${i} harus diisi karena nama telah diisi`;
                             errorList.appendChild(li);
-                            memberIdentity.parentElement.classList.add('border-red-500');
+                            memberIdentity.classList.add('border-red-500');
                         } else {
                             memberIdentity.parentElement.classList.remove('border-red-500');
+                        }
+                    } else if (memberIdentity || memberIdentity.files.length !== 0) {
+                        memberIdentity.parentElement.classList.remove('border-red-500');
+
+                        if (memberName.value.trim() === "") {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `Nama Anggota ${i} harus diisi`;
+                            errorList.appendChild(li);
+                            memberName.parentElement.classList.add('border-red-500');
+                        } else {
+                            memberName.classList.remove('border-red-500');
                         }
                     } else {
                         // Jika tidak diisi, hapus error styling (jaga-jaga)
@@ -384,6 +396,7 @@
                     }
                 }
             }
+
 
             // Tampilkan error jika ada
             if (hasErrors) {
