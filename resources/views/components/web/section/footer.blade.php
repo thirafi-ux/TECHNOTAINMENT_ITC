@@ -29,7 +29,7 @@
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">CONTACT US</h2>
                 <ul class="space-y-2">
                     <li>
-                        <a href="mailto:risqimufid50@gmail.com"
+                        <a href="mailto:technotainment.itc@gmail.com"
                             class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
                             technotainment.itc@gmail.com
                         </a>
