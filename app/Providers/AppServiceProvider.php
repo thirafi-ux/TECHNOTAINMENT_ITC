@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $event = Event::where('event_status', 'active')->first();
-        View::share('eventTitle', $event->event_name ?? 'anjay');
+        View::share('eventTitle', $event->event_name ?? 'Coming Soon');
         View::share('eventLogo', $event->event_logo ?? '');
     }
 }

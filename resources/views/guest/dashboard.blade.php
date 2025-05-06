@@ -560,13 +560,11 @@
 
 
             <!-- Members Section -->
-            <div class="mt-10">
+            <div class="mt-10 px-6">
                 <h3 class="text-2xl font-bold text-blue-quinary mb-4">Anggota Tim</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach ($team->members as $member)
                         <div class="bg-white/10 rounded-xl p-4 text-center shadow-md hover:scale-[1.02] transition">
-                            <img src="{{ asset('storage/' . $member->member_team_identity) }}" alt="Member"
-                                class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border border-white/20">
                             <p class="font-semibold text-white">{{ $member->member_team_name }}</p>
                             <p class="text-sm text-blue-quaternary">{{ $member->member_team_role }}</p>
                         </div>

@@ -1,3 +1,5 @@
+@props(['event'])
+
 <div class="flex items-center md:hidden">
     <button id="hamburger-button"
         class="p-2 rounded-md text-quaternary hover:text-quinary focus:outline-none relative z-50">
@@ -27,6 +29,8 @@
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>
 
+                @if($event)
+
                 <a href="#about" data-section="about"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.info class="text-quaternary group-hover:text-quinary mr-4" />
@@ -51,6 +55,8 @@
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>
 
+                @endif
+
                 <a href="#footer" data-section="footer"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.team class="text-quaternary group-hover:text-quinary mr-4" />
@@ -60,6 +66,8 @@
                 </a>
             </nav>
 
+            @if($event)
+
             <div class="mt-auto">
                 <a href="#competition" data-section="competition"
                     class="mobile-link w-full flex items-center justify-center gap-3 p-5 rounded-2xl bg-gradient-to-r from-quaternary to-quinary hover:from-quinary hover:to-quaternary transition-all duration-500 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-quaternary/20">
@@ -67,6 +75,9 @@
                     <span class="text-secondary font-bold text-lg">Daftar Sekarang</span>
                 </a>
             </div>
+
+            @endif
+
         </div>
     </div>
     <script>

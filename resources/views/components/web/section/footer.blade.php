@@ -5,10 +5,12 @@
             <div class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
-                    <img src="{{ Storage::url($event->event_logo) }}" alt="Technotainment"
-                        class="w-12 h-12 rounded-full hover:opacity-90 transition-opacity duration-300">
+                    @if($event)
+                        <img src="{{ Storage::url($event->event_logo) }}" alt="Technotainment"
+                            class="w-12 h-12 rounded-full hover:opacity-90 transition-opacity duration-300">
+                    @endif
                 </div>
-                <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">TECHNOTAINMENT25</span>
+                <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:w-3/4">

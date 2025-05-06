@@ -61,7 +61,7 @@
             </div>
 
             <!-- Hamburger toggle -->
-            <x-web.section.hamburger />
+            <x-web.section.hamburger :event="$event" />
         </div>
     </div>
 
@@ -94,9 +94,11 @@
         const hamburgerLines = document.querySelectorAll('.hamburger-line');
 
         const toLogin = document.getElementById('toLogin');
-        toLogin.addEventListener('click', () => {
-            document.location.href = "{{ route('team.login') }}";
-        })
+        if(toLogin) {
+            toLogin.addEventListener('click', () => {
+                document.location.href = "{{ route('team.login') }}";
+            })
+        }
 
         hamburgerButton.addEventListener('click', () => {
             if (mobileMenu.classList.contains('hidden')) {
