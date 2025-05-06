@@ -287,9 +287,6 @@ class GuestController extends Controller
         })->first();
         $competition = Competition::where('competition_id', $team->competition_id)->first();
 
-        // dd($work, $team, $competition, $team_token);
-        // dd($request->all());
-
         // cek work table
         if (!$work) {
             abort(404);
@@ -305,15 +302,24 @@ class GuestController extends Controller
 
         // UI/UX
         if ($competition->slug == '7lTI2n5EDK') {
-            $baseRules = [
-                'work' => 'required|string|url',
-                'work_proposal' => 'required|file|mimes:pdf|max:5000',
-            ];
-            $errorText = [
-                'work.required' => 'Work harus diisi',
-                'work.url' => 'Work harus berupa Link/URL',
-                'work_proposal.required' => 'Proposal harus diisi',
-            ];
+            if(isset($request->work) && isset($request->work_proposal)) {
+                $baseRules = [
+                    'work' => 'required|string|url',
+                    'work_proposal' => 'required|file|mimes:pdf|max:5000',
+                ];
+                $errorText = [
+                    'work.required' => 'Karya harus diisi',
+                    'work.url' => 'Karya harus berupa Link/URL',
+                    'work_proposal.required' => 'Proposal harus diisi',
+                ];
+            } elseif(isset($request->work_ppt)) {
+                $baseRules = [
+                    'work_ppt' => 'required|file|mimes:ppt',
+                ];
+                $errorText = [
+                    'work_ppt.required' => 'PPT harus diisi',
+                ];
+            }
         
         // Web Design
         } else if ($competition->slug == 'I5njJtbe5J') {
@@ -337,6 +343,11 @@ class GuestController extends Controller
             $validated['work_proposal'] = $workProposalPath;
         }
 
+        if ($request->hasFile('work_ppt')) {
+            $workPPT = $request->file('work_ppt')->store($team->team_name.'/work-ppt', 'public');
+            $validated['work_ppt'] = $workPPT;
+        }
+
         $work->update($validated);
 
         return redirect()->route('team.dashboard')->with('success', 'Work berhasil disubmit!');
@@ -354,13 +365,16 @@ class GuestController extends Controller
 
     public function login()
     {
+        $event = Event::where('event_status', 'active')->first();
         // lewat session
         if(session('Kf92xLmT1aZqW7bY4eU3')) {
             $team = Team::with(['members', 'competition', 'works'])->where('team_token', session('Kf92xLmT1aZqW7bY4eU3'))->first();
-            return redirect('/team/dashboard')->with('team', new TeamResource($team));
+            return redirect('/team/dashboard')->with(['team' => new TeamResource($team)]);
         }
 
-        return view('guest.login');
+        return view('guest.login', [
+            'event' => $event,
+        ]);
     }
 
     public function loginStore(Request $request)

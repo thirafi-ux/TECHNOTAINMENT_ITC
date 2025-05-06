@@ -44,10 +44,16 @@
                         <p id="successCopyToken" class="hidden text-green-500">Token berhasil disalin!</p>
                         </p>
                     </div>
-                    <a href="/"
-                    class="mt-2 block w-fit text-sm px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
-                        Kembali ke Halaman Utama
-                    </a>
+                    <div class="flex gap-x-4">
+                        <a href="/"
+                        class="mt-2 block w-fit text-sm px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                            Kembali ke Halaman Utama
+                        </a>
+                        <a href="{{ route('team.logout') }}"
+                            class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                            Logout
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Competition Card -->
@@ -349,6 +355,114 @@
                             </button>
                         </form>
                     </div>
+                @elseif($team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final')
+                    <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
+                        <div id="error-container"></div>
+                        <form id="pdf-upload-form" action="{{ route('work.store', $team->competition->slug) }}" method="POST" enctype="multipart/form-data"
+                            class="md:px-8 md:py-6 space-y-8">
+                            @csrf
+                            @method('PATCH')
+
+                            <input type="hidden" name="team_token" id="token" value="{{ $team->team_token }}">
+
+                            <!-- Team Information Section -->
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="h-10 w-1 bg-blue-primary rounded-full"></div>
+                                    <h2 class="text-2xl font-semibold text-white">Informasi Tim</h2>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2 group">
+                                        <label for="team_name"
+                                            class="block text-sm font-medium text-white transition-colors">
+                                            Nama Team <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input
+                                                class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('team_name') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                                id="team_name" name="team_name" type="text"
+                                                placeholder="Masukkan nama tim" value="{{ $team->team_name }}" required />
+                                            <div
+                                                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black"
+                                                    viewBox="0 0 20 20" fill="currentColor">
+                                                    <path
+                                                        d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        @error('team_name')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div class="space-y-2 group">
+                                        <label for="team_email"
+                                            class="block text-sm font-medium text-white transition-colors">
+                                            Email <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input
+                                                class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('team_email') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                                id="team_email" name="team_email" type="email"
+                                                placeholder="email@example.com" value="{{ $team->team_email }}" required />
+                                            <div
+                                                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black"
+                                                    viewBox="0 0 20 20" fill="currentColor">
+                                                    <path
+                                                        d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        @error('team_email')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Document Upload Section -->
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="h-10 w-1 bg-blue-primary rounded-full"></div>
+                                    <h2 class="text-2xl font-semibold text-white">Upload Dokumen</h2>
+                                </div>
+
+                                <!-- PPT File Upload -->
+                                <div>
+                                    <label for="work_ppt"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Upload PPT <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="block text-sm
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-md
+                                            file:text-sm file:font-semibold
+                                            file:text-indigo-700
+                                            cursor-pointer hover:file:bg-indigo-100
+                                            file:border file:border-gray-300
+                                            text-black w-full px-4 py-3 rounded-lg border
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            id="work_ppt" name="work_ppt" type="file" required />
+                                    </div>
+                                    @error('work_ppt')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+                            <button type="submit" name="submit"
+                                class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                                Kirim
+                            </button>
+                        </form>
+                    </div>
                 @endif
             @elseif ($team->competition->slug === 'I5njJtbe5J')
                 <div class="mt-10 bg-blue-secondary/20 p-6 rounded-xl shadow-lg">
@@ -458,12 +572,6 @@
                         </div>
                     @endforeach
                 </div>
-            </div>
-            <div class="flex justify-end">
-                <a href="{{ route('team.logout') }}"
-                    class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
-                    Logout
-                </a>
             </div>
         </div>
     </div>

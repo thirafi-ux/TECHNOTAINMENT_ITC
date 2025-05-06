@@ -6,7 +6,7 @@
                 class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
-                    <img src="{{ asset('images/technotainment.jpg') }}" alt="Technotainment"
+                    <img src="{{ Storage::url($event->event_logo) }}" alt="Technotainment"
                         class="w-12 h-12 rounded-full hover:opacity-90 transition-opacity duration-300">
                 </div>
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">TECHNOTAINMENT25</span>
@@ -16,16 +16,13 @@
             <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
                 <ul class="space-y-2">
-                    <li>
-                        <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
-                            Mobile Legend
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
-                            Balap Karung
-                        </a>
-                    </li>
+                    @foreach ($event->competitions as $competition)
+                        <li>
+                            <a href="{{ '/competition/' . $competition->slug }}" class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
+                                {{ $competition->competition_name }}
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
             </div>
             <div class="text-center sm:text-left">
