@@ -25,7 +25,12 @@
                 <div class="space-y-2 group">
                     <label
                         class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                        Nama Lengkap <span class="text-red-500">*</span>
+                        @if($competition->slug == 'Ia1Dh6sZdQ')
+                            Nickname InGame
+                        @else
+                            Nama Lengkap
+                        @endif
+                        <span class="text-red-500">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -67,6 +72,7 @@
                         <img src="/placeholder.svg" alt="ID Preview"
                             class="h-12 w-auto object-cover rounded-lg border border-blue-quinary">
                     </div>
+                    <p class="text-sm text-gray-500 italic">*jpeg,png,jpg mask 2MB</p>
                 </div>
             </div>
         </div>
@@ -107,7 +113,11 @@
                         <div class="space-y-2 group">
                             <label
                                 class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                                Nama Lengkap
+                                @if($competition->slug == 'Ia1Dh6sZdQ')
+                                    Nickname InGame
+                                @else
+                                    Nama Lengkap
+                                @endif
                                 @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2))
                                     <span class="text-red-500">*</span>
                                 @endif
@@ -160,6 +170,7 @@
                                 <img src="/placeholder.svg" alt="ID Preview"
                                     class="h-12 w-auto object-cover rounded-lg border border-blue-quinary">
                             </div>
+                            <p class="text-sm text-gray-500 italic">*jpeg,png,jpg mask 2MB</p>
                         </div>
                     </div>
                 </div>
@@ -172,9 +183,9 @@
                 <label class="block text-sm font-medium text-blue-primary">
                     Abstract <span class="text-red-500">*</span>
                 </label>
-                <div class="flex items-center">
+                <div>
                     <label
-                        class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('members.0.identity') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
+                        class="w-full flex items-center justify-center px-4 py-3 rounded-lg border {{ $errors->has('work_abstract') ? 'border-red-500' : 'border-blue-quinary' }} bg-white hover:bg-blue-quinary/10 cursor-pointer transition-all group">
                         <svg xmlns="http://www.w3.org/2000/svg"
                             class="h-5 w-5 mr-2 text-blue-tertiary group-hover:text-purple-primary transition-colors"
                             viewBox="0 0 20 20" fill="currentColor">
@@ -184,11 +195,11 @@
                         </svg>
                         <span class="text-blue-tertiary group-hover:text-purple-primary transition-colors">Upload
                             Abstract</span>
-                        <input name="work_abstract" type="file" accept="pdf,doc,docx*" class="hidden member-file"
-                            data-index="0" />
+                        <input name="work_abstract" id="work_abstract_input" type="file" accept="pdf,doc,docx" class="hidden member-file"/>
                     </label>
-                    <span id="member_file_0" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                    <span id="work_abstract" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
+                <p class="text-sm text-gray-500 italic">*pdf,doc,docx maks 5MB</p>
             </div>
         @endif
 

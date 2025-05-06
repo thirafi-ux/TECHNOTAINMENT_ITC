@@ -58,7 +58,7 @@
 
         // Menampilkan nama file yang dipilih dan preview untuk logo
         document.getElementById('team_logo').addEventListener('change', function() {
-            const file = this.files[0];
+            let file = this.files[0];
             if (file) {
                 document.getElementById('team_logo_name').textContent = file.name;
 
@@ -71,6 +71,15 @@
                     img.src = e.target.result;
                 }
                 reader.readAsDataURL(file);
+            }
+        });
+
+        // Menampilkan nama file yang dipilih dan preview untuk abstract
+        document.getElementById('work_abstract_input').addEventListener('change', function() {
+            // Preview abstract text
+            let fileAbstract = this.files[0];
+            if (fileAbstract) {
+                document.getElementById('work_abstract').textContent = fileAbstract.name;
             }
         });
 

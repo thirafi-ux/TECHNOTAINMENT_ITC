@@ -16,7 +16,7 @@
             <div class="space-y-2 group">
                 <label for="team_name"
                     class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                    Nama Team <span class="text-red-500">*</span>
+                    Nama Team {{ $competition->slug == 'dZ4AnskCXj' ? '(isi nama lengkap)' : '' }}<span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -80,6 +80,7 @@
                         <img src="/placeholder.svg" alt="Logo Preview"
                             class="h-16 w-16 object-cover rounded-lg border border-blue-quinary">
                     </div>
+                    <p class="text-sm text-gray-500 italic">*jpeg,png,jpg maks 2MB</p>
                 </div>
             @endif
 
@@ -131,6 +132,7 @@
                     <img src="/placeholder.svg" alt="Invoice Preview"
                         class="h-16 w-auto object-cover rounded-lg border border-blue-quinary">
                 </div>
+                <p class="text-sm text-gray-500 italic">*jpeg,png,jpg maks 2MB</p>
             </div>
         @endif
 

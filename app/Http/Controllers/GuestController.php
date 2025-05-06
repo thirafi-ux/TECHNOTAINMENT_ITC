@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Resources\TeamResource;
 use App\Http\Resources\WorkResource;
@@ -146,18 +147,20 @@ class GuestController extends Controller
     public function registrationStore(Request $request)
     {
         try {
+            DB::beginTransaction();
+            
             $slug = $request->input('slug');
 
             // Validasi dasar yang selalu diperlukan
             $baseRules = [
                 'team_name' => 'required|string',
-                'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'team_logo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
                 'team_email' => 'required|string|email',
                 'team_contact' => 'required|string',
                 'team_instance' => 'in:YES,NO',
                 'team_instance_name' => 'nullable|string',
                 'slug' => 'required|exists:competitions,slug',
-                'team_invoice' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'team_invoice' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             ];
 
             if ($slug == 'dZ4AnskCXj') {
@@ -188,7 +191,7 @@ class GuestController extends Controller
             for ($i = 0; $i < $memberCount; $i++) {
                 $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5 || $slug == '7lTI2n5EDK' && $i == 2) ? 'nullable' : 'required';
                 $baseRules["members.$i.name"] = "$required|max:255";
-                $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg,gif|max:2048";
+                $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg|max:2048";
             }
 
             // Jalankan validasi
@@ -241,7 +244,7 @@ class GuestController extends Controller
 
             if (isset($validated['work_abstract'])) {
                 $workFile = $validated['work_abstract'];
-                $work_path = $workFile->store('works', 'public');
+                $work_path = $workFile->store('works/abstract/' . $request->team_name . '/', 'public');
 
                 unset($validated['work_abstract']);
             }
@@ -270,9 +273,12 @@ class GuestController extends Controller
                 ]); // buat work kosong
             };
 
+            DB::commit();
+
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::error('Error storing registration: ' . $e->getMessage());
             return back()->with('error', 'Terjadi kesalahan saat mendaftar. Silakan coba lagi.');
         }
