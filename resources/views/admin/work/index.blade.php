@@ -40,6 +40,12 @@
             </div>
         </div>
     </div>
+    <div class="flex items-center mb-5 space-x-1 md:space-x-4">
+        <a href="{{ route('work-deadlines.index') }}"
+            class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
+            Configure Deadline
+        </a>
+    </div>
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
             <thead class="bg-gray-50">

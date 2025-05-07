@@ -84,15 +84,19 @@
                     <strong>Status:</strong>
                     <span
                         class="font-semibold capitalize 
-                            @if($team->team_invoice_status === 'accept')
-                            {{ 'text-green-500' }}
-                            @elseif($team->team_invoice_status === 'decline')
-                            {{ 'text-red-500' }}
+                            @if($team->team_invoice)
+                                @if($team->team_invoice_status === 'accept')
+                                {{ 'text-green-500' }}
+                                @elseif($team->team_invoice_status === 'decline')
+                                {{ 'text-red-500' }}
+                                @else
+                                {{ 'text-yellow-500' }}
+                                @endif
                             @else
-                            {{ 'text-yellow-500' }}
+                                {{ 'text-gray-500' }}
                             @endif
                         ">
-                        {{ $team->team_invoice_status }}
+                        {{ $team->team_invoice ? $team->team_invoice_status : 'Belum ada' }}
                     </span>
                 </p>
                 <h3 class="text-xl font-bold text-blue-quinary mb-4 mt-4">Status Team</h3>
@@ -158,11 +162,11 @@
 
             <!-- Work Submission Section UI/UX -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
-                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final')
+                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final' && now() >= $karyaDanProposal->start_date && now() <= $karyaDanProposal->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         <div id="error-container"></div>
-                        <form id="pdf-upload-form" action="{{ route('work.store', $team->competition->slug) }}" method="POST" enctype="multipart/form-data"
+                        <form id="pdf-upload-form" action="{{ route('work.store', $team->team_id) }}" method="POST" enctype="multipart/form-data"
                             class="md:px-8 md:py-6 space-y-8">
                             @csrf
                             @method('PATCH')
@@ -246,6 +250,7 @@
                                             class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
                                             id="work" name="work" type="text" placeholder="https://contoh.sesuatu/" required />
                                     </div>
+                                    <p class="text-sm text-white">Karya harus berupa Link/URL</p>
                                     @error('work')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -267,10 +272,12 @@
                                             cursor-pointer hover:file:bg-indigo-100
                                             file:border file:border-gray-300
                                             text-black w-full px-4 py-3 rounded-lg border
-                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white
                                             {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            "
                                             id="work_proposal" name="work_proposal" type="file" required />
                                     </div>
+                                    <p class="text-sm text-white italic">*Format file harus PDF, Doc, atau Docx</p>
                                     @error('work_proposal')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -355,11 +362,11 @@
                             </button>
                         </form>
                     </div>
-                @elseif($team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final')
+                @elseif($team->works[0]->work && $team->works[0]->work_proposal && !$team->team_invoice && !$team->works[0]->work_ppt && $team->team_final_status == 'Final' && now() >= $ppt->start_date && now() <= $ppt->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         <div id="error-container"></div>
-                        <form id="pdf-upload-form" action="{{ route('work.store', $team->competition->slug) }}" method="POST" enctype="multipart/form-data"
+                        <form id="pdf-upload-form" action="{{ route('work.store', $team->team_id) }}" method="POST" enctype="multipart/form-data"
                             class="md:px-8 md:py-6 space-y-8">
                             @csrf
                             @method('PATCH')
@@ -432,6 +439,32 @@
                                     <h2 class="text-2xl font-semibold text-white">Upload Dokumen</h2>
                                 </div>
 
+                                <!-- Invoice File Upload -->
+                                <div>
+                                    <label for="team_invoice"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Upload Bukti Pembayaran <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="block text-sm
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-md
+                                            file:text-sm file:font-semibold
+                                            file:text-indigo-700
+                                            cursor-pointer hover:file:bg-indigo-100
+                                            file:border file:border-gray-300
+                                            text-black w-full px-4 py-3 rounded-lg border
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            id="team_invoice" name="team_invoice" type="file" accept="image/*" required />
+                                    </div>
+                                    <p class="text-sm italic">*Format file img, jpg, jpeg, png</p>
+                                    @error('team_invoice')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
                                 <!-- PPT File Upload -->
                                 <div>
                                     <label for="work_ppt"
@@ -450,8 +483,9 @@
                                             text-black w-full px-4 py-3 rounded-lg border
                                             focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
                                             {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
-                                            id="work_ppt" name="work_ppt" type="file" required />
+                                            id="work_ppt" name="work_ppt" type="file" accept=".ppt,.pptx" required />
                                     </div>
+                                    <p class="text-sm italic">*Format file PPTX atau PPT</p>
                                     @error('work_ppt')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
