@@ -16,18 +16,18 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach ($announcement as $anc)
                     <div
-                            class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] backdrop-blur-lg border border-white/10 hover:border-white/20 transition-all duration-500 hover:shadow-2xl hover:shadow-quaternary/20">
+                        class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] backdrop-blur-lg border border-white/10 hover:border-white/20 transition-all duration-500 hover:shadow-2xl hover:shadow-quaternary/20">
                         <div
                             class="absolute inset-0 bg-gradient-to-br from-quaternary/10 to-tertiary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                         </div>
-                        
+
                         <div class="relative p-6">
                             @if ($anc->announcement_photo)
-                            <div class="aspect-[16/9] mb-6 overflow-hidden rounded-2xl">
-                                <img src="{{ Storage::url($anc->announcement_photo) }}"
-                                    alt="{{ $anc->announcement_title }}" onclick="openModal(this.src)"
-                                    class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 cursor-pointer">
-                            </div>
+                                <div class="aspect-[16/9] mb-6 overflow-hidden rounded-2xl">
+                                    <img src="{{ Storage::url($anc->announcement_photo) }}"
+                                        alt="{{ $anc->announcement_title }}" onclick="openModal(this.src)"
+                                        class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 cursor-pointer">
+                                </div>
                             @endif
 
                             <div class="space-y-4">
@@ -44,6 +44,14 @@
                         </div>
                     </div>
                 @endforeach
+            </div>
+            <div class="flex justify-center mt-10">
+                <a href="/show-announcements"
+                    class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">
+                    Lihat Semua
+                    <x-icons.arrowRight width="20" height="20"
+                        class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                </a>
             </div>
         @else
             <div class="text-center p-8">
