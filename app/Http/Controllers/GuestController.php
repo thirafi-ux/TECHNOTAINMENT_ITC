@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\AnnouncementResource;
+use App\Http\Resources\EventResource;
 use App\Models\Team;
 use App\Models\Work;
 use App\Models\Event;
@@ -142,7 +144,7 @@ class GuestController extends Controller
     {
         try {
             DB::beginTransaction();
-            
+
             $slug = $request->input('slug');
 
             // Validasi dasar yang selalu diperlukan
@@ -290,7 +292,7 @@ class GuestController extends Controller
         if (!$work) {
             abort(404);
         }
-        
+
         // cek competition
         if(!$competition || $competition->conpetition_status == 'nonactive') {
             abort(404);
@@ -330,7 +332,7 @@ class GuestController extends Controller
                     'team_invoice.mimes' => 'Format file harus gambar',
                 ];
             }
-        
+
         // Web Design
         } else if ($competition->slug == 'I5njJtbe5J') {
             $baseRules = [
@@ -433,5 +435,25 @@ class GuestController extends Controller
     {
         Session::forget('Kf92xLmT1aZqW7bY4eU3');
         return redirect('/');
+    }
+
+    public function showAnnouncements()
+    {
+        $announcements = Announcement::with(['event'])->get();
+        $event = Event::where('event_status', 'active')->with(['competitions'])->first();
+
+        return view('guest.announcements', [
+            'announcements' => AnnouncementResource::collection($announcements),
+            'event' => new EventResource($event),
+        ]);
+    }
+
+    public function showAnnouncement(Announcement $announcement)
+    {
+        $announcement->load(['event']);
+
+        return view('guest.announcement', [
+            'announcement' => new AnnouncementResource($announcement),
+        ]);
     }
 }
