@@ -19,11 +19,11 @@ class Announcement extends Model
         'announcement_title',
         'announcement_photo',
         'announcement_description',
-        'competition_id',
+        'event_id',
     ];
 
-    public function competition(): BelongsTo
+    public function event(): BelongsTo
     {
-        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
+        return $this->belongsTo(Event::class, 'event_id', 'event_id');
     }
 }

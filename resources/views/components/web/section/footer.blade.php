@@ -1,20 +1,23 @@
 <footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800">
     <div
-        class="container flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-4 md:px-6">
-        <div class="lg:w-1/4">
+        class="container flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 gap-6 lg:flex-row lg:space-y-0 px-4 md:px-6">
+        <div class="lg:w-1/3">
             <div    
                 class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
                     @if($event)
                         <img src="{{ Storage::url($event->event_logo) }}" alt="Technotainment"
-                            class="w-12 h-12 rounded-full hover:opacity-90 transition-opacity duration-300">
+                            class="w-12 h-12 rounded-full object-cover hover:opacity-90 transition-opacity duration-300">
                     @endif
                 </div>
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
+            <p class="text-white mt-4 pr-4">
+                {{ $event ? $event->event_about : '' }}
+            </p>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:w-3/4">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8 lg:w-2/3">
             <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
                 <ul class="space-y-2">
@@ -30,17 +33,6 @@
                 </ul>
             </div>
             <div class="text-center sm:text-left">
-                <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">CONTACT US</h2>
-                <ul class="space-y-2">
-                    <li>
-                        <a href="mailto:technotainment.itc@gmail.com"
-                            class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
-                            technotainment.itc@gmail.com
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">PRESENTED BY</h2>
                 <div class="flex gap-3 items-center justify-center sm:justify-start">
                     <div class="block transform hover:scale-105 transition-transform duration-300">
@@ -53,21 +45,34 @@
                     </div>
                 </div>
             </div>
-            <div class="text-center sm:text-left">
-                <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">Social Media</h2>
-                <div class="flex space-x-6 items-center justify-center sm:justify-start">
-                    <a href="https://www.instagram.com/technotainment.itc" target="_blank"
-                        class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <x-icons.instagram width="26" height="26" />
-                    </a>
-                    <a href="https://www.youtube.com/@UKMFTITCTrunojoyo" target="_blank"
-                        class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <x-icons.youtube width="26" height="26" />
-                    </a>
-                    <a href="https://www.tiktok.com/@technotainment.itc" target="_blank"
-                        class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
-                        <x-icons.tiktok width="26" height="26" />
-                    </a>
+            <div class="text-center flex justify-between md:block sm:text-left md:space-y-4 col-span-2 md:col-span-1">
+                <div>
+                    <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">Social Media</h2>
+                    <div class="flex space-x-6 items-center justify-center sm:justify-start">
+                        <a href="https://www.instagram.com/technotainment.itc" target="_blank"
+                            class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
+                            <x-icons.instagram width="26" height="26" />
+                        </a>
+                        <a href="https://www.youtube.com/@UKMFTITCTrunojoyo" target="_blank"
+                            class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
+                            <x-icons.youtube width="26" height="26" />
+                        </a>
+                        <a href="https://www.tiktok.com/@technotainment.itc" target="_blank"
+                            class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
+                            <x-icons.tiktok width="26" height="26" />
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center sm:text-left">
+                    <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">CONTACT US</h2>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="mailto:technotainment.itc@gmail.com"
+                                class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
+                                technotainment.itc@gmail.com
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>

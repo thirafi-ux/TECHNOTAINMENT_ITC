@@ -19,11 +19,11 @@
                 id="announcement_description" name="announcement_description" />
 
             <!-- competition id -->
-            <input type="hidden" name="competition_id" id="competition_id" value="{{ request('competition_id') }}">
+            <input type="hidden" name="event_id" id="event_id" value="{{ request('event_id') }}">
 
             <!-- Submit Button -->
             <div class="flex justify-end">
-                <a href="{{ route('announcements.show', $competition_id) }}"
+                <a href="{{ route('announcements.show', $event_id) }}"
                     class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                     Cancel
                 </a>

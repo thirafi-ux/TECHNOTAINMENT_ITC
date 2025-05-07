@@ -28,6 +28,9 @@ class DatabaseSeeder extends Seeder
         // Buat satu event
         $event = Event::factory()->create();
 
+        // Buat 3 announcement untuk setiap competition
+        Announcement::factory(3)->create(['event_id' => $event->event_id]);
+
         $slugs = [
             "Ia1Dh6sZdQ",
             "dZ4AnskCXj",
@@ -80,9 +83,6 @@ class DatabaseSeeder extends Seeder
 
             // Buat 3 timeline untuk setiap competition
             Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
-
-            // Buat 3 announcement untuk setiap competition
-            Announcement::factory(3)->create(['competition_id' => $competition->competition_id]);
 
             $teams = Team::factory(3)
                 ->create(['competition_id' => $competition->competition_id])

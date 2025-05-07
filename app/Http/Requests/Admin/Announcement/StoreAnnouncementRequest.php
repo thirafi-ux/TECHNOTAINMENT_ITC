@@ -25,7 +25,7 @@ class StoreAnnouncementRequest extends FormRequest
             'announcement_title' => 'required|string|max:255',
             'announcement_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'announcement_description' => 'required|string',
-            'competition_id' => 'required|exists:competitions,competition_id',
+            'event_id' => 'required|exists:events,event_id',
         ];
     }
 }

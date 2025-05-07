@@ -1,5 +1,4 @@
 <x-layout>
-    {{-- <x-slot:favico>{{ Storage::url($event->event_logo) }}</x-slot:favico> --}}
     <x-web.section.navbar :event="$event" />
     <x-web.section.hero :mediaPartners="$mediaPartners" :event="$event" :sponsors="$sponsors" />
     @if ($event)

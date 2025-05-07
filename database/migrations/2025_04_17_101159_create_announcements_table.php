@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('announcement_title');
             $table->string('announcement_photo')->nullable();
             $table->longText('announcement_description');
-            $table->foreignId('competition_id')
-                ->constrained('competitions', 'competition_id');
+            $table->foreignId('event_id')
+                ->constrained('events', 'event_id');
             $table->timestamps();
         });
     }

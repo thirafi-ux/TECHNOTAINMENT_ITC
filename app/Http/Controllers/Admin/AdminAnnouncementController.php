@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Competition;
 use App\Models\Announcement;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
 use RealRashid\SweetAlert\Facades\Alert;
-use App\Http\Resources\CompetitionResource;
 use App\Http\Requests\Admin\Announcement\StoreAnnouncementRequest;
 use App\Http\Requests\Admin\Announcement\UpdateAnnouncementRequest;
+use App\Http\Resources\EventResource;
+use App\Models\Event;
 
 class AdminAnnouncementController extends Controller
 {
@@ -19,15 +19,15 @@ class AdminAnnouncementController extends Controller
      */
     public function index()
     {
-        $query = Competition::query();
+        $query = Event::query();
 
-        $competitions = $query
-            ->filter(request(['search', 'event', 'status', 'type']))
+        $event = $query
+            ->filter(request(['search', 'event', 'status']))
             ->paginate(10)
             ->onEachSide(1);
 
         return view('admin.announcement.index', [
-            'competitions' => CompetitionResource::collection($competitions)
+            'events' => EventResource::collection($event)
         ]);
     }
 
@@ -36,9 +36,9 @@ class AdminAnnouncementController extends Controller
      */
     public function create()
     {
-        $competition_id = request('competition_id');
+        $event_id = request('event_id');
 
-        return view('admin.announcement.create', ['competition_id' => $competition_id]);
+        return view('admin.announcement.create', ['event_id' => $event_id]);
     }
 
     /**
@@ -59,7 +59,7 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement created successfully');
 
-            return redirect()->route('announcements.show', $request->competition_id)
+            return redirect()->route('announcements.show', $request->event_id)
                 ->with('success', 'Announcement created successfully');
         } catch (\Exception $e) {
             // Log the error
@@ -68,7 +68,7 @@ class AdminAnnouncementController extends Controller
             Alert::error('Error', 'Something went wrong, please try again');
 
             // Redirect with error message
-            return redirect()->route('announcement.show', $request->competition_id)
+            return redirect()->route('announcement.show', $request->event_id)
                 ->with('error', 'Something went wrong, please try again');
         }
     }
@@ -76,12 +76,12 @@ class AdminAnnouncementController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Competition $competition, $competition_id)
+    public function show(Event $event, $event_id)
     {
-        $competition = Competition::with(['announcements'])->find($competition_id);
+        $event = Event::with(['announcements'])->find($event_id);
 
         return view('admin.announcement.show', [
-            'competition' => new CompetitionResource($competition),
+            'event' => new EventResource($event),
         ]);
     }
 
@@ -129,7 +129,7 @@ class AdminAnnouncementController extends Controller
 
             Alert::success('Success', 'Announcement updated successfully');
 
-            return redirect()->route('announcements.show', $announcement->competition_id)
+            return redirect()->route('announcements.show', $announcement->event_id)
                 ->with('success', 'Announcement updated successfully');
         } catch (\Exception $e) {
             Log::error("Error updating announcement: " . $e->getMessage());
@@ -137,7 +137,7 @@ class AdminAnnouncementController extends Controller
             Alert::error('Error', 'Something went wrong, please try again');
 
             // Redirect with error message
-            return redirect()->route('announcements.show', $announcement->competition_id)
+            return redirect()->route('announcements.show', $announcement->event_id)
                 ->with('error', 'Something went wrong, please try again');
         }
     }
@@ -148,11 +148,12 @@ class AdminAnnouncementController extends Controller
     public function destroy(Announcement $announcement)
     {
         try {
+            $event_id = $announcement->event_id;
             $announcement->delete();
 
             Alert::success('Success', 'Announcement deleted successfully');
 
-            return redirect()->route('announcements.index')->with('success', 'Announcement deleted successfully');
+            return redirect()->route('announcements.show', $event_id)->with('success', 'Announcement deleted successfully');
         } catch (\Exception $e) {
             Log::error('Error deleting announcement: ' . $e->getMessage());
 

@@ -44,18 +44,12 @@ class GuestController extends Controller
                 ->where('competition_type', 'Non-E-Sports')
                 ->with(['achievements'])
                 ->get();
-            $announcement = Announcement::whereHas(
-                'competition',
-                function ($query) {
-                    $query->where('competition_status', 'active')
-                        ->whereHas('event', function ($q) {
-                            $q->where('event_status', 'active');
-                        });
-                }
-            )->with(['competition' => function ($query) {
-                $query->where('competition_status', 'active');
-            }])
-                ->orderBy('created_at', 'desc')
+            $announcement = Announcement::whereHas('event',
+            function ($q) {
+                $q->where('event_status', 'active');
+            })
+                ->orderBy('updated_at', 'desc')
+                ->limit(3)
                 ->get();
             $data = [
                 'event' => $event,
@@ -100,7 +94,6 @@ class GuestController extends Controller
         $competition->load([
             'achievements',
             'timelines',
-            'announcements',
         ]);
 
         return view('guest.competition', [

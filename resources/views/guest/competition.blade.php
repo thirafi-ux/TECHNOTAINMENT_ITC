@@ -1,4 +1,5 @@
 <x-layout>
+    <x-web.section.navbar :event="$competition->event" />
     <div class="relative px-4 bg-gradient-to-br from-primary to-secondary min-h-screen py-16">
         <div class="relative z-10 container mx-auto">
             <div class="text-center mb-16">
