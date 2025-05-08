@@ -191,9 +191,9 @@
                                 <img src="{{ asset('images/bri-logo.png') }}" alt="BRI" class="h-8">
                             </div>
                             <div>
-                                <p class="text-quinary/80 text-sm font-medium">Bank BRI</p>
+                                <p class="text-quaternary text-sm font-medium">Bank BRI</p>
                                 <p class="text-quinary font-semibold">7060-3000-2000-000</p>
-                                <p class="text-quinary/90 text-sm">a/n RIZQITA MARTHA AMALIA</p>
+                                <p class="text-quinary text-sm">a/n RIZQITA MARTHA AMALIA</p>
                             </div>
                         </div>
                     </div>
@@ -204,9 +204,9 @@
                                 <img src="{{ asset('images/dana.png') }}" alt="Dana" class="h-8">
                             </div>
                             <div>
-                                <p class="text-quinary/80 text-sm font-medium">DANA</p>
+                                <p class="text-quaternary text-sm font-medium">DANA</p>
                                 <p class="text-quinary font-semibold">082140545290</p>
-                                <p class="text-quinary/90 text-sm">a/n TRISWANTI JANNATUL MA'WA</p>
+                                <p class="text-quinary text-sm">a/n TRISWANTI JANNATUL MA'WA</p>
                             </div>
                         </div>
                     </div>
