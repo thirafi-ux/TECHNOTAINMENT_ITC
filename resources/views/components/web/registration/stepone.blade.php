@@ -182,7 +182,7 @@
         </div>
         <div class="pt-4">
             <div class="bg-gradient-to-r from-blue-secondary to-blue-tertiary p-6 rounded-xl shadow-lg">
-                <h2 class="text-2xl font-bold text-quinary mb-4">Metode Pembayaran</h2>
+                <h2 class="text-2xl font-bold text-quinary mb-4">Metode Pembayaran :</h2>
                 <div class="space-y-4">
                     <div
                         class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
@@ -192,7 +192,7 @@
                             </div>
                             <div>
                                 <p class="text-quaternary text-sm font-medium">Bank BRI</p>
-                                <p class="text-quinary font-semibold">7060-3000-2000-000</p>
+                                <p class="text-quinary font-semibold">364901038435531</p>
                                 <p class="text-quinary text-sm">a/n RIZQITA MARTHA AMALIA</p>
                             </div>
                         </div>
