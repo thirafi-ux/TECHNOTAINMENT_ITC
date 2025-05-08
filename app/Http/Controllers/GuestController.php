@@ -277,7 +277,7 @@ class GuestController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Error storing registration: ' . $e->getMessage());
-            return back()->with('error', 'Terjadi kesalahan saat mendaftar. Silakan coba lagi.');
+            return back()->with('error', 'Terjadi kesalahan saat mendaftar. Silakan coba lagi. Mungkin E-Mail yang anda masukkan sudah terdaftar');
         }
     }
 

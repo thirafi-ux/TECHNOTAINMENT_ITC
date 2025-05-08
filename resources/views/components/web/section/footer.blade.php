@@ -77,10 +77,18 @@
                 <div class="text-center sm:text-left">
                     <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">CONTACT US</h2>
                     <ul class="space-y-2">
-                        <li>
+                        <li class="space-y-2">
                             <a href="mailto:technotainment.itc@gmail.com"
                                 class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
                                 technotainment.itc@gmail.com
+                            </a>
+                            <a href="/"
+                                class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
+                                0813-5260-2516 (ZAKI) 
+                            </a>
+                            <a href="/"
+                                class="text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
+                                0823-3145-9862 (MARTHA)
                             </a>
                         </li>
                     </ul>

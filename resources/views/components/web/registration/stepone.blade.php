@@ -1,8 +1,7 @@
 @props(['competition'])
 
 @if (session('error'))
-    <p class="text-md text-red-500">{{ session('error') }} Mungkin E-Mail yang anda masukkan sudah terdaftar atau
-        digunakan</p>
+    <p class="text-md text-red-500">{{ session('error') }}</p>
 @endif
 
 <div id="step-1" class="step-content active transition-all duration-500">
@@ -178,6 +177,9 @@
                         clip-rule="evenodd" />
                 </svg>
             </button>
+        </div>
+        <div class="pt-4 flex h-10 bg-red-500">
+
         </div>
     </div>
 </div>
