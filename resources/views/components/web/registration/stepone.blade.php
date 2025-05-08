@@ -15,7 +15,8 @@
             <div class="space-y-2 group">
                 <label for="team_name"
                     class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                    Nama Team {{ $competition->slug == 'dZ4AnskCXj' ? '(isi nama lengkap)' : '' }}<span class="text-red-500">*</span>
+                    Nama Team {{ $competition->slug == 'dZ4AnskCXj' ? '(isi nama lengkap)' : '' }}<span
+                        class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -125,7 +126,8 @@
                             bukti pembayaran</span>
                         <input id="team_invoice" name="team_invoice" type="file" accept="image/*" class="hidden" />
                     </label>
-                    <span id="team_invoice_name" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
+                    <span id="team_invoice_name"
+                        class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
                 <div id="invoice-preview" class="mt-2 hidden">
                     <img src="/placeholder.svg" alt="Invoice Preview"
@@ -178,8 +180,38 @@
                 </svg>
             </button>
         </div>
-        <div class="pt-4 flex h-10 bg-red-500">
-
+        <div class="pt-4">
+            <div class="bg-gradient-to-br from-blue-primary to-blue-secondary p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-quinary mb-4">Metode Pembayaran</h2>
+                <div class="space-y-4">
+                    <div
+                        class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-quinary p-2 rounded-lg">
+                                <img src="{{ asset('images/bri-logo.png') }}" alt="BRI" class="h-8">
+                            </div>
+                            <div>
+                                <p class="text-quinary/80 text-sm font-medium">Bank BRI</p>
+                                <p class="text-quinary font-semibold">7060-3000-2000-000</p>
+                                <p class="text-quinary/90 text-sm">a/n RIZQITA MARTHA AMALIA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-quinary p-2 rounded-lg">
+                                <img src="{{ asset('images/dana.png') }}" alt="Dana" class="h-8">
+                            </div>
+                            <div>
+                                <p class="text-quinary/80 text-sm font-medium">DANA</p>
+                                <p class="text-quinary font-semibold">082140545290</p>
+                                <p class="text-quinary/90 text-sm">a/n TRISWANTI JANNATUL MA'WA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
