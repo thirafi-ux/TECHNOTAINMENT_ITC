@@ -2,7 +2,7 @@
     <div class="w-full h-full bg-white shadow-lg rounded-3xl p-5">
         <h1 class="text-3xl font-semibold mb-4">Edit Team</h1>
 
-        @if ($errors->any())
+        {{-- @if ($errors->any())
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
                 <ul>
                     @foreach ($errors->all() as $error)
@@ -10,7 +10,7 @@
                     @endforeach
                 </ul>
             </div>
-        @endif
+        @endif --}}
 
         <!-- Team Info -->
         <div class="mb-6 bg-indigo-50 p-4 flex items-center gap-3">
@@ -89,6 +89,12 @@
                 </option>
                 <option value="Final" {{ old('team_final_status', $team->team_final_status) == 'Final' ? 'selected' : '' }}>
                     Final
+                </option>
+                <option value="Menang" {{ old('team_final_status', $team->team_final_status) == 'Menang' ? 'selected' : '' }}>
+                    Menang
+                </option>
+                <option value="Kalah" {{ old('team_final_status', $team->team_final_status) == 'Kalah' ? 'selected' : '' }}>
+                    Kalah
                 </option>
             </x-form.select>
 

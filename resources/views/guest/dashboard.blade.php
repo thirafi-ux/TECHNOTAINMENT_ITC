@@ -10,7 +10,7 @@
             <!-- Header -->
             <div class="text-center mb-10">
                 <h1 class="text-4xl md:text-5xl font-bold text-blue-quinary drop-shadow-lg">
-                    {{ $team->team_name }}
+                    {!! $team->team_name !!}
                 </h1>
                 <p class="mt-2 text-blue-quaternary text-lg">Dashboard Tim Kamu</p>
             </div>
@@ -25,7 +25,7 @@
                                 class="w-20 h-20 rounded-full object-cover border-4 border-white/20 shadow-md">
                         @endif
                         <div>
-                            <h2 class="text-xl font-semibold">{{ $team->team_name }}</h2>
+                            <h2 class="text-xl font-semibold">{!! $team->team_name !!}</h2>
                             <p class="text-sm text-blue-quaternary">{{ $team->team_email }}</p>
                         </div>
                     </div>
@@ -46,7 +46,7 @@
                     </div>
                     <div class="flex gap-x-4">
                         <a href="/"
-                        class="mt-2 block w-fit text-sm px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                        class="mt-2 block w-fit px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
                             Kembali ke Halaman Utama
                         </a>
                         <a href="{{ route('team.logout') }}"
@@ -109,10 +109,10 @@
                 </p>
             </div>
 
-            <!-- Work Submission list Section -->
+            <!-- Work Submission list Section ui/ux -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
                 <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
+                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal {{ $team->works[0]->work_proposal && $team->works[0]->work && $team->works[0]->work_abstract && $team->works[0]->work_title && $team->works[0]->work_ppt ? '(Lengkap)' : '' }}</h3>
                     <p class="text-blue-quaternary mb-2">
                         <strong>Abstract :</strong>
                         @if($team->works[0]->work_abstract)
@@ -125,11 +125,19 @@
                         @endif
                     </p>
                     <p class="text-blue-quaternary mb-2">
+                        <strong>Judul Karya :</strong>
+                        @if($team->works[0]->work_title)
+                            <span class="text-white">{{ $team->works[0]->work_title }}</span>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
+                    <p class="text-blue-quaternary mb-2">
                         <strong>Karya :</strong>
                         @if($team->works[0]->work)
                         <a href="{{ $team->works[0]->work }}" target="_blank"
                             class="text-white ml-2 underline hover:text-blue-quinary">
-                            Lihat Karya
+                            Lihat Karya (Figma)
                         </a>
                         @else
                         <span class="text-white ml-2">Belum ada</span>
@@ -158,13 +166,55 @@
                         @endif
                     </p>
                 </div>
+            <!-- Work Submission list Section ui/ux -->
+            @elseif($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === 'I5njJtbe5J')
+                <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Link Demo {{ $team->works[0]->work_link && $team->works[0]->work && $team->works[0]->work_title ? '(Lengkap)' : '' }}</h3>
+                    <p class="text-blue-quaternary mb-2">
+                        <strong>Judul Project :</strong>
+                        @if($team->works[0]->work_title)
+                        <span class="text-white">
+                            {{ $team->works[0]->work_title }}
+                        </span>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
+                    <p class="text-blue-quaternary mb-2">
+                        <strong>Link Demo :</strong>
+                        @if($team->works[0]->work_link)
+                        <a href="{{ $team->works[0]->work_link }}" target="_blank"
+                            class="text-white ml-2 underline hover:text-blue-quinary">
+                            Lihat Link Demo
+                        </a>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
+                    <p class="text-blue-quaternary mb-2">
+                        <strong>File Project :</strong>
+                        @if($team->works[0]->work)
+                        <a href="{{ Storage::url($team->works[0]->work) }}" target="_blank"
+                            class="text-white ml-2 underline hover:text-blue-quinary">
+                            Lihat File Project
+                        </a>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
+                </div>
             @endif
 
-            <!-- Work Submission Section UI/UX -->
+            <!-- Work Submission Section UI/UX Proposal, title & link -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
-                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && $team->team_final_status == 'Semi Final' && now() >= $karyaDanProposal->start_date && now() <= $karyaDanProposal->end_date)
+                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && !$team->works[0]->work_title && $team->works[0]->work_abstract && $team->team_final_status == 'Semi Final' && now() >= $karyaDanProposal->start_date && now() <= $karyaDanProposal->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
+                        @if(session('error'))
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                                {{ session('error') }}
+                            </div>
+                        @endif
                         <div id="error-container"></div>
                         <form id="pdf-upload-form" action="{{ route('work.store', $team->team_id) }}" method="POST" enctype="multipart/form-data"
                             class="md:px-8 md:py-6 space-y-8">
@@ -239,18 +289,34 @@
                                     <h2 class="text-2xl font-semibold text-white">Upload Dokumen</h2>
                                 </div>
 
+                                <!-- Judul Karya -->
+                                <div>
+                                    <label for="work_title"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Judul Karya <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work_title') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            id="work_title" name="work_title" type="text" value="{{ old('work_title') }}" required />
+                                    </div>
+                                    @error('work_title')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
                                 <!-- Work link Upload -->
                                 <div>
-                                    <label for="team_email"
+                                    <label for="work"
                                         class="block mb-6 text-sm font-medium text-white transition-colors">
                                         Link Karya <span class="text-red-500">*</span>
                                     </label>
                                     <div class="relative">
                                         <input
                                             class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
-                                            id="work" name="work" type="text" placeholder="https://contoh.sesuatu/" required />
+                                            id="work" name="work" type="text" placeholder="https://contoh.sesuatu/" value="{{ old('work') }}"  required />
                                     </div>
-                                    <p class="text-sm text-white">Karya harus berupa Link/URL</p>
+                                    <p class="text-sm text-white">Karya harus berupa Link/URL Figma</p>
                                     @error('work')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -275,9 +341,9 @@
                                             focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white
                                             {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
                                             "
-                                            id="work_proposal" name="work_proposal" type="file" required />
+                                            id="work_proposal" name="work_proposal" type="file" accept=".pdf" required />
                                     </div>
-                                    <p class="text-sm text-white italic">*Format file harus PDF, Doc, atau Docx</p>
+                                    <p class="text-sm text-white italic">*Format file harus PDF</p>
                                     @error('work_proposal')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -350,18 +416,20 @@
                                         </div>
 
                                         <div class="text-sm text-blue-tertiary">
-                                            <a class="underline" href="{{ Storage::url($team->competition->competition_guide_book) }}" target="_blank">Lihat ketentuan Proposal disini</a>
+                                            <a class="underline" href="{{ Storage::url(Storage::url($team->competition->competition_guide_book)) }}" target="_blank">Lihat ketentuan Proposal disini</a>
                                         </div>
                                     </div>
                                 </div> --}}
 
                             </div>
+                            <p class="text-white mt-2 italic">Harap diperhatikan ketika submit dokumen karena submit hanya bisa dilakukan satu kali. Lihat ketentuan lengkap di <a class="underline text-white" href="{{ Storage::url($team->competition->competition_guide_book) }}">Guide Book</a></p>
                             <button type="submit" name="submit"
                                 class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
                                 Kirim
                             </button>
                         </form>
                     </div>
+                <!-- Work Submission Section UI/UX PPT & Invoice -->
                 @elseif($team->works[0]->work && $team->works[0]->work_proposal && !$team->team_invoice && !$team->works[0]->work_ppt && $team->team_final_status == 'Final' && now() >= $ppt->start_date && now() <= $ppt->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
@@ -491,6 +559,7 @@
                                     @enderror
                                 </div>
                             </div>
+                            <p class="text-white mt-2 italic">Harap diperhatikan ketika submit dokumen karena submit hanya bisa dilakukan satu kali. Lihat ketentuan lengkap di <a class="underline text-white" href="{{ Storage::url($team->competition->competition_guide_book) }}">Guide Book</a></p>
                             <button type="submit" name="submit"
                                 class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
                                 Kirim
@@ -498,98 +567,152 @@
                         </form>
                     </div>
                 @endif
-            @elseif ($team->competition->slug === 'I5njJtbe5J')
-                <div class="mt-10 bg-blue-secondary/20 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Submit Karya & Link Demo</h3>
-
-                    <form action="/" method="POST" enctype="multipart/form-data" class="space-y-4">
-                        @csrf
-                        <div
-                            class="p-6 bg-white border border-blue-quinary rounded-xl space-y-4 shadow-sm hover:shadow-md transition-shadow">
-                            <div class="flex items-center">
-                                <div class="bg-blue-tertiary/10 rounded-full p-2 mr-3">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-tertiary"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                </div>
-                                <h3 class="text-lg font-medium text-blue-primary">File Karya <span
-                                        class="text-red-500">*</span></h3>
+            
+            <!-- Work Submission Section Web Design -->
+            @elseif ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === 'I5njJtbe5J')
+                @if(!$team->works[0]->work && !$team->works[0]->work_link && !$team->works[0]->work_title && $team->team_invoice_status === 'accept' && $team->team_final_status === 'Final' && now() >= $linkDanZip->start_date && now() <= $linkDanZip->end_date))
+                    <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Link Demo</h3>
+                        <div id="error-container"></div>
+                        @if(session('error'))
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                                {{ session('error') }}
                             </div>
+                        @endif
+                        <form action="{{ route('work.store', $team->team_id) }}" method="POST" enctype="multipart/form-data"
+                            class="md:px-8 md:py-6 space-y-8">
+                            @csrf
+                            @method('PATCH')
 
-                            <div class="space-y-4">
-                                <div class="border-2 border-dashed border-blue-quinary rounded-lg p-6 text-center"
-                                    id="work-dropzone">
-                                    <input type="file" name="work_file" id="work_file" accept="application/pdf"
-                                        class="hidden" />
-                                    <div class="space-y-2" id="work-upload-prompt">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            class="mx-auto h-12 w-12 text-blue-tertiary" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                                        </svg>
-                                        <p class="text-blue-tertiary">Drag & drop file PDF di sini atau <span
-                                                class="text-purple-primary font-medium cursor-pointer">browse</span>
-                                        </p>
-                                        <p class="text-sm text-blue-tertiary/70">Maksimal 10MB</p>
-                                    </div>
+                            <input type="hidden" name="team_token" id="token" value="{{ $team->team_token }}">
 
-                                    <div id="work-file-preview" class="hidden">
-                                        <div
-                                            class="flex items-center justify-between bg-blue-quinary/20 p-3 rounded-lg">
-                                            <div class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-8 w-8 text-red-500 mr-3" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                                </svg>
-                                                <div class="text-left">
-                                                    <p class="font-medium text-blue-primary" id="work-file-name">
-                                                        work.pdf</p>
-                                                    <p class="text-sm text-blue-tertiary" id="work-file-size">
-                                                        0 KB
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <button type="button" id="work-file-remove"
-                                                class="text-red-500 hover:text-red-700 transition-colors">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+                            <!-- Team Information Section -->
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="h-10 w-1 bg-blue-primary rounded-full"></div>
+                                    <h2 class="text-2xl font-semibold text-white">Informasi Tim</h2>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2 group">
+                                        <label for="team_name"
+                                            class="block text-sm font-medium text-white transition-colors">
+                                            Nama Team <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input
+                                                class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('team_name') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                                id="team_name" name="team_name" type="text"
+                                                placeholder="Masukkan nama tim" value="{{ $team->team_name }}" required />
+                                            <div
+                                                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black"
                                                     viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fill-rule="evenodd"
-                                                        d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                                                        clip-rule="evenodd" />
+                                                    <path
+                                                        d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
                                                 </svg>
-                                            </button>
+                                            </div>
                                         </div>
+                                        @error('team_name')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div class="space-y-2 group">
+                                        <label for="team_email"
+                                            class="block text-sm font-medium text-white transition-colors">
+                                            Email <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input
+                                                class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('team_email') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                                id="team_email" name="team_email" type="email"
+                                                placeholder="email@example.com" value="{{ $team->team_email }}" required />
+                                            <div
+                                                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-black"
+                                                    viewBox="0 0 20 20" fill="currentColor">
+                                                    <path
+                                                        d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        @error('team_email')
+                                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                        @enderror
                                     </div>
                                 </div>
-                                <div class="text-sm text-blue-tertiary">
-                                    <p>File work harus berisi:</p>
-                                    <ul class="list-disc pl-5 mt-1 space-y-1">
-                                        <li>Dokumentasi proses pengerjaan</li>
-                                        <li>Screenshot hasil akhir</li>
-                                        <li>Penjelasan singkat tentang karya</li>
-                                    </ul>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="h-10 w-1 bg-blue-primary rounded-full"></div>
+                                    <h2 class="text-2xl font-semibold text-white">Upload Dokumen</h2>
+                                </div>
+                                <div>
+                                    <label for="work_title"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Judul Project <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work_title') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            id="work_title" name="work_title" type="text" required />
+                                    </div>
+                                    @error('work_title')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <label for="work_link"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Link Demo Project (GitHub) <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work_link') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            id="work_link" name="work_link" type="text" placeholder="https://contoh.sesuatu/" required />
+                                    </div>
+                                    <p class="text-sm text-white">Demo project harus berupa Link/URL GitHub (contoh: https://github.com/user/repo)</p>
+                                    @error('work_link')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <label for="work"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Upload File Project <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="block text-sm
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-md
+                                            file:text-sm file:font-semibold
+                                            file:text-indigo-700
+                                            cursor-pointer hover:file:bg-indigo-100
+                                            file:border file:border-gray-300
+                                            text-black w-full px-4 py-3 rounded-lg border
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white
+                                            {{ $errors->has('work') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            "
+                                            id="work" name="work" type="file" accept=".zip,.rar,.7z" required />
+                                    </div>
+                                    <p class="text-sm text-white italic">*Format file harus ZIP, RAR atau 7z</p>
+                                    @error('work')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
                                 </div>
                             </div>
-                        </div>
-                        <div>
-                            <label for="link_demo" class="block text-sm font-medium text-blue-quaternary mb-1">Link
-                                Demo</label>
-                            <input type="url" name="link_demo" id="link_demo"
-                                placeholder="https://contoh.com/demo"
-                                class="w-full p-2 rounded bg-white/20 text-white">
-                        </div>
-                        <button type="submit"
-                            class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary rounded text-white transition">
-                            Kirim
-                        </button>
-                    </form>
-                </div>
+                            <p class="text-white mt-2 italic">Harap diperhatikan ketika submit dokumen karena submit hanya bisa dilakukan satu kali. Lihat ketentuan lengkap di <a class="underline text-white" href="{{ Storage::url($team->competition->competition_guide_book) }}">Guide Book</a></p>
+                            <button type="submit"
+                                class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary rounded text-white transition">
+                                Kirim
+                            </button>
+                        </form>
+                    </div>
+                @endif
             @endif
 
 

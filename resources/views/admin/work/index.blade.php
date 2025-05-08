@@ -1,4 +1,5 @@
 <x-admin.layout header="Works">
+    {{-- {{ dd(\Carbon\Carbon::parse(now())->format('Y-m-d H:i:s')) }} --}}
     <div class="flex items-center justify-end mb-5 space-x-1 md:space-x-4">
         <div class="flex items-center justify-end flex-wrap space-x-1 md:space-x-2">
             <label for="status" class="text-sm font-medium text-gray-700">Competition Status:</label>

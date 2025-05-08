@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\AnnouncementResource;
-use App\Http\Resources\EventResource;
+use Carbon\Carbon;
 use App\Models\Team;
 use App\Models\Work;
 use App\Models\Event;
@@ -19,11 +18,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Resources\TeamResource;
 use App\Http\Resources\WorkResource;
+use App\Http\Resources\EventResource;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\CompetitionResource;
+use App\Http\Resources\AnnouncementResource;
 
 class GuestController extends Controller
 {
@@ -307,14 +308,17 @@ class GuestController extends Controller
         if ($competition->slug == '7lTI2n5EDK') {
             if(isset($request->work) && isset($request->work_proposal)) {
                 $baseRules = [
-                    'work' => 'required|string|url',
-                    'work_proposal' => 'required|file|mimes:pdf,doc,docx|max:5000',
+                    'work' => 'required|string|url|regex:/^https:\/\/(www\.)?figma\.com\/.+$/',
+                    'work_title' => 'required|string',
+                    'work_proposal' => 'required|file|mimes:pdf|max:5000',
                 ];
                 $errorText = [
                     'work.required' => 'Karya harus diisi',
                     'work.url' => 'Karya harus berupa Link/URL',
+                    'work.regex' => 'Karya harus berupa link Figma yang valid (misal: https://www.figma.com/...)',
+                    'work_title' => 'Judul karya harus diisi',
                     'work_proposal.required' => 'Proposal harus diisi',
-                    'work_proposal.mimes' => 'Format file harus PDF, DOC, DOCX',
+                    'work_proposal.mimes' => 'Format file harus PDF',
                 ];
             } elseif(isset($request->work_ppt) && isset($request->team_invoice)) {
                 $baseRules = [
@@ -334,34 +338,56 @@ class GuestController extends Controller
             }
 
         // Web Design
-        } else if ($competition->slug == 'I5njJtbe5J') {
-            $baseRules = [
-                'work' => 'required|file|mimes:zip',
-            ];
-            $errorText = [
-                'work.required' => 'Work harus diisi',
-            ];
+        } elseif ($competition->slug == 'I5njJtbe5J') {
+            if(isset($request->work) && isset($request->work_link)) {
+                $baseRules = [
+                    'work' => 'required|file|mimes:zip,rar,7z',
+                    'work_title' => 'required|string',
+                    'work_link' => 'required|string|url|regex:/^https?:\/\/(www\.)?github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/',
+                ];
+                $errorText = [
+                    'work.required' => 'File Project harus diisi',
+                    'work.mimes' => 'Format file harus ZIP, RAR atau 7z',
+                    'work_title.required' => 'Judul Project harus diisi',
+                    'work_link.required' => 'Link Project harus diisi',
+                    'work_link.url' => 'Link Project harus berupa Link/URL',
+                    'work_link.regex' => 'Link Project harus berupa Link Github',
+                ];
+            }
         }
 
-        
-        if ($request->hasFile('work') && $request->hasFile('work_proposal')) {
-            $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
-            $workPath = $request->file('work')->store($team->team_name . '/work', 'public');
-            $validated['work'] = $workPath;
-            $workProposalPath = $request->file('work_proposal')->store($team->team_name.'/work-proposal', 'public');
-            $validated['work_proposal'] = $workProposalPath;
-            $work->update($validated);
-        }
-
-        if ($request->hasFile('work_ppt') && $request->hasFile('team_invoice')) {
-            $validatedPPT = Validator::make(['work_ppt' => $request->file('work_ppt')], $baseRules, $errorText)->validate();
-            $validatedInvoice = Validator::make(['team_invoice' => $request->file('team_invoice')], $teamRule, $teamError)->validate();
-            $workPPT = $request->file('work_ppt')->store($team->team_name.'/work-ppt', 'public');
-            $teamInvoice = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
-            $validatedPPT['work_ppt'] = $workPPT;
-            $validatedInvoice['team_invoice'] = $teamInvoice;
-            $work->update($validatedPPT);
-            Team::where('team_id', $team->team_id)->update($validatedInvoice);
+        if($competition->slug == '7lTI2n5EDK') {
+            if ($request->has('work') && $request->hasFile('work_proposal')) {
+                $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
+                $validated['work'] = $request->work;
+                $workProposalPath = $request->file('work_proposal')->store('works/' . Str::slug($team->team_name) . '/work-proposal', 'public');
+                $validated['work_proposal'] = $workProposalPath;
+                $work->update($validated);
+            } elseif ($request->hasFile('work_ppt') && $request->hasFile('team_invoice')) {
+                $validatedPPT = Validator::make(['work_ppt' => $request->file('work_ppt')], $baseRules, $errorText)->validate();
+                $validatedInvoice = Validator::make(['team_invoice' => $request->file('team_invoice')], $teamRule, $teamError)->validate();
+                $workPPT = $request->file('work_ppt')->store('works/' . Str::slug($team->team_name) .'/work-ppt', 'public');
+                $teamInvoice = Storage::disk('local')->put('works/' . Str::slug($request->team_name) . '/team-invoice', $request->file('team_invoice'));
+                $validatedPPT['work_ppt'] = $workPPT;
+                $validatedInvoice['team_invoice'] = $teamInvoice;
+                $work->update($validatedPPT);
+                Team::where('team_id', $team->team_id)->update($validatedInvoice);
+            } else {
+                dd('uiux');
+                return redirect()->route('team.dashboard')->with('error', 'Dokumen gagal disubmit! Periksa kembali dokumen yang anda submit.');
+            }
+        }elseif($competition->slug == 'I5njJtbe5J') {
+            if ($request->hasFile('work') && $request->has('work_link')) {
+                $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
+                $workPath = $request->file('work')->store('works/' . Str::slug($team->team_name) . '/work-zip', 'public');
+                $validated['work'] = $workPath;
+                $validated['work_link'] = $request->work_link;
+                $validated['work_title'] = $request->work_title;
+                $work->update($validated);
+            } else {
+                dd('wd');
+                return redirect()->route('team.dashboard')->with('error', 'Dokumen gagal disubmit! Periksa kembali dokumen yang anda submit.');
+            }
         }
 
         return redirect()->route('team.dashboard')->with('success', 'Work berhasil disubmit!');

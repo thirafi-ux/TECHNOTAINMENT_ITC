@@ -195,11 +195,11 @@
                         </svg>
                         <span class="text-blue-tertiary group-hover:text-purple-primary transition-colors">Upload
                             Abstract</span>
-                        <input name="work_abstract" id="work_abstract_input" type="file" accept="pdf,doc,docx" class="hidden member-file"/>
+                        <input name="work_abstract" id="work_abstract_input" type="file" accept=".pdf" class="hidden member-file"/>
                     </label>
                     <span id="work_abstract" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
-                <p class="text-sm text-gray-500 italic">*pdf,doc,docx maks 5MB</p>
+                <p class="text-sm text-gray-500 italic">*pdf maks 5MB</p>
             </div>
         @endif
 

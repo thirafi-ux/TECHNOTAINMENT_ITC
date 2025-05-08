@@ -16,9 +16,21 @@
                 Back
             </a>
             <a href="{{ route('teams.edit', $team->team_id) }}"
-                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mr-2">
                 Edit Team
             </a>
+            @if($team->competition->slug == '7lTI2n5EDK' || $team->competition->slug == 'I5njJtbe5J')
+                <a href="{{ route('works.show', $team->works[0]->work_id) }}"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    See Work
+                </a>
+            @endif
+        </div>
+        {{-- datetime --}}
+        <div>
+            <!-- Regist At -->
+            <p class="text-sm font-medium text-gray-700">Regist At</p>
+            <span class="text-gray-400">{{ $team->created_at->format('d M Y') }}</span>
         </div>
     </div>
 
