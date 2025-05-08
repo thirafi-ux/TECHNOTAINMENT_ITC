@@ -20,16 +20,27 @@
         <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8 lg:w-2/3">
             <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
-                <ul class="space-y-2">
-                    @foreach ($event->competitions as $competition)
+                @if($event)
+                    <ul class="space-y-2">
+                        @foreach ($event->competitions as $competition)
+                            <li>
+                                <a href="{{ '/competition/' . $competition->slug }}"
+                                    class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
+                                    {{ $competition->competition_name }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <ul class="space-y-2">
                         <li>
-                            <a href="{{ '/competition/' . $competition->slug }}"
+                            <a href="#"
                                 class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
-                                {{ $competition->competition_name }}
+                                Tidak ada Kompetisi
                             </a>
                         </li>
-                    @endforeach
-                </ul>
+                    </ul>
+                @endif
             </div>
             <div class="text-center sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">PRESENTED BY</h2>
