@@ -154,7 +154,7 @@
                         <h1 class="text-4xl md:text-5xl font-bold text-white">Announcements</h1>
                     </div>
                     <p class="text-quaternary text-lg max-w-2xl mx-auto">
-                        Stay updated with the latest news and upcoming events
+                        Tetap update dan ikuti perkembangan terbaru dari event kami.
                     </p>
                 </div>
             </div>
@@ -180,13 +180,15 @@
                         <!-- Decorative top bar -->
                         <div class="h-2 bg-gradient-to-r from-tertiary to-quaternary"></div>
 
-                        @if ($announcement->announcement_photo)
-                            <div class="h-48 overflow-hidden">
-                                <img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                                    src="{{ $announcement->announcement_photo }}"
-                                    alt="{{ $announcement->announcements_title }}">
-                            </div>
-                        @endif
+                        <div class="h-48 overflow-hidden flex text-center items-center">
+                            @if ($announcement->announcement_photo)
+                            <img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                src="{{ Storage::url($announcement->announcement_photo) }}"
+                                alt="{{ $announcement->announcements_title }}">
+                            @else 
+                                <p class="w-full text center">Tidak ada gambar</p>
+                            @endif
+                        </div>
 
                         <div class="p-6">
                             @if (isset($announcement->event) && $announcement->event)

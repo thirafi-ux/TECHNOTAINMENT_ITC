@@ -465,7 +465,7 @@ class GuestController extends Controller
 
     public function showAnnouncements()
     {
-        $announcements = Announcement::with(['event'])->get();
+        $announcements = Announcement::with(['event'])->orderByDesc('updated_at')->get();
         $event = Event::where('event_status', 'active')->with(['competitions'])->first();
 
         return view('guest.announcements', [
