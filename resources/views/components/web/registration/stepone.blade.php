@@ -181,13 +181,13 @@
             </button>
         </div>
         <div class="pt-4">
-            <div class="bg-gradient-to-br from-blue-primary to-blue-secondary p-6 rounded-xl shadow-lg">
+            <div class="bg-gradient-to-r from-blue-secondary to-blue-tertiary p-6 rounded-xl shadow-lg">
                 <h2 class="text-2xl font-bold text-quinary mb-4">Metode Pembayaran</h2>
                 <div class="space-y-4">
                     <div
                         class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
                         <div class="flex items-center space-x-4">
-                            <div class="bg-quinary p-2 rounded-lg">
+                            <div class="bg-white p-2 rounded-lg">
                                 <img src="{{ asset('images/bri-logo.png') }}" alt="BRI" class="h-8">
                             </div>
                             <div>
@@ -200,7 +200,7 @@
                     <div
                         class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
                         <div class="flex items-center space-x-4">
-                            <div class="bg-quinary p-2 rounded-lg">
+                            <div class="bg-white p-2 rounded-lg">
                                 <img src="{{ asset('images/dana.png') }}" alt="Dana" class="h-8">
                             </div>
                             <div>
