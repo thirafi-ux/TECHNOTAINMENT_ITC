@@ -226,5 +226,8 @@
                 Daftar Sekarang
             </button>
         </div>
+        <div class="pt-4 flex h-10 bg-red-500">
+
+        </div>
     </div>
 </div>

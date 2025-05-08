@@ -21,7 +21,7 @@
             </div>
 
             <nav class="flex flex-col space-y-4 relative">
-                <a href="#home" data-section="home"
+                <a id="nav-link" href="{{ request()->path() == '/' ? '#home' : '/' }}" data-section="home"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.dashboard class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Home</span>
@@ -31,7 +31,7 @@
 
                 @if($event)
 
-                <a href="#about" data-section="about"
+                <a id="nav-link" href="/#about" data-section="about"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.info class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">About</span>
@@ -39,7 +39,7 @@
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>
 
-                <a href="#competition" data-section="competition"
+                <a id="nav-link" href="/#competition" data-section="competition"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.trophy class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Competition</span>
@@ -47,7 +47,7 @@
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>
 
-                <a href="#announcement" data-section="announcement"
+                <a id="nav-link" href="/#announcement" data-section="announcement"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.announcement class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Announcement</span>
@@ -57,7 +57,7 @@
 
                 @endif
 
-                <a href="#footer" data-section="footer"
+                <a id="nav-link" href="#footer" data-section="footer"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.team class="text-quaternary group-hover:text-quinary mr-4" />
                     <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Contact</span>
@@ -69,10 +69,9 @@
             @if($event)
 
             <div class="mt-auto">
-                <a href="#competition" data-section="competition"
+                <a href="{{ route('team.login') }}" data-section="competition" id="toLoginHamburger"
                     class="mobile-link w-full flex items-center justify-center gap-3 p-5 rounded-2xl bg-gradient-to-r from-quaternary to-quinary hover:from-quinary hover:to-quaternary transition-all duration-500 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-quaternary/20">
-                    <x-icons.userAdd class="text-secondary" />
-                    <span class="text-secondary font-bold text-lg">Daftar Sekarang</span>
+                    <span class="text-secondary font-bold text-lg">Login</span>
                 </a>
             </div>
 
