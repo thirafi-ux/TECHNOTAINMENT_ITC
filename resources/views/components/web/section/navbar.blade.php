@@ -67,8 +67,8 @@
     <script>
         const navLink = document.querySelectorAll('#nav-link');
         navLink.forEach(link => {
-            link.addEventListener('click', () => {
-                document.location.herf = link.href;
+            link.addEventListener('click', (e) => {
+                document.location.href = link.href;
             })
         });
         document.querySelectorAll('.nav-link').forEach(anchor => {
@@ -101,6 +101,13 @@
         const toLogin = document.getElementById('toLogin');
         if(toLogin) {
             toLogin.addEventListener('click', () => {
+                document.location.href = "{{ route('team.login') }}";
+            })
+        }
+
+        const toLoginHamburger = document.getElementById('toLoginHamburger');
+        if(toLoginHamburger) {
+            toLoginHamburger.addEventListener('click', () => {
                 document.location.href = "{{ route('team.login') }}";
             })
         }
