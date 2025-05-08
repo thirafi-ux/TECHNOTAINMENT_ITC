@@ -29,6 +29,11 @@ class Event extends Model
         return $this->hasMany(Competition::class, 'event_id', 'event_id');
     }
 
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(Announcement::class, 'event_id', 'event_id');
+    }
+
     public function scopeFilter(Builder $query, array $filters): void
     {
         $query
@@ -36,6 +41,13 @@ class Event extends Model
                 $filters['search'] ?? false,
                 fn($query, $search) =>
                 $query->where('event_name', 'like', '%' . $search . '%')
+            );
+        
+        $query
+            ->when(
+                $filters['status'] ?? false,
+                fn($query, $status) =>
+                $query->where('event_status', $status)
             );
     }
 }

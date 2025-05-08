@@ -21,7 +21,6 @@ class EventResource extends JsonResource
             'event_theme' => $this->event_theme,
             'event_about' => $this->event_about,
             'event_description' => $this->event_description,
-            'event_information' => $this->event_information,
             'event_year' => $this->event_year,
             'event_status' => $this->event_status
         ];

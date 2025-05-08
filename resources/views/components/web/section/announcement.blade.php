@@ -14,12 +14,7 @@
 
         @if ($announcement->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @php
-                    $latestAnnouncements = $announcement->groupBy('competition_id')->map(function ($group) {
-                        return $group->sortByDesc('created_at')->first();
-                    });
-                @endphp
-                @foreach ($latestAnnouncements as $anc)
+                @foreach ($announcement as $anc)
                     <div
                         class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] backdrop-blur-lg border border-white/10 hover:border-white/20 transition-all duration-500 hover:shadow-2xl hover:shadow-quaternary/20">
                         <div
@@ -27,36 +22,47 @@
                         </div>
 
                         <div class="relative p-6">
-                            @if ($anc->announcement_photo)
-                                <div class="aspect-[16/9] mb-6 overflow-hidden rounded-2xl">
+                            <div class="aspect-[16/9] mb-6 flex text-center items-center overflow-hidden rounded-2xl">
+                                @if ($anc->announcement_photo)
                                     <img src="{{ Storage::url($anc->announcement_photo) }}"
                                         alt="{{ $anc->announcement_title }}" onclick="openModal(this.src)"
                                         class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 cursor-pointer">
-                                </div>
-                            @endif
+                                @else
+                                    <p class="text-quaternary w-full">No Image</p>
+                                @endif
+                            </div>
 
                             <div class="space-y-4">
+                                <h3
+                                    class="text-xl line-clamp-1 font-bold text-quaternary group-hover:text-quinary transition-colors duration-300">
+                                    {{ $anc->announcement_title }}
+                                </h3>
                                 <div class="flex items-center justify-between">
-                                    <span
-                                        class="px-4 py-1.5 rounded-full text-sm font-medium bg-quaternary/15 text-quaternary backdrop-blur-xl border border-quaternary/20">
-                                        {{ $anc->competition->competition_name }}
-                                    </span>
+                                    <a href="/show-announcements/{{ $anc->announcement_id }}"
+                                        class="text-quinary/80 font-medium flex items-center hover:text-tertiary transition-colors duration-200">
+                                        Read More
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
                                     <time class="text-sm text-quinary/80 font-medium">
                                         {{ $anc->created_at->format('d M Y') }}
                                     </time>
                                 </div>
-
-                                <h3
-                                    class="text-xl font-bold text-quaternary group-hover:text-quinary transition-colors duration-300">
-                                    {{ $anc->announcement_title }}
-                                </h3>
-                                <p class="text-quinary/80 text-sm">
-                                    {{ Str::limit($anc->announcement_description) }}
-                                </p>
                             </div>
                         </div>
                     </div>
                 @endforeach
+            </div>
+            <div class="flex justify-center mt-10">
+                <a href="/show-announcements"
+                    class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">
+                    Lihat Semua
+                    <x-icons.arrowRight width="20" height="20"
+                        class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                </a>
             </div>
         @else
             <div class="text-center p-8">
@@ -78,7 +84,9 @@
                     </path>
                 </svg>
             </button>
-            <img id="modalImage" class="max-h-[80vh] w-auto mx-auto object-contain rounded-lg shadow-2xl">
+            <div>
+                <img id="modalImage" class="max-h-[80vh] w-auto mx-auto object-contain rounded-lg shadow-2xl">
+            </div>
         </div>
     </div>
 

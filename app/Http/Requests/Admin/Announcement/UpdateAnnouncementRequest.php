@@ -26,7 +26,7 @@ class UpdateAnnouncementRequest extends FormRequest
             'announcement_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'announcement_description' => 'required|string',
             'delete_photo_status' => 'nullable|in:a8Zx9BdL1mP0QwE',
-            'competition_id' => 'required|exists:competitions,competition_id',
+            'event_id' => 'required|exists:events,event_id',
         ];
     }
 }

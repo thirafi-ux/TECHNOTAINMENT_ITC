@@ -3,11 +3,11 @@
         <!-- Competition Info -->
         <div class="flex items-center flex-col md:flex-row mb-6 bg-indigo-50 p-4 rounded-xl gap-4">
             <div class="flex-shrink-0">
-                <img class="h-20 md:h-28 object-cover" src="{{ Storage::url($competition->competition_logo) }}" alt="{{ $competition->competition_name }}">
+                <img class="h-20 md:h-28 object-cover" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
             </div>
             <div>
-                <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $competition->competition_name }}</h2>
-                <p>{{ $competition->competition_description }}</p>
+                <h2 class="text-xl font-semibold text-indigo-800 mb-2">{{ $event->event_name }}</h2>
+                <p>{{ $event->event_about }}</p>
             </div>
         </div>
 
@@ -17,7 +17,7 @@
                 class="bg-gray-200 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 mr-2">
                 Back
             </a>
-            <button type="button" onclick="addAnnouncement({{ $competition->competition_id }})"
+            <button type="button" onclick="addAnnouncement({{ $event->event_id }})"
                 class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
@@ -42,7 +42,7 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                    @forelse($competition->announcements as $announcement)
+                    @forelse($event->announcements as $announcement)
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4">
                                 <div class="flex items-center">
@@ -122,8 +122,8 @@
     </div>
 
     <script>
-        function addAnnouncement(competitionId) {
-            const url = `/announcements/create?competition_id=${competitionId}`;
+        function addAnnouncement(eventId) {
+            const url = `/announcements/create?event_id=${eventId}`;
             let params = new URLSearchParams(url.search);
             window.location.href = url;
         }

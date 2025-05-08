@@ -28,6 +28,8 @@ class UpdateTeamRequest extends FormRequest
             'team_contact' => 'required|string',
             'team_instance' => 'in:YES,NO',
             'team_instance_name' => 'nullable|string',
+            'team_final_status' => 'required|in:Penyisihan,Semi Final,Final,Menang,Kalah',
+            'team_invoice_status' => 'required|in:decline,pending,accept',
         ];
     }
 }

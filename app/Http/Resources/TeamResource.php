@@ -23,10 +23,11 @@ class TeamResource extends JsonResource
             'team_contact' => $this->team_contact,
             'team_instance' => $this->team_instance,
             'team_instance_name' => $this->team_instance_name,
+            'team_final_status' => $this->team_final_status,
+            'team_invoice' => $this->team_invoice,
+            'team_invoice_status' => $this->team_invoice_status,
             'competition' => new CompetitionResource($this->competition),
             'members' => MemberTeamResource::collection($this->members),
-            'invoice' => $this->team_invoice,
-            'invoice_status' => $this->team_invoice_status
         ];
     }
 }

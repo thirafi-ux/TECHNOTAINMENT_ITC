@@ -23,11 +23,11 @@ return new class extends Migration
             $table->longText('competition_description');
             $table->longText('competition_information');
             $table->string('competition_instance_level');
+            $table->string('competition_guide_book');
             $table->enum('competition_status', ['active', 'nonactive'])->default('nonactive');
             $table->integer('competition_fee');
             $table->foreignId('event_id')
                 ->constrained('events', 'event_id');
-            $table->string('competition_guide_book');
             $table->timestamps();
         });
     }

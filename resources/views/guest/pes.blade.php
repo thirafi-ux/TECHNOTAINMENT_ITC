@@ -56,24 +56,6 @@
             instanceNameContainer.classList.add('hidden');
         });
 
-        // Menampilkan nama file yang dipilih dan preview untuk logo
-        document.getElementById('team_logo').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                document.getElementById('team_logo_name').textContent = file.name;
-
-                // Preview image
-                const preview = document.getElementById('logo-preview');
-                preview.classList.remove('hidden');
-                const img = preview.querySelector('img');
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    img.src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
         // Menampilkan nama file yang dipilih dan preview untuk invoice
         document.getElementById('team_invoice').addEventListener('change', function() {
             const file = this.files[0];
@@ -367,9 +349,21 @@
                             const li = document.createElement('li');
                             li.textContent = `KTP/Kartu Pelajar Anggota ${i} harus diisi karena nama telah diisi`;
                             errorList.appendChild(li);
-                            memberIdentity.parentElement.classList.add('border-red-500');
+                            memberIdentity.classList.add('border-red-500');
                         } else {
                             memberIdentity.parentElement.classList.remove('border-red-500');
+                        }
+                    } else if (memberIdentity || memberIdentity.files.length !== 0) {
+                        memberIdentity.parentElement.classList.remove('border-red-500');
+
+                        if (memberName.value.trim() === "") {
+                            hasErrors = true;
+                            const li = document.createElement('li');
+                            li.textContent = `Nama Anggota ${i} harus diisi`;
+                            errorList.appendChild(li);
+                            memberName.parentElement.classList.add('border-red-500');
+                        } else {
+                            memberName.classList.remove('border-red-500');
                         }
                     } else {
                         // Jika tidak diisi, hapus error styling (jaga-jaga)

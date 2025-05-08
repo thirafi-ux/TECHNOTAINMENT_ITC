@@ -18,7 +18,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 w-full max-w-4xl">
             <div class="bg-secondary/30 backdrop-blur-lg rounded-xl p-6 text-quinary flex flex-col items-center">
                 <x-icons.date width="32" height="32" />
-                <h3 class="font-bold mb-2">Event Date</h3>
+                <h3 class="font-bold mb-2">Event Year</h3>
                 <p>{{ $event ? $event->event_year : 'Coming Soon' }}</p>
             </div>
             <div class="bg-secondary/30 backdrop-blur-lg rounded-xl p-6 text-quinary flex flex-col items-center">

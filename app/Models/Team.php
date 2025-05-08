@@ -23,7 +23,9 @@ class Team extends Model
         'team_contact',
         'team_instance',
         'team_instance_name',
+        'team_final_status',
         'team_invoice',
+        'team_invoice_status',
         'competition_id',
     ];
 

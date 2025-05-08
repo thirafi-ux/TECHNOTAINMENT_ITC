@@ -20,10 +20,11 @@ return new class extends Migration
             $table->string('team_contact');
             $table->enum('team_instance', ['YES', 'NO'])->default('NO');
             $table->string('team_instance_name')->nullable();
-            $table->foreignId('competition_id')
-                ->constrained('competitions', 'competition_id');
+            $table->enum('team_final_status', ['Penyisihan', 'Semi Final', 'Final', 'Menang', 'Kalah'])->default('Penyisihan');
             $table->string('team_invoice')->nullable()->default(null);
             $table->enum('team_invoice_status', ['decline', 'pending', 'accept'])->default('pending');
+            $table->foreignId('competition_id')
+                ->constrained('competitions', 'competition_id');
             $table->timestamps();
         });
     }

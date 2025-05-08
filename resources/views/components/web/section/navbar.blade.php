@@ -4,40 +4,38 @@
         <div class="flex justify-between h-16">
             <div class="flex items-center">
                 <div class="flex items-center group">
-                    <h1 class="text-quinary font-bold transform group-hover:scale-105 transition-transform duration-300">
-                        TECHNO
-                    </h1>
-                    <span
-                        class="text-quaternary font-bold transform group-hover:scale-105 transition-transform duration-300">25</span>
+                    <a href="/">
+                        <img class="h-10 w-10 object-cover rounded-md object-center" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
+                    </a>
                 </div>
                 <nav class="hidden md:ml-8 md:flex md:space-x-6 lg:space-x-10">
-                    <a href="#home" data-section="home"
+                    <a id="nav-link" href="{{ request()->path() == '/' ? '#home' : '/' }}" data-section="home"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                         <span>Home</span>
                         <span
                             class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                     </a>
                     @if ($event)
-                        <a href="#about" data-section="about"
+                        <a id="nav-link" href="/#about" data-section="about"
                             class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                             <span>About</span>
                             <span
                                 class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
-                        <a href="#competition" data-section="competition"
+                        <a id="nav-link" href="/#competition" data-section="competition"
                             class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                             <span>Competition</span>
                             <span
                                 class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
-                        <a href="#announcement" data-section="announcement"
+                        <a id="nav-link" href="/#announcement" data-section="announcement"
                             class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                             <span>Announcement</span>
                             <span
                                 class="absolute bottom-0 left-0 w-full h-0.5 bg-quaternary transform translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
                         </a>
                     @endif
-                    <a href="#footer" data-section="footer"
+                    <a id="nav-link" href="/#footer" data-section="footer"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
                         <span>Contact</span>
                         <span
@@ -47,7 +45,7 @@
             </div>
             <div class="hidden md:flex items-center">
                 @if ($event)
-                    <a href="{{ route('team.login') }}" id="toLogin"
+                    <a id="nav-link" href="{{ route('team.login') }}" id="toLogin"
                         class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
                         <span
                             class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
@@ -60,11 +58,16 @@
             </div>
 
             <!-- Hamburger toggle -->
-            <x-web.section.hamburger />
+            <x-web.section.hamburger :event="$event" />
         </div>
     </div>
 
     <script>
+        document.querySelector('#nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.location.herf = e.href;
+            })
+        });
         document.querySelectorAll('.nav-link').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -93,9 +96,11 @@
         const hamburgerLines = document.querySelectorAll('.hamburger-line');
 
         const toLogin = document.getElementById('toLogin');
-        toLogin.addEventListener('click', () => {
-            document.location.href = "{{ route('team.login') }}";
-        })
+        if(toLogin) {
+            toLogin.addEventListener('click', () => {
+                document.location.href = "{{ route('team.login') }}";
+            })
+        }
 
         hamburgerButton.addEventListener('click', () => {
             if (mobileMenu.classList.contains('hidden')) {

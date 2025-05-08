@@ -34,10 +34,19 @@
                             @if(session('error'))
                                 <p class="text-md text-red-500">{{ session('error') }}</p>
                             @endif
-                        <button type="submit"
-                            class="px-4 py-2 bg-blue-tertiary text-white rounded hover:bg-blue-secondary transition">
-                            Login
-                        </button>
+                            @error('team_token')
+                                <p class="text-md text-red-500">{{ $message }}</p>
+                            @enderror
+                        <div class="flex justify-between gap-x-4">
+                            <a href="/"
+                                class="px-4 py-2 w-fit bg-blue-tertiary text-white rounded hover:bg-blue-secondary transition">
+                                Kembali
+                            </a>
+                            <button type="submit"
+                                class="px-4 py-2 w-full bg-blue-tertiary text-white rounded hover:bg-blue-secondary transition">
+                                Login
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>

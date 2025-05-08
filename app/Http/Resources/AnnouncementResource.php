@@ -20,7 +20,7 @@ class AnnouncementResource extends JsonResource
             'announcement_photo' => $this->announcement_photo,
             'announcement_description' => $this->announcement_description,
             'competition_id' => $this->competition_id,
-            'competition' => new CompetitionResource($this->competition),
+            'event' => new EventResource($this->event),
         ];
     }
 }

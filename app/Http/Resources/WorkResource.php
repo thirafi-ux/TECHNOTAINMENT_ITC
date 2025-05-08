@@ -16,10 +16,12 @@ class WorkResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'token' => $this->token,
             'work_title' => $this->work_title,
             'work' => $this->work,
+            'work_link' => $this->work_link,
             'work_abstract' => $this->work_abstract,
+            'work_proposal' => $this->work_proposal,
+            'work_ppt' => $this->work_ppt,
             'team_id' => $this->team_id,
             'team' => new TeamResource($this->team),
         ];
