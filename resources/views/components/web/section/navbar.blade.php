@@ -47,7 +47,7 @@
             </div>
             <div class="hidden md:flex items-center">
                 @if ($event)
-                    <a id="nav-link" href="{{ route('team.login') }}" id="toLogin"
+                    <a href="{{ route('team.login') }}" id="toLogin"
                         class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
                         <span
                             class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
@@ -67,8 +67,8 @@
     <script>
         const navLink = document.querySelectorAll('#nav-link');
         navLink.forEach(link => {
-            link.addEventListener('click', (e) => {
-                document.location.herf = e.href;
+            link.addEventListener('click', () => {
+                document.location.herf = link.href;
             })
         });
         document.querySelectorAll('.nav-link').forEach(anchor => {
