@@ -105,7 +105,6 @@ class AdminEventController extends Controller
      */
     public function update(UpdateEventRequest $request, Event $event)
     {
-        // dd($request);
         try {
             // nonactive all event
             $eventActive = Event::where('event_status', 'active')

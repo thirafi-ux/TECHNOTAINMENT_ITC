@@ -3,11 +3,13 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex items-center">
-                <div class="flex items-center group">
-                    <a href="/">
-                        <img class="h-10 w-10 object-cover rounded-md object-center" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
-                    </a>
-                </div>
+                @if($event)
+                    <div class="flex items-center group">
+                        <a href="/">
+                            <img class="h-10 w-10 object-cover rounded-md object-center" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
+                        </a>
+                    </div>
+                @endif
                 <nav class="hidden md:ml-8 md:flex md:space-x-6 lg:space-x-10">
                     <a id="nav-link" href="{{ request()->path() == '/' ? '#home' : '/' }}" data-section="home"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
@@ -63,7 +65,8 @@
     </div>
 
     <script>
-        document.querySelector('#nav-link').forEach(link => {
+        const navLink = document.querySelectorAll('#nav-link');
+        navLink.forEach(link => {
             link.addEventListener('click', (e) => {
                 document.location.herf = e.href;
             })
