@@ -17,7 +17,9 @@
             <button type="submit" class="bg-blue-500 rounded-r-lg px-4 py-2 text-white">Search</button>
         </form>
         <div class="flex gap-5 items-center">
-            <div class="w-10 h-10 rounded-full bg-blue-tertiary"></div>
+            <div class="w-10 h-10 rounded-full overflow-hidden">
+                <img src="{{ asset("images/" . Auth::user()->user_photo) }}" alt="profile" class="w-full h-full object-cover">
+            </div>
         </div>
     </header>
 @endif

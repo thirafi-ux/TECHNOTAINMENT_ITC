@@ -47,9 +47,17 @@
                     <h3 class="text-xl font-bold">Status Lomba</h3>
                 </div>
                 <p
-                    class="text-3xl font-bold {{ $competition->competition_status == 'active' ? 'text-green-400' : 'text-red-400' }}">
-                    {{ $competition->competition_status == 'active' ? 'Open' : 'Close' }}</p>
-                <p class="text-white/70 mt-2">
+                    class="text-3xl font-bold {{ $competition->competition_status == 'active' && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $competition->competition_end_date ? 'text-green-400' : 'text-red-400' }}">
+                    {{ $competition->competition_status == 'active' && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $competition->competition_end_date ? 'Open' : 'Close' }}</p>
+                <p class="
+                @if(\Carbon\Carbon::parse(now())->format('Y-m-d') < $competition->competition_end_date)
+                {{ 'text-white/70' }}
+                @elseif(\Carbon\Carbon::parse(now())->format('Y-m-d') == $competition->competition_end_date)
+                {{ 'text-yellow-400' }}
+                @elseif(\Carbon\Carbon::parse(now())->format('Y-m-d') > $competition->competition_end_date)
+                {{ 'text-red-400' }}
+                @endif
+                mt-2">
                     {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
             </div>
         </div>

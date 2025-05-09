@@ -81,21 +81,21 @@ class AdminTeamController extends Controller
             $validated = $request->validated();
 
             // Handle file upload
-            if ($request->hasFile('team_logo')) {
-                if ($team->team_logo && Storage::disk('public')->exists($team->team_logo)) {
-                    Storage::disk('public')->delete($team->team_logo);
-                }
+            // if ($request->hasFile('team_logo')) {
+            //     if ($team->team_logo && Storage::disk('public')->exists($team->team_logo)) {
+            //         Storage::disk('public')->delete($team->team_logo);
+            //     }
 
-                $logoPath = $request->file('team_logo')->store('team-logos', 'public');
-                $validated['team_logo'] = $logoPath;
-            } else {
-                unset($validated['team_logo']);
-            }
+            //     $logoPath = $request->file('team_logo')->store('team-logos', 'public');
+            //     $validated['team_logo'] = $logoPath;
+            // } else {
+            //     unset($validated['team_logo']);
+            // }
 
             // team instance name null if team instance == NO
-            if ($request->team_instance == 'NO') {
-                $validated['team_instance_name'] = null;
-            }
+            // if ($request->team_instance == 'NO') {
+            //     $validated['team_instance_name'] = null;
+            // }
 
             // Update the team
             $team->update($validated);

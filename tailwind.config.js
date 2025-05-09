@@ -63,7 +63,7 @@ export default {
                             color: theme("colors.quaternary"),
                         },
                         h1: {
-                            color: theme("colors.quaternary"),
+                            color: "white",
                         },
                         ul: {
                             color: theme("colors.quaternary"),

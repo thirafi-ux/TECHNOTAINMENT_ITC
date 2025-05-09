@@ -2,7 +2,7 @@
     <!-- Loading Overlay -->
     <x-web.loader />
 
-    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary py-12 px-4 sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary pt-12 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <!-- Progress Bar -->
             <div class="mb-8 px-4">
@@ -200,7 +200,7 @@
                             element.classList.remove('border-red-500');
                         }
                     } else if (field.isPhone) {
-                        const phoneRegex = /^\d{10}$/;
+                        const phoneRegex = /^\d{10,15}$/;
                         if (!phoneRegex.test(element.value)) {
                             hasErrors = true;
                             const li = document.createElement('li');

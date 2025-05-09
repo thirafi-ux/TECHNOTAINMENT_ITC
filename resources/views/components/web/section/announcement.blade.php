@@ -22,20 +22,31 @@
                         </div>
 
                         <div class="relative p-6">
-                            @if ($anc->announcement_photo)
-                                <div class="aspect-[16/9] mb-6 overflow-hidden rounded-2xl">
+                            <div class="aspect-[16/9] mb-6 flex text-center items-center overflow-hidden rounded-2xl">
+                                @if ($anc->announcement_photo)
                                     <img src="{{ Storage::url($anc->announcement_photo) }}"
                                         alt="{{ $anc->announcement_title }}" onclick="openModal(this.src)"
                                         class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 cursor-pointer">
-                                </div>
-                            @endif
+                                @else
+                                    <p class="text-quaternary w-full">No Image</p>
+                                @endif
+                            </div>
 
                             <div class="space-y-4">
                                 <h3
                                     class="text-xl line-clamp-1 font-bold text-quaternary group-hover:text-quinary transition-colors duration-300">
                                     {{ $anc->announcement_title }}
                                 </h3>
-                                <div class="flex items-center justify-end">
+                                <div class="flex items-center justify-between">
+                                    <a href="/show-announcements/{{ $anc->announcement_id }}"
+                                        class="text-quinary/80 font-medium flex items-center hover:text-tertiary transition-colors duration-200">
+                                        Read More
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
                                     <time class="text-sm text-quinary/80 font-medium">
                                         {{ $anc->created_at->format('d M Y') }}
                                     </time>

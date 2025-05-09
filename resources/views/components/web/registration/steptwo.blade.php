@@ -25,7 +25,7 @@
                 <div class="space-y-2 group">
                     <label
                         class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                        @if($competition->slug == 'Ia1Dh6sZdQ')
+                        @if ($competition->slug == 'Ia1Dh6sZdQ')
                             Nickname InGame
                         @else
                             Nama Lengkap
@@ -35,7 +35,8 @@
                     <div class="relative">
                         <input
                             class="w-full px-4 py-3 rounded-lg border {{ $errors->has('members.0.name') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
-                            name="members[0][name]" type="text" placeholder="Nama {{ $competition->slug == 'dZ4AnskCXj' ? 'Lengkap' : 'Ketua Tim' }}"
+                            name="members[0][name]" type="text"
+                            placeholder="Nama {{ $competition->slug == 'dZ4AnskCXj' ? 'Lengkap' : 'Ketua Tim' }}"
                             value="{{ old('members.0.name') }}" />
                         <div
                             class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
@@ -102,7 +103,7 @@
                             </svg>
                         </div>
                         <h3 class="text-lg font-medium text-blue-primary">
-                            @if ($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2)
+                            @if (($competition->slug == 'Ia1Dh6sZdQ' && $i == 5) || ($competition->slug == '7lTI2n5EDK' && $i == 2))
                                 Anggota Cadangan (Opsional)
                             @else
                                 Anggota {{ $i }} <span class="text-red-500">*</span>
@@ -113,12 +114,12 @@
                         <div class="space-y-2 group">
                             <label
                                 class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                                @if($competition->slug == 'Ia1Dh6sZdQ')
+                                @if ($competition->slug == 'Ia1Dh6sZdQ')
                                     Nickname InGame
                                 @else
                                     Nama Lengkap
                                 @endif
-                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2))
+                                @if (!(($competition->slug == 'Ia1Dh6sZdQ' && $i == 5) || ($competition->slug == '7lTI2n5EDK' && $i == 2)))
                                     <span class="text-red-500">*</span>
                                 @endif
                             </label>
@@ -142,7 +143,7 @@
                         <div class="space-y-2">
                             <label class="block text-sm font-medium text-blue-primary">
                                 KTP/Kartu Pelajar
-                                @if (!($competition->slug == 'Ia1Dh6sZdQ' && $i == 5 || $competition->slug == '7lTI2n5EDK' && $i == 2))
+                                @if (!(($competition->slug == 'Ia1Dh6sZdQ' && $i == 5) || ($competition->slug == '7lTI2n5EDK' && $i == 2)))
                                     <span class="text-red-500">*</span>
                                 @endif
                             </label>
@@ -195,11 +196,13 @@
                         </svg>
                         <span class="text-blue-tertiary group-hover:text-purple-primary transition-colors">Upload
                             Abstract</span>
-                        <input name="work_abstract" id="work_abstract_input" type="file" accept="pdf,doc,docx" class="hidden member-file"/>
+                        <input name="work_abstract" id="work_abstract_input" type="file" accept=".pdf"
+                            class="hidden member-file" />
                     </label>
                     <span id="work_abstract" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
-                <p class="text-sm text-gray-500 italic">*pdf,doc,docx maks 5MB</p>
+                <p class="text-sm text-gray-500 italic">*pdf maks 5MB</p>
+                <a href="{{ Storage::url($competition->competition_guide_book) }}" class="text-sm text-gray-500 italic block underline">Lihat ketentuan Guide Book disini</a>
             </div>
         @endif
 
@@ -216,7 +219,7 @@
                 Kembali
             </button>
             <button type="submit" id="submit-form"
-                class="bg-blue-primary hover:bg-blue-secondary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-primary focus:ring-opacity-50 flex items-center">
+                class="bg-blue-primary hover:bg-blue-secondary text-white font-medium py-2 px-1 md:py-3 md:px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-primary focus:ring-opacity-50 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20"
                     fill="currentColor">
                     <path fill-rule="evenodd"
@@ -225,6 +228,39 @@
                 </svg>
                 Daftar Sekarang
             </button>
+        </div>
+        <div class="pt-4">
+            <div class="bg-gradient-to-r from-blue-secondary to-blue-tertiary p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-quinary mb-4">Metode Pembayaran</h2>
+                <div class="space-y-4">
+                    <div
+                        class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-white p-2 rounded-lg">
+                                <img src="{{ asset('images/bri-logo.png') }}" alt="BRI" class="h-8">
+                            </div>
+                            <div>
+                                <p class="text-quaternary text-sm font-medium">Bank BRI</p>
+                                <p class="text-quinary font-semibold">7060-3000-2000-000</p>
+                                <p class="text-quinary text-sm">a/n RIZQITA MARTHA AMALIA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white/10 backdrop-blur-sm p-4 rounded-lg hover:bg-white/20 transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-white p-2 rounded-lg">
+                                <img src="{{ asset('images/dana.png') }}" alt="Dana" class="h-8">
+                            </div>
+                            <div>
+                                <p class="text-quaternary text-sm font-medium">DANA</p>
+                                <p class="text-quinary font-semibold">082140545290</p>
+                                <p class="text-quinary text-sm">a/n TRISWANTI JANNATUL MA'WA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

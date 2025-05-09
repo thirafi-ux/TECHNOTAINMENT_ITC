@@ -34,20 +34,20 @@
 
         /* Custom prose styles to match your color scheme */
         .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-            color: var(--color-secondary);
+            color: var(--color-quaternary);
         }
 
         .prose a {
-            color: var(--color-tertiary);
+            color: var(--color-quaternary);
         }
 
         .prose strong {
-            color: var(--color-secondary);
+            color: var(--color-quaternary);
         }
 
         .prose blockquote {
             border-left-color: var(--color-tertiary);
-            color: var(--color-secondary);
+            color: var(--color-quaternary);
         }
 
         .prose code {
@@ -58,7 +58,7 @@
         }
 
         .prose pre {
-            background-color: var(--color-primary);
+            background-color: var(--color-quaternary);
         }
 
         .prose ul > li::before {
@@ -86,7 +86,7 @@
                 <div class="absolute inset-0" style="background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
             </div>
 
-            <div class="container mx-auto px-4 py-12 relative z-10">
+            <div class="px-4 py-12 relative z-10">
                 <div class="max-w-4xl mx-auto">
                     <!-- Event badge if available -->
                     @if(isset($announcement->event) && $announcement->event)
@@ -102,11 +102,11 @@
                         {{ $announcement->announcement_title }}
                     </h1>
 
-                    <div class="prose">
+                    {{-- <div class="prose">
                         <x-markdown>
                             {!! $announcement->announcement_description !!}
                         </x-markdown>
-                    </div>
+                    </div> --}}
 
                     <!-- Date and metadata -->
                     <div class="mt-4 flex items-center text-quaternary">
@@ -120,17 +120,16 @@
         </div>
 
         <!-- Main content -->
-        <div class="container mx-auto px-4 py-8 relative z-10 bg-tertiary">
+        <div class="px-4 py-8 relative z-10 bg-tertiary">
             <div class="max-w-4xl mx-auto">
-                <!-- Featured image -->
-                @if($announcement->announcement_photo)
-                    <div class="mb-10 -mt-20 rounded-xl overflow-hidden shadow-xl">
-                        <img class="w-full h-auto object-cover" src="{{ $announcement->announcement_photo }}" alt="{{ $announcement->announcements_title }}">
-                    </div>
-                @endif
-
                 <!-- Content card -->
-                <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 mb-10">
+                <div class="bg-secondary rounded-xl shadow-lg p-6 md:p-10 mb-10">
+                        <!-- Featured image -->
+                    @if($announcement->announcement_photo)
+                        <div class="mb-10 mt-10 rounded-xl overflow-hidden shadow-xl">
+                            <img class="w-full h-auto object-cover" src="{{ Storage::url($announcement->announcement_photo) }}" alt="{{ $announcement->announcements_title }}">
+                        </div>
+                    @endif
                     <!-- Content section -->
                     <div class="prose prose-lg max-w-none">
                         <x-markdown>

@@ -3,11 +3,13 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex items-center">
-                <div class="flex items-center group">
-                    <a href="/">
-                        <img class="h-10 w-10 object-cover rounded-md object-center" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
-                    </a>
-                </div>
+                @if($event)
+                    <div class="flex items-center group">
+                        <a href="/">
+                            <img class="h-10 w-10 object-cover rounded-md object-center" src="{{ Storage::url($event->event_logo) }}" alt="{{ $event->event_name }}">
+                        </a>
+                    </div>
+                @endif
                 <nav class="hidden md:ml-8 md:flex md:space-x-6 lg:space-x-10">
                     <a id="nav-link" href="{{ request()->path() == '/' ? '#home' : '/' }}" data-section="home"
                         class="nav-link flex items-center px-2 py-1 text-sm font-medium text-quaternary hover:text-quinary transition-all duration-300 relative group overflow-hidden">
@@ -45,7 +47,7 @@
             </div>
             <div class="hidden md:flex items-center">
                 @if ($event)
-                    <a id="nav-link" href="{{ route('team.login') }}" id="toLogin"
+                    <a href="{{ route('team.login') }}" id="toLogin"
                         class="nav-link relative inline-flex items-center px-6 py-2.5 text-sm font-bold rounded-full shadow-md overflow-hidden group">
                         <span
                             class="absolute inset-0 w-full h-full bg-gradient-to-r from-quaternary to-quaternary/80"></span>
@@ -63,9 +65,10 @@
     </div>
 
     <script>
-        document.querySelector('#nav-link').forEach(link => {
+        const navLink = document.querySelectorAll('#nav-link');
+        navLink.forEach(link => {
             link.addEventListener('click', (e) => {
-                document.location.herf = e.href;
+                document.location.href = link.href;
             })
         });
         document.querySelectorAll('.nav-link').forEach(anchor => {
@@ -98,6 +101,13 @@
         const toLogin = document.getElementById('toLogin');
         if(toLogin) {
             toLogin.addEventListener('click', () => {
+                document.location.href = "{{ route('team.login') }}";
+            })
+        }
+
+        const toLoginHamburger = document.getElementById('toLoginHamburger');
+        if(toLoginHamburger) {
+            toLoginHamburger.addEventListener('click', () => {
                 document.location.href = "{{ route('team.login') }}";
             })
         }

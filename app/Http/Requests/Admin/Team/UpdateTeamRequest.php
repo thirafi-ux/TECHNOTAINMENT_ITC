@@ -22,13 +22,7 @@ class UpdateTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'team_name' => 'required|string',
-            'team_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'team_email' => 'required|string|email',
-            'team_contact' => 'required|string',
-            'team_instance' => 'in:YES,NO',
-            'team_instance_name' => 'nullable|string',
-            'team_final_status' => 'required|in:Penyisihan,Semi Final,Final',
+            'team_final_status' => 'required|in:Penyisihan,Semi Final,Final,Menang,Kalah,Diskualifikasi',
             'team_invoice_status' => 'required|in:decline,pending,accept',
         ];
     }
