@@ -56,7 +56,7 @@
                     </div>
                 </div>
             </div>
-            <div class="text-center flex justify-between md:block sm:text-left md:space-y-4 col-span-2 md:col-span-1">
+            <div class="text-center w-full flex justify-between md:block sm:text-left md:space-y-4 col-span-2 md:col-span-1">
                 <div>
                     <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">Social Media</h2>
                     <div class="flex space-x-6 items-center justify-center sm:justify-start">
