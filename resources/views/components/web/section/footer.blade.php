@@ -1,7 +1,7 @@
 <footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800">
     <div
         class="flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 gap-6 lg:flex-row lg:space-y-0 px-4 md:px-6">
-        <div class="lg:w-1/3">
+        <div class="lg:w-1/3 flex flex-col">
             <div    
                 class="flex justify-center space-x-4 lg:justify-start">
                 <div
@@ -13,9 +13,11 @@
                 </div>
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
-            <p class="text-white mt-4 pr-4 lg:max-w-72">
-                {{ $event ? $event->event_about : '' }}
-            </p>
+            <div>
+                <p class="text-white mt-4 pr-4 lg:max-w-72">
+                    {{ $event ? $event->event_about : '' }}
+                </p>
+            </div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8 lg:w-2/3">
             <div class="text-center sm:text-left">
