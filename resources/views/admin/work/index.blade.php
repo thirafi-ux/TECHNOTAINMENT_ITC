@@ -7,8 +7,10 @@
                 <select name="status" id="status"
                     class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
-                    <option class="text-gray-900" value="" {{ request('status') == '' ? 'selected' : '' }}>All Status</option>
-                    <option class="text-gray-900" value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                    <option class="text-gray-900" value="" {{ request('status') == '' ? 'selected' : '' }}>All Status
+                    </option>
+                    <option class="text-gray-900" value="active" {{ request('status') == 'active' ? 'selected' : '' }}>
+                        Active</option>
                     <option class="text-gray-900" value="nonactive" {{ request('status') == 'nonactive' ? 'selected' : '' }}>Nonactive</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
@@ -25,9 +27,11 @@
                 <select name="slug" id="competition_slug"
                     class="text-xs md:text-sm appearance-none w-full pl-3 pr-10 py-2 rounded-lg border border-gray-300 bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm cursor-pointer hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition-all duration-200"
                     onchange="applyFilters()">
-                    <option class="text-gray-900" value="" {{ request('competition_slug') == '' ? 'selected' : '' }}>All Competition</option>
+                    <option class="text-gray-900" value="" {{ request('competition_slug') == '' ? 'selected' : '' }}>All
+                        Competition</option>
                     @foreach ($competitions as $competition)
-                        <option class="text-gray-900" value="{{ $competition->slug }}" {{ request('competition_slug') == $competition->slug ? 'selected' : '' }}>{{ $competition->competition_name }}</option>
+                        <option class="text-gray-900" value="{{ $competition->slug }}" {{ request('competition_slug') == $competition->slug ? 'selected' : '' }}>
+                            {{ $competition->competition_name }}</option>
                     @endforeach
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
@@ -56,8 +60,8 @@
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
                     @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')
 
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ABSTRACT</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">PROPOSAL</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">ABSTRACT</th>
+                        <th scope="col" class="px-6 py-4 font-medium text-gray-900">PROPOSAL</th>
 
                     @endif
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">WORK</th>
@@ -77,37 +81,37 @@
                         <td class="px-6 py-4">{{ $work->team->competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $work->team->team_name }}</td>
                         @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')
-                        
-                        <td class="px-6 py-4">
-                            @if ($work->work_abstract)
-                                <a href="{{ Storage::url($work->work_abstract) }}" target="_blank"
-                                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
-                                    View Document
-                                </a>
-                            @else
-                                <span class="text-gray-400">No document</span>
-                            @endif
-                        </td>
-                        <td class="px-6 py-4">
-                            @if ($work->work_proposal)
-                                <a href="{{ Storage::url($work->work_proposal) }}" target="_blank"
-                                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
-                                    View Document
-                                </a>
-                            @else
-                                <span class="text-gray-400">No document</span>
-                            @endif
-                        </td>
+
+                            <td class="px-6 py-4">
+                                @if ($work->work_abstract)
+                                    <a href="{{ Storage::url($work->work_abstract) }}" target="_blank"
+                                        class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                        View Document
+                                    </a>
+                                @else
+                                    <span class="text-gray-400">No document</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4">
+                                @if ($work->work_proposal)
+                                    <a href="{{ Storage::url($work->work_proposal) }}" target="_blank"
+                                        class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                        View Document
+                                    </a>
+                                @else
+                                    <span class="text-gray-400">No document</span>
+                                @endif
+                            </td>
 
                         @endif
                         <td class="px-6 py-4">
@@ -117,8 +121,8 @@
                                 @elseif($work->team->competition->slug == 'I5njJtbe5J')
                                     <a href="{{ Storage::url($work->work) }}" target="_blank"
                                         class="text-indigo-600 hover:text-indigo-900 flex items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                                         </svg>
@@ -137,8 +141,7 @@
                                     Details
                                 </x-button.action>
                             </form>
-                            <form action="{{ route('works.destroy', $work->work_id) }}" method="POST"
-                                class="block">
+                            <form action="{{ route('works.destroy', $work->work_id) }}" method="POST" class="block">
                                 @csrf
                                 @method('DELETE')
                                 <x-button.action as="button" type="submit" icon="components.icons.delete"
@@ -151,7 +154,8 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="{{ request()->query('competition_slug') == 'I5njJtbe5J' || request()->query('competition_slug') == '' ? '7' : '5' }}" class="px-6 py-4 text-center text-gray-500">No work found</td>
+                        <td colspan="{{ request()->query('competition_slug') == 'I5njJtbe5J' || request()->query('competition_slug') == '' ? '7' : '5' }}"
+                            class="px-6 py-4 text-center text-gray-500">No work found</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -203,7 +207,7 @@
             }
 
             // Redirect to the filtered URL
-            window.location.href = `${url.pathname}${params.size != 0 ? '?'+params.toString() : ''}`;
+            window.location.href = `${url.pathname}${params.size != 0 ? '?' + params.toString() : ''}`;
         }
         // Delete Event Modal Functions
         function alertDeleteModal(workId) {
@@ -216,7 +220,7 @@
         }
 
         // Close modals when clicking outside
-        window.onclick = function(event) {
+        window.onclick = function (event) {
             const deleteModal = document.getElementById('deleteModal');
             if (event.target === deleteModal) {
                 closeDeleteModal();
