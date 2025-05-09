@@ -29,19 +29,19 @@ class DatabaseSeeder extends Seeder
         // bph
         User::factory()->create([
             'name' => 'Admin Techno',
-            'email' => 'admintechno@gmail.com',
+            'email' => 'bphtechnogeminggas@gmail.com',
             'user_photo' => 'bph.png',
             'email_verified_at' => now(),
-            'password' => Hash::make('admin123'),
+            'password' => Hash::make('whfuansfcnskcugHKJABC8221e2'),
             'remember_token' => Str::random(10),
         ]);
         // triple
         User::factory()->create([
-            'name' => 'User Techno',
-            'email' => 'usertechno@gmail.com',
+            'name' => 'Triple Techno',
+            'email' => 'tripletechnomantap@gmail.com',
             'user_photo' => 'triple.png',
             'email_verified_at' => now(),
-            'password' => Hash::make('user123'),
+            'password' => Hash::make('jawdna*(Y@HJNFnjafbhasjdf'),
             'remember_token' => Str::random(10),
         ]);
         // litbang
@@ -50,7 +50,16 @@ class DatabaseSeeder extends Seeder
             'email' => 'litbangkeren@gmail.com',
             'user_photo' => 'litbang.png',
             'email_verified_at' => now(),
-            'password' => Hash::make('guest123'),
+            'password' => Hash::make('LiTbAnG1029384756'),
+            'remember_token' => Str::random(10),
+        ]);
+        // kestari
+        User::factory()->create([
+            'name' => 'Kestari Techno',
+            'email' => 'kestaritechno@gmail.com',
+            'user_photo' => 'kestari.png',
+            'email_verified_at' => now(),
+            'password' => Hash::make('K3stArI1029384756'),
             'remember_token' => Str::random(10),
         ]);
 
