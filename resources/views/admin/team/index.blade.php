@@ -81,12 +81,16 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4">
                             <div class="flex items-center">
-                                @if($team->team_invoice_status == 'accept')
-                                    <div class="font-medium text-green-500">{{ Str::upper($team->team_invoice_status) }}</div>
-                                @elseif($team->team_invoice_status == 'decline')
-                                    <div class="font-medium text-red-500">{{ Str::upper($team->team_invoice_status) }}</div>
+                                @if($team->team_invoice)
+                                    @if($team->team_invoice_status == 'accept')
+                                        <div class="font-medium text-green-500">{{ Str::upper($team->team_invoice_status) }}</div>
+                                    @elseif($team->team_invoice_status == 'decline')
+                                        <div class="font-medium text-red-500">{{ Str::upper($team->team_invoice_status) }}</div>
+                                    @else
+                                        <div class="font-medium text-gray-900">{{ Str::upper($team->team_invoice_status) }}</div>
+                                    @endif
                                 @else
-                                    <div class="font-medium text-gray-900">{{ Str::upper($team->team_invoice_status) }}</div>
+                                    <div class="font-medium text-gray-900">Belum ada</div>
                                 @endif
                             </div>
                         </td>

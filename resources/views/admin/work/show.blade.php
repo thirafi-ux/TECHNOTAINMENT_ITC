@@ -15,6 +15,20 @@
             <!-- Work Title -->
             <x-form.input label="Work Title" id="work_title" name="work_title" type="text" disabled :default="$work->work_title" />
             
+            {{-- Invoice status --}}
+            <p class="text-sm font-medium text-gray-700">Invoice</p>
+            <p class="text-sm p-2 border rounded-lg w-fit font-medium 
+            @if($work->team->team_invoice_status == 'accept')
+            {{ 'bg-green-500 text-white' }}
+            @elseif($work->team->team_invoice_status == 'decline')
+            {{ 'bg-red-500 text-white' }}
+            @else
+            {{ 'bg-white text-gray-700' }}
+            @endif
+            ">
+                {{ $work->team->team_invoice ? 'Paid' : 'Unpaid' }}
+            </p>
+
             <!-- Work -->
             <p class="text-sm font-medium text-gray-700">Work</p>
             {{-- ui/ux --}}

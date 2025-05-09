@@ -55,7 +55,7 @@
         <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
             <thead class="bg-gray-50">
                 <tr>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">NO.</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">PAYMENT</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">COMPETITION NAME</th>
                     <th scope="col" class="px-6 py-4 font-medium text-gray-900">TEAM NAME</th>
                     @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')
@@ -69,15 +69,21 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                @php
-                    $no = 1;
-                @endphp
                 @forelse ($works as $work)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4">{{ $no }}</td>
-                        @php
-                            $no++;
-                        @endphp
+                        <td class="px-6 py-4">
+                            @if($work->team->team_invoice)
+                                @if($work->team->team_invoice_status == 'accept')
+                                    <div class="font-medium text-green-500">{{ Str::upper($work->team->team_invoice_status) }}</div>
+                                @elseif($work->team->team_invoice_status == 'decline')
+                                    <div class="font-medium text-red-500">{{ Str::upper($work->team->team_invoice_status) }}</div>
+                                @else
+                                    <div class="font-medium text-gray-900">{{ Str::upper($work->team->team_invoice_status) }}</div>
+                                @endif
+                            @else
+                                <div class="font-medium text-gray-900">Belum ada</div>
+                            @endif
+                        </td>
                         <td class="px-6 py-4">{{ $work->team->competition->competition_name }}</td>
                         <td class="px-6 py-4">{{ $work->team->team_name }}</td>
                         @if(request()->query('competition_slug') == '7lTI2n5EDK' || request()->query('competition_slug') == '')

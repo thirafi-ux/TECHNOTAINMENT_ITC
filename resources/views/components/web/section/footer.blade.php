@@ -13,7 +13,7 @@
                 </div>
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
-            <p class="text-white mt-4 pr-4">
+            <p class="text-white mt-4 pr-4 lg:max-w-[calc(100%-2rem)]">
                 {{ $event ? $event->event_about : '' }}
             </p>
         </div>
@@ -23,12 +23,14 @@
                 @if($event)
                     <ul class="space-y-2">
                         @foreach ($event->competitions as $competition)
-                            <li>
-                                <a href="{{ '/competition/' . $competition->slug }}"
-                                    class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
-                                    {{ $competition->competition_name }}
-                                </a>
-                            </li>
+                            @if($competition->competition_status == 'active')
+                                <li>
+                                    <a href="{{ '/competition/' . $competition->slug }}"
+                                        class="text-gray-400 hover:text-white transition-all duration-300 hover:pl-2">
+                                        {{ $competition->competition_name }}
+                                    </a>
+                                </li>
+                            @endif
                         @endforeach
                     </ul>
                 @else
