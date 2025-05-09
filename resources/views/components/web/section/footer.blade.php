@@ -13,7 +13,7 @@
                 </div>
                 <span class="self-center text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
-            <p class="text-white mt-4 pr-4 lg:max-w-[calc(100%-2rem)]">
+            <p class="text-white mt-4 pr-4 lg:max-w-72">
                 {{ $event ? $event->event_about : '' }}
             </p>
         </div>
