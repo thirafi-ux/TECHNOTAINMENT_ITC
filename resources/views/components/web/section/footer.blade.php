@@ -1,7 +1,7 @@
-<footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800">
+<footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800 w-full">
     <div
-        class="flex flex-col justify-between py-6 sm:py-8 md:py-12 mx-auto space-y-6 sm:space-y-8 gap-4 sm:gap-6 lg:flex-row lg:space-y-0 px-4 md:px-6">
-        <div class="lg:w-1/3 flex flex-col items-center sm:items-start">
+        class="container mx-auto flex flex-col justify-between py-6 sm:py-8 md:py-10 space-y-6 sm:space-y-8 gap-4 sm:gap-6 lg:flex-row lg:space-y-0 px-4 md:px-6">
+        <div class="w-full lg:w-1/3 flex flex-col items-center sm:items-start">
             <div class="flex justify-center space-x-3 sm:space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
@@ -13,13 +13,14 @@
                 <span
                     class="self-center text-lg sm:text-xl md:text-2xl font-bold text-white tracking-wide">{{ $event ? $event->event_name . ' ' . $event->event_year : 'No Event' }}</span>
             </div>
-            <div class="lg:max-w-72 text-justify sm:text-left">
-                <p class="text-white text-sm sm:text-base mt-4 px-4 sm:px-0 sm:pr-4 lg:max-w-72">
+            <div class="w-full lg:max-w-72 text-justify sm:text-left">
+                <p class="text-white text-sm sm:text-base mt-4 px-2 sm:px-0 sm:pr-4 lg:max-w-72">
                     {{ $event ? $event->event_about : '' }}
                 </p>
             </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:w-2/3">
+
+        <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 w-full lg:w-2/3">
             <div class="text-center sm:text-left">
                 <h2 class="mb-3 sm:mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
                 @if ($event)
@@ -46,25 +47,26 @@
                     </ul>
                 @endif
             </div>
+
             <div class="text-center sm:text-left">
                 <h2 class="mb-3 sm:mb-4 text-sm font-bold text-white uppercase tracking-wider">PRESENTED BY</h2>
                 <div class="flex gap-2 sm:gap-3 items-center justify-center sm:justify-start">
                     <div class="block transform hover:scale-105 transition-transform duration-300">
-                        <img src="{{ asset('images/logo_utm.png') }}" alt="ITC Logo"
-                            class="h-10 w-10 sm:h-14 sm:w-14 md:h-16 md:w-16 hover:opacity-90 transition-opacity duration-300">
+                        <img src="{{ asset('images/logo_utm.png') }}" alt="UTM Logo"
+                            class="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 hover:opacity-90 transition-opacity duration-300">
                     </div>
                     <div
-                        class="block transform hover:scale-105 transition-transform duration-300 h-10 w-10 sm:h-14 sm:w-14 md:h-16 md:w-16">
-                        <img src="{{ asset('images/ITC HD-01.png') }}" alt="UTM Logo"
+                        class="block transform hover:scale-105 transition-transform duration-300 h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14">
+                        <img src="{{ asset('images/ITC HD-01.png') }}" alt="ITC Logo"
                             class="hover:opacity-90 transition-opacity duration-300 w-full h-full object-cover">
                     </div>
                 </div>
             </div>
-            <div
-                class="text-center sm:text-left md:col-span-1 col-span-2 sm:col-span-2 space-y-4 sm:space-y-6 md:space-y-4">
+
+            <div class="text-center sm:text-left xs:col-span-2 md:col-span-1 space-y-4 sm:space-y-5">
                 <div>
                     <h2 class="mb-3 sm:mb-4 text-sm font-bold text-white uppercase tracking-wider">Social Media</h2>
-                    <div class="flex space-x-4 sm:space-x-6 items-center justify-center sm:justify-start">
+                    <div class="flex space-x-4 sm:space-x-5 items-center justify-center sm:justify-start">
                         <a href="https://www.instagram.com/technotainment.itc" target="_blank"
                             class="text-gray-400 hover:text-white transition-all duration-300 transform hover:scale-110">
                             <x-icons.instagram width="24" height="24" class="w-5 h-5 sm:w-6 sm:h-6" />
