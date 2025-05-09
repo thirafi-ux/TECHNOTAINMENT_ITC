@@ -1,8 +1,8 @@
-<footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800">
+<footer id="footer" class="bg-gradient-to-r from-gray-900 to-gray-800 px-10">
     <div
         class="flex flex-col justify-between py-8 md:py-12 mx-auto space-y-8 gap-6 lg:flex-row lg:space-y-0 px-4 md:px-6">
         <div class="lg:w-1/3 flex flex-col">
-            <div    
+            <div
                 class="flex justify-center space-x-4 lg:justify-start">
                 <div
                     class="flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-r from-secondary to-tertiary hover:shadow-lg transition-shadow duration-300">
@@ -19,8 +19,8 @@
                 </p>
             </div>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-8 lg:w-2/3">
-            <div class="text-center sm:text-left">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-8 lg:w-2/3">
+            <div class="sm:text-left">
                 <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">LINKS</h2>
                 @if($event)
                     <ul class="space-y-2">
@@ -60,7 +60,7 @@
                     </div>
                 </div>
             </div>
-            <div class="text-center w-full flex justify-between md:block sm:text-left md:space-y-4 col-span-2 md:col-span-1">
+            <div class="w-full flex justify-between md:block sm:text-left md:space-y-4 col-span-2 md:col-span-1">
                 <div>
                     <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">Social Media</h2>
                     <div class="flex space-x-6 items-center justify-center sm:justify-start">
@@ -78,7 +78,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="text-center sm:text-left">
+                <div class="sm:text-left">
                     <h2 class="mb-4 text-sm font-bold text-white uppercase tracking-wider">CONTACT US</h2>
                     <ul class="space-y-2">
                         <li class="space-y-2">
@@ -88,7 +88,7 @@
                             </a>
                             <a href="/"
                                 class="block text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
-                                0813-5260-2516 (ZAKI) 
+                                0813-5260-2516 (ZAKI)
                             </a>
                             <a href="/"
                                 class="block text-gray-400 text-xs md:text-base hover:text-white transition-all duration-300">
