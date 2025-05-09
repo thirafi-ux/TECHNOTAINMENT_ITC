@@ -3,7 +3,7 @@
         <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
             <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                 <thead class="bg-gray-50">
-                    <tr>
+                    <tr class="overflow-y-hidden">
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">NAME</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">START DATE</th>
                         <th scope="col" class="px-6 py-4 font-medium text-gray-900">END DATE</th>
@@ -18,10 +18,10 @@
                                 {{ $wd->name }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ \Carbon\Carbon::parse($wd->start_date)->format('d-m-Y') }}
+                                {{ \Carbon\Carbon::parse($wd->start_date)->format('d M Y') }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ \Carbon\Carbon::parse($wd->end_date)->format('d-m-Y') }}
+                                {{ \Carbon\Carbon::parse($wd->end_date)->format('d M Y') }}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $wd->competitions->competition_name }}

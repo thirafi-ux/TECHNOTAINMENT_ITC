@@ -10,7 +10,7 @@
             <!-- Header -->
             <div class="text-center mb-10">
                 <h1 class="text-4xl md:text-5xl font-bold text-blue-quinary drop-shadow-lg">
-                    {!! $team->team_name !!}
+                    {{ $team->team_name }}
                 </h1>
                 <p class="mt-2 text-blue-quaternary text-lg">Dashboard Tim Kamu</p>
             </div>
@@ -25,7 +25,7 @@
                                 class="w-20 h-20 rounded-full object-cover border-4 border-white/20 shadow-md">
                         @endif
                         <div>
-                            <h2 class="text-xl font-semibold">{!! $team->team_name !!}</h2>
+                            <h2 class="text-xl font-semibold">{{ $team->team_name }}</h2>
                             <p class="text-sm text-blue-quaternary">{{ $team->team_email }}</p>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
                                 {{ $team->team_token }}
                             </span>
                             <button id="copy-token" onclick="navigator.clipboard.writeText('{{ $team->team_token }}')"
-                                class="ml-2 px-2 py-1 bg-blue-primary hover:bg-blue-quinary text-white text-xs rounded transition">
+                                class="md:ml-2 px-2 py-1 mt-2 md:mt-0 bg-blue-primary hover:bg-blue-quinary text-white text-xs rounded transition">
                                 Salin
                             </button>
                         <p id="successCopyToken" class="hidden text-green-500">Token berhasil disalin!</p>
@@ -46,11 +46,11 @@
                     </div>
                     <div class="flex gap-x-4">
                         <a href="/"
-                        class="mt-2 block w-fit px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                        class="mt-2 block w-fit px-4 py-2 bg-blue-primary text-sm md:text-base hover:bg-blue-quinary hover:text-black rounded text-white transition">
                             Kembali ke Halaman Utama
                         </a>
                         <a href="{{ route('team.logout') }}"
-                            class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                            class="mt-2 px-4 py-2 bg-blue-primary hover:bg-blue-quinary text-sm md:text-base hover:text-black rounded text-white transition">
                             Logout
                         </a>
                     </div>
@@ -103,8 +103,14 @@
                 <p class="text-blue-quaternary mb-2">
                     <strong>Status:</strong>
                     <span
-                        class="font-semibold capitalize">
+                        class="font-semibold capitalize {{ $team->team_final_status === 'Menang' ? 'text-orange-500' : '' }} {{ $team->team_final_status === 'Diskualifikasi' ? 'text-red-600' : '' }}">
+                        @if($team->team_final_status === 'Menang')
+                        {{ $team->team_final_status . ' 🔥🔥🔥' }}
+                        @elseif($team->team_final_status === 'Kalah')
+                        {{ $team->team_final_status . '. Tetap semangat!' }}
+                        @else
                         {{ $team->team_final_status }}
+                        @endif
                     </span>
                 </p>
             </div>
@@ -112,7 +118,7 @@
             <!-- Work Submission list Section ui/ux -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
                 <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal {{ $team->works[0]->work_proposal && $team->works[0]->work && $team->works[0]->work_abstract && $team->works[0]->work_title && $team->works[0]->work_ppt ? '(Lengkap)' : '' }}</h3>
+                    <h3 class="text-xl font-bold text-blue-quinary mb-4">List Dokumen {{ $team->works[0]->work_proposal && $team->works[0]->work && $team->works[0]->work_abstract && $team->works[0]->work_title && $team->works[0]->work_ppt ? '(Lengkap)' : '' }}</h3>
                     <p class="text-blue-quaternary mb-2">
                         <strong>Abstract :</strong>
                         @if($team->works[0]->work_abstract)
@@ -207,7 +213,7 @@
 
             <!-- Work Submission Section UI/UX Proposal, title & link -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
-                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && !$team->works[0]->work_title && $team->works[0]->work_abstract && $team->team_final_status == 'Semi Final' && now() >= $karyaDanProposal->start_date && now() <= $karyaDanProposal->end_date)
+                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && !$team->works[0]->work_title && $team->works[0]->work_abstract && $team->team_final_status == 'Semi Final' && \Carbon\Carbon::parse(now())->format('Y-m-d') >= $karyaDanProposal->start_date && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $karyaDanProposal->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         @if(session('error'))
@@ -430,7 +436,7 @@
                         </form>
                     </div>
                 <!-- Work Submission Section UI/UX PPT & Invoice -->
-                @elseif($team->works[0]->work && $team->works[0]->work_proposal && !$team->team_invoice && !$team->works[0]->work_ppt && $team->team_final_status == 'Final' && now() >= $ppt->start_date && now() <= $ppt->end_date)
+                @elseif($team->works[0]->work && $team->works[0]->work_proposal && !$team->team_invoice && !$team->works[0]->work_ppt && $team->team_final_status == 'Final' && \Carbon\Carbon::parse(now())->format('Y-m-d') >= $ppt->start_date && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $ppt->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         <div id="error-container"></div>
@@ -570,7 +576,7 @@
             
             <!-- Work Submission Section Web Design -->
             @elseif ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === 'I5njJtbe5J')
-                @if(!$team->works[0]->work && !$team->works[0]->work_link && !$team->works[0]->work_title && $team->team_invoice_status === 'accept' && $team->team_final_status === 'Final' && now() >= $linkDanZip->start_date && now() <= $linkDanZip->end_date))
+                @if(!$team->works[0]->work && !$team->works[0]->work_link && !$team->works[0]->work_title && $team->team_invoice_status === 'accept' && $team->team_final_status === 'Final' && \Carbon\Carbon::parse(now())->format('Y-m-d') >= $linkDanZip->start_date && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $linkDanZip->end_date))
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Link Demo</h3>
                         <div id="error-container"></div>

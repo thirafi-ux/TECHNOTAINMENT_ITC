@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary py-12 px-4 sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary md:px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-xl p-8 relative overflow-hidden">
                 <!-- Background Effects -->

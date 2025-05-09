@@ -2,7 +2,13 @@
     <!-- Loading Overlay -->
     <x-web.loader />
 
-    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary py-12 px-4 sm:px-6 lg:px-8">
+    {{-- @if(session('error'))
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            {{ session('error') }}
+        </div>
+    @endif --}}
+
+    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary pt-12 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <!-- Progress Bar -->
             <div class="mb-8 px-4">

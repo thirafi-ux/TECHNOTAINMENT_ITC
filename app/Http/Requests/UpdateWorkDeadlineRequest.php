@@ -27,4 +27,11 @@ class UpdateWorkDeadlineRequest extends FormRequest
             'end_date' => 'date|after_or_equal:start_date',
         ];
     }
+
+    public function message()
+    {
+        return [
+            'end_date.after_or_equal' => 'End date must be after start date',
+        ];
+    }
 }

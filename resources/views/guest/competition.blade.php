@@ -33,16 +33,18 @@
             </div>
 
             <!-- Register Button -->
-            <div class="text-center mt-12">
-                <a href="/registration/{{ $competition->slug }}"
-                    class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">
-                    Register Now
-                    <x-icons.arrowRight width="20" height="20"
-                        class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-                </a>
-                <p class="mt-4 text-white/70">Tersedia slot terbatas. pendaftaran ditutup pada
-                    {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
-            </div>
+            @if($competition->competition_status == 'active' && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $competition->competition_end_date)
+                <div class="text-center mt-12">
+                    <a href="/registration/{{ $competition->slug }}"
+                        class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">
+                        Register Now
+                        <x-icons.arrowRight width="20" height="20"
+                            class="ml-2 group-hover:translate-x-1 transition-transform duration-300" />
+                    </a>
+                    <p class="mt-4 text-white/70">Tersedia slot terbatas. pendaftaran ditutup pada
+                        {{ \Carbon\Carbon::parse($competition->competition_end_date)->format('d F Y') }}</p>
+                </div>
+            @endif
         </div>
     </div>
 

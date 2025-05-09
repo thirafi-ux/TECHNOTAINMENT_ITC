@@ -116,6 +116,8 @@ class GuestController extends Controller
 
         if ($competition->competition_status == 'nonactive') {
             abort('404');
+        } elseif($competition->competition_end_date < Carbon::parse(now())->format('Y-m-d')) {
+            abort('404');
         }
 
         $data = [
@@ -230,18 +232,18 @@ class GuestController extends Controller
 
             // upload file seperti logo team dll
             if (!empty($validated['team_logo'])) {
-                $logo_path = $validated['team_logo']->store('team-logos', 'public');
+                $logo_path = $validated['team_logo']->store(Str::slug($request->team_name) . '/team-logos', 'public');
                 $validated['team_logo'] = $logo_path;
             }
 
             if (!empty($validated['team_invoice']) && $request['slug'] != '7lTI2n5EDK') {
-                $invoice_path = Storage::disk('local')->put($request->team_name . '/team-invoice', $request->file('team_invoice'));
+                $invoice_path = Storage::disk('local')->put(Str::slug($request->team_name) . '/team-invoice', $request->file('team_invoice'));
                 $validated['team_invoice'] = $invoice_path;
             }
 
             if (isset($validated['work_abstract'])) {
                 $workFile = $validated['work_abstract'];
-                $work_path = $workFile->store('works/abstract/' . $request->team_name . '/', 'public');
+                $work_path = $workFile->store('works/'. Str::slug($request->team_name) .'/abstract', 'public');
 
                 unset($validated['work_abstract']);
             }

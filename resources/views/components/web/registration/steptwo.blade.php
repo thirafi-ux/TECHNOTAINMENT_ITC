@@ -202,6 +202,7 @@
                     <span id="work_abstract" class="ml-2 text-sm text-blue-tertiary truncate max-w-[150px]"></span>
                 </div>
                 <p class="text-sm text-gray-500 italic">*pdf maks 5MB</p>
+                <a href="{{ Storage::url($competition->competition_guide_book) }}" class="text-sm text-gray-500 italic block underline">Lihat ketentuan Guide Book disini</a>
             </div>
         @endif
 
@@ -218,7 +219,7 @@
                 Kembali
             </button>
             <button type="submit" id="submit-form"
-                class="bg-blue-primary hover:bg-blue-secondary text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-primary focus:ring-opacity-50 flex items-center">
+                class="bg-blue-primary hover:bg-blue-secondary text-white font-medium py-2 px-1 md:py-3 md:px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-primary focus:ring-opacity-50 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20"
                     fill="currentColor">
                     <path fill-rule="evenodd"

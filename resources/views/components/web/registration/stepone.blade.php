@@ -37,7 +37,7 @@
             <div class="space-y-2 group">
                 <label for="team_email"
                     class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                    Email <span class="text-red-500">*</span>
+                    Email (pastikan yang aktif) <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -87,7 +87,7 @@
             <div class="space-y-2 group">
                 <label for="team_contact"
                     class="block text-sm font-medium text-blue-primary group-focus-within:text-blue-primary transition-colors">
-                    Kontak <span class="text-red-500">*</span>
+                    Kontak (pastikan yang aktif) <span class="text-red-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -160,7 +160,7 @@
         <div id="team_instance_name_container"
             class="space-y-2 transition-all duration-300 {{ old('team_instance') == 'YES' ? '' : 'hidden' }}">
             <label for="team_instance_name" class="block text-sm font-medium text-blue-primary">
-                Nama Instansi <span class="text-red-500">*</span>
+                Nama Instansi (nama sekolah atau perusahaan) <span class="text-red-500">*</span>
             </label>
             <input
                 class="w-full px-4 py-3 rounded-lg border {{ $errors->has('team_instance_name') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary transition-all"

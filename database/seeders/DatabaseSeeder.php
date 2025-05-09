@@ -11,9 +11,11 @@ use App\Models\Timeline;
 use App\Models\MemberTeam;
 use App\Models\Achievement;
 use App\Models\Competition;
+use Illuminate\Support\Str;
 use App\Models\Announcement;
 use App\Models\MediaPartner;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -23,7 +25,34 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
 
-        User::factory()->create();
+        // user
+        // bph
+        User::factory()->create([
+            'name' => 'Admin Techno',
+            'email' => 'admintechno@gmail.com',
+            'user_photo' => 'bph.png',
+            'email_verified_at' => now(),
+            'password' => Hash::make('admin123'),
+            'remember_token' => Str::random(10),
+        ]);
+        // triple
+        User::factory()->create([
+            'name' => 'User Techno',
+            'email' => 'usertechno@gmail.com',
+            'user_photo' => 'triple.png',
+            'email_verified_at' => now(),
+            'password' => Hash::make('user123'),
+            'remember_token' => Str::random(10),
+        ]);
+        // litbang
+        User::factory()->create([
+            'name' => 'Litbang',
+            'email' => 'litbangkeren@gmail.com',
+            'user_photo' => 'litbang.png',
+            'email_verified_at' => now(),
+            'password' => Hash::make('guest123'),
+            'remember_token' => Str::random(10),
+        ]);
 
         // Buat satu event
         $event = Event::factory()->create();
@@ -63,10 +92,10 @@ class DatabaseSeeder extends Seeder
         }
 
         // Buat 20 media partner untuk event ini
-        MediaPartner::factory(30)->create(['event_id' => $event->event_id]);
+        // MediaPartner::factory(30)->create(['event_id' => $event->event_id]);
 
         // Buat 20 sponsor untuk event ini
-        Sponsor::factory(5)->create(['event_id' => $event->event_id]);
+        // Sponsor::factory(5)->create(['event_id' => $event->event_id]);
 
         // Looping setiap competition untuk menambahkan achievement & timeline
         foreach ($competitions as $competition) {
@@ -79,22 +108,22 @@ class DatabaseSeeder extends Seeder
             }
 
             // Buat 3 timeline untuk setiap competition
-            Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
+            // Timeline::factory(3)->create(['competition_id' => $competition->competition_id]);
 
             // Buat 3 announcement untuk setiap competition
-            Announcement::factory(3)->create(['event_id' => $event->event_id]);
+            // Announcement::factory(3)->create(['event_id' => $event->event_id]);
 
-            $teams = Team::factory(3)
-                ->create(['competition_id' => $competition->competition_id])
-                ->each(function ($team) use ($competition) {
-                    if ($competition->competition_type == 'Non-E-Sports') {
-                        Work::factory()->create(['team_id' => $team->team_id]);
-                    }
-                });
+            // $teams = Team::factory(3)
+            //     ->create(['competition_id' => $competition->competition_id])
+            //     ->each(function ($team) use ($competition) {
+            //         if ($competition->competition_type == 'Non-E-Sports') {
+            //             Work::factory()->create(['team_id' => $team->team_id]);
+            //         }
+            //     });
 
-            foreach ($teams as $team) {
-                MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
-            }
+            // foreach ($teams as $team) {
+            //     MemberTeam::factory(3)->create(['team_id' => $team->team_id]);
+            // }
         }
     }
 }

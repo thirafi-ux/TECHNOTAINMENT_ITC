@@ -24,10 +24,10 @@
             @method('PUT')
 
             <!-- Team Name -->
-            <x-form.input label="Team Name" id="team_name" name="team_name" type="text" :default="$team->team_name" required />
+            <x-form.input label="Team Name (mohon untuk memperhatikan nama team)" id="team_name" name="team_name" type="text" :default="$team->team_name" disabled />
 
             <!-- Team Logo -->
-            <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit"
+            {{-- <x-form.file label="Team Logo" id="team_logo" name="team_logo" type="file" mode="edit"
                 accept="image/*">
                 <!-- Current Image Preview -->
                 @if ($team->team_logo)
@@ -37,18 +37,16 @@
                             alt="{{ $team->team_name }} logo">
                     </div>
                 @endif
-            </x-form.file>
+            </x-form.file> --}}
 
             <!-- Team Email -->
-            <x-form.input label="Team Email" id="team_email" name="team_email" type="email" :default="$team->team_email"
-                required />
+            <x-form.input label="Team Email" id="team_email" name="team_email" type="email" :default="$team->team_email" disabled />
 
             <!-- Team Contact -->
-            <x-form.input label="Team Contact" id="team_contact" name="team_contact" type="text" :default="$team->team_contact"
-                required />
+            <x-form.input label="Team Contact" id="team_contact" name="team_contact" type="text" :default="$team->team_contact" disabled />
 
             <!-- Team Instance -->
-            <x-form.select label="Team Instance" id="team_instance" name="team_instance" required>
+            <x-form.select label="Team Instance" id="team_instance" name="team_instance" disabled>
                 <option value="NO" {{ old('team_instance', $team->team_instance) == 'NO' ? 'selected' : '' }}>
                     No
                 </option>
@@ -60,7 +58,7 @@
             <!-- Team Instance Name -->
             <div id="team_instance_name_wrapper" class="{{ $team->team_instance == 'NO' ? 'hidden' : '' }}">
                 <x-form.input label="Team Instance Name" id="team_instance_name" name="team_instance_name"
-                    :default="$team->team_instance_name" />
+                    :default="$team->team_instance_name" disabled />
             </div>
 
             {{-- Team invoice status --}}
@@ -79,7 +77,7 @@
                 </option>
             </x-form.select>
 
-            <!-- Team Instance -->
+            <!-- Team final status -->
             <x-form.select label="Team Final Status" id="team_final_status" name="team_final_status" required>
                 <option value="Penyisihan" {{ old('team_final_status', $team->team_final_status) == 'Penyisihan' ? 'selected' : '' }}>
                     Penyisihan
@@ -96,10 +94,13 @@
                 <option value="Kalah" {{ old('team_final_status', $team->team_final_status) == 'Kalah' ? 'selected' : '' }}>
                     Kalah
                 </option>
+                <option value="Diskualifikasi" {{ old('team_final_status', $team->team_final_status) == 'Diskualifikasi' ? 'selected' : '' }}>
+                    Diskualifikasi
+                </option>
             </x-form.select>
 
             <!-- Team Competition -->
-            <x-form.select label="Team Competition" id="team_competition" name="competition_id" required>
+            <x-form.select label="Team Competition" id="team_competition" name="competition_id" disabled>
                 @foreach ($competitions as $competition)
                     <option value="{{ $competition->competition_id }}"
                         {{ old('team_competition', $team->competition_id) == $competition->competition_id ? 'selected' : '' }}>
