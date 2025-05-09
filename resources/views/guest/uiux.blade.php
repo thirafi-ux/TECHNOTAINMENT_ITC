@@ -188,7 +188,8 @@
                             element.classList.remove('border-red-500');
                         }
                     } else if (field.isPhone) {
-                        const phoneRegex = /^\d{10, 15}$/;
+                        const phoneRegex = /^\d{10,15}$/;
+                        console.log(phoneRegex.test(element.value));
                         if (!phoneRegex.test(element.value)) {
                             hasErrors = true;
                             const li = document.createElement('li');
