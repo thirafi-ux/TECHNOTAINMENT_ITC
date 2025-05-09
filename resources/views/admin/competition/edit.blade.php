@@ -120,6 +120,9 @@
                 </option>
             </x-form.select>
 
+            <!-- competition fee -->
+            <x-form.input label="Competition Fee" id="competition_fee" name="competition_fee" type="number" :default="$competition->competition_fee" required />
+
             <!-- competition type -->
             <x-form.select label="Competition Type" id="competition_type" name="competition_type">
                 <option value="Non-E-Sports"

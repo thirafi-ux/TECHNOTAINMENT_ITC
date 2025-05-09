@@ -34,7 +34,7 @@ class UpdateCompetitionRequest extends FormRequest
             'competition_instance_level' => 'required|string',
             'competition_guide_book' => 'nullable|file|mimes:pdf|max:2048',
             'competition_status' => 'required|in:active,nonactive',
-            'competition_fee' => 'require|numeric|gt:0',
+            'competition_fee' => 'required|numeric|gt:0',
             'event_id' => 'required|exists:events,event_id',
         ];
     }
