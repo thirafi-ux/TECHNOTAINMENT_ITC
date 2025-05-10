@@ -139,9 +139,6 @@
                                                 Rp {{ number_format($nonesport->achievements->sum('achievement_price'), 0, ',', '.') }}
                                             </li>
                                             <li class="flex items-center gap-4"><span
-                                                    class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Team
-                                                Size: 1-2 People</li>
-                                            <li class="flex items-center gap-4"><span
                                                     class="w-10 h-1 bg-gradient-to-r from-quaternary to-tertiary rounded-full"></span>Registration
                                                 Fee: Rp {{ number_format($nonesport->competition_fee, 0, ',', '.') }}
                                             </li>
