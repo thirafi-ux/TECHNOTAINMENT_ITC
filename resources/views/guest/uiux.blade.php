@@ -329,7 +329,6 @@
             }
 
             // Validasi anggota lain (kecuali cadangan untuk Mobile Legends)
-            // Validasi anggota lain (kecuali cadangan untuk Mobile Legends)
             for (let i = 1; i <= memberCount; i++) {
                 const isOptional = (slug === '7lTI2n5EDK' && i === 2); // Anggota ke-5 hanya optional jika slug ini
                 const memberName = document.querySelector(`input[name="members[${i}][name]"]`);
@@ -401,11 +400,6 @@
             } else {
                 abstractInput.parentElement.classList.remove('border-red-500');
             }
-
-            console.log(abstractInput);
-            console.log(abstractInput.files.length);
-            console.log(abstractInput.files[0]);
-            console.log(abstractInput.parentElement);
 
             // Tampilkan error jika ada
             if (hasErrors) {

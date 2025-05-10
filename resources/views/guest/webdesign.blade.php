@@ -339,12 +339,14 @@
             }
 
             // Validasi anggota lain (kecuali cadangan untuk Mobile Legends)
-            // Validasi anggota lain (kecuali cadangan untuk Mobile Legends)
             for (let i = 1; i <= memberCount; i++) {
                 const isOptional = (slug === 'I5njJtbe5J' && i === 2);
-                console.log(isOptional);
                 const memberName = document.querySelector(`input[name="members[${i}][name]"]`);
                 const memberIdentity = document.querySelector(`input[name="members[${i}][identity]"]`);
+
+                const nameFilled = memberName.value.trim() !== "";
+                const identityFilled = memberIdentity.files && memberIdentity.files.length > 0;
+                
                 if (!isOptional) {
                     // Validasi wajib semua
                     if (!nameFilled) {
