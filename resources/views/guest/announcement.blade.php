@@ -72,10 +72,10 @@
 
     <x-web.section.navbar :event="$announcement->event" />
 
-    <div class="min-h-screen bg-gray-50">
+    <div class="min-h-screen bg-tertiary">
 
         <!-- Header with announcement title -->
-        <div class="relative bg-gradient-to-br from-primary to-secondary overflow-hidden">
+        <div class="relative bg-gradient-to-br from-primary to-secondary overflow-hidden mb-10">
             <!-- Decorative elements -->
             <div class="absolute inset-0 overflow-hidden opacity-20">
                 <div class="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-quaternary"></div>
