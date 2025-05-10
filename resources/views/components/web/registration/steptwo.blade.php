@@ -241,7 +241,7 @@
                             </div>
                             <div>
                                 <p class="text-quaternary text-sm font-medium">Bank BRI</p>
-                                <p class="text-quinary font-semibold">7060-3000-2000-000</p>
+                                <p class="text-quinary font-semibold">364901038435531</p>
                                 <p class="text-quinary text-sm">a/n RIZQITA MARTHA AMALIA</p>
                             </div>
                         </div>
