@@ -188,7 +188,7 @@ class GuestController extends Controller
             $baseRules['members'] = "required|array|size:$memberCount";
 
             for ($i = 0; $i < $memberCount; $i++) {
-                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5 || $slug == '7lTI2n5EDK' && $i == 2) ? 'nullable' : 'required';
+                $required = ($slug === 'Ia1Dh6sZdQ' && $i === 5 || $slug == '7lTI2n5EDK' && $i == 2 || $slug == 'I5njJtbe5J') ? 'nullable' : 'required';
                 $baseRules["members.$i.name"] = "$required|max:255";
                 $baseRules["members.$i.identity"] = "$required|image|mimes:jpeg,png,jpg|max:2048";
             }
@@ -203,6 +203,7 @@ class GuestController extends Controller
             foreach ($members as $index => $member) {
                 $role = match (true) {
                     $index === 0 => 'Leader',
+                    $index === 2 && $slug == 'I5njJtbe5J' => 'Backup',
                     $index === 2 && $slug == '7lTI2n5EDK' => 'Backup',
                     $index >= 1 && $index <= 4 => 'Member',
                     $index === 5 => 'Backup',
