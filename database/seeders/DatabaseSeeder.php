@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'tripletechnomantap@gmail.com',
             'user_photo' => 'triple.png',
             'email_verified_at' => now(),
-            'password' => Hash::make('jawdna*(Y@HJNFnjafbhasjdf'),
+            'password' => Hash::make('jawdJH*(Y@lj67HBJKanjas982k'),
             'remember_token' => Str::random(10),
         ]);
         // litbang
