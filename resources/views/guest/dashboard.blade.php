@@ -118,7 +118,7 @@
             <!-- Work Submission list Section ui/ux -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
                 <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-xl font-bold text-blue-quinary mb-4">List Dokumen {{ $team->works[0]->work_proposal && $team->works[0]->work && $team->works[0]->work_abstract && $team->works[0]->work_title && $team->works[0]->work_ppt ? '(Lengkap)' : '' }}</h3>
+                    <h3 class="text-xl font-bold text-blue-quinary mb-4">List Dokumen {{ $team->works[0]->work_proposal && $team->works[0]->work && $team->works[0]->work_abstract && $team->works[0]->work_title && $team->works[0]->work_ppt && $team->works[0]->work_original ? '(Lengkap)' : '' }}</h3>
                     <p class="text-blue-quaternary mb-2">
                         <strong>Abstract :</strong>
                         @if($team->works[0]->work_abstract)
@@ -171,11 +171,22 @@
                         <span class="text-white ml-2">Belum ada</span>
                         @endif
                     </p>
+                    <p class="text-blue-quaternary mb-2">
+                        <strong>Originalitas :</strong>
+                        @if($team->works[0]->work_original)
+                        <a href="{{ Storage::url($team->works[0]->work_original) }}" target="_blank"
+                            class="text-white ml-2 underline hover:text-blue-quinary">
+                            Lihat Originalitas
+                        </a>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
                 </div>
             <!-- Work Submission list Section ui/ux -->
             @elseif($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === 'I5njJtbe5J')
                 <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Link Demo {{ $team->works[0]->work_link && $team->works[0]->work && $team->works[0]->work_title ? '(Lengkap)' : '' }}</h3>
+                    <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Link Demo {{ $team->works[0]->work_link && $team->works[0]->work && $team->works[0]->work_title && $team->works[0]->work_original ? '(Lengkap)' : '' }}</h3>
                     <p class="text-blue-quaternary mb-2">
                         <strong>Judul Project :</strong>
                         @if($team->works[0]->work_title)
@@ -208,12 +219,32 @@
                         <span class="text-white ml-2">Belum ada</span>
                         @endif
                     </p>
+                    <p class="text-blue-quaternary mb-2">
+                        <strong>Originalitas :</strong>
+                        @if($team->works[0]->work_original)
+                        <a href="{{ Storage::url($team->works[0]->work_original) }}" target="_blank"
+                            class="text-white ml-2 underline hover:text-blue-quinary">
+                            Lihat Originalitas
+                        </a>
+                        @else
+                        <span class="text-white ml-2">Belum ada</span>
+                        @endif
+                    </p>
                 </div>
             @endif
 
             <!-- Work Submission Section UI/UX Proposal, title, invoice & link -->
             @if ($team->competition->competition_type === 'Non-E-Sports' && $team->competition->slug === '7lTI2n5EDK')
-                @if(!$team->works[0]->work && !$team->works[0]->work_proposal && !$team->works[0]->work_title && !$team->team_invoice && $team->works[0]->work_abstract && $team->team_final_status == 'Semi Final' && \Carbon\Carbon::parse(now())->format('Y-m-d') >= $karyaDanProposal->start_date && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $karyaDanProposal->end_date)
+                @if(!$team->works[0]->work &&
+                    !$team->works[0]->work_proposal &&
+                    !$team->works[0]->work_title &&
+                    !$team->team_invoice &&
+                    !$team->works[0]->work_original &&
+                    $team->works[0]->work_abstract &&
+                    $team->team_final_status == 'Semi Final' &&
+                    \Carbon\Carbon::parse(now())->format('Y-m-d') >= $karyaDanProposal->start_date &&
+                    \Carbon\Carbon::parse(now())->format('Y-m-d') <= $karyaDanProposal->end_date
+                    )
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         @if(session('error'))
@@ -320,7 +351,7 @@
                                     <div class="relative">
                                         <input
                                             class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
-                                            id="work" name="work" type="text" placeholder="https://contoh.sesuatu/" value="{{ old('work') }}"  required />
+                                            id="work" name="work" type="text" placeholder="https://www.figma.com/..." value="{{ old('work') }}"  required />
                                     </div>
                                     <p class="text-sm text-white">Karya harus berupa Link/URL Figma</p>
                                     @error('work')
@@ -349,7 +380,7 @@
                                             "
                                             id="work_proposal" name="work_proposal" type="file" accept=".pdf" required />
                                     </div>
-                                    <p class="text-sm text-white italic">*Format file harus PDF</p>
+                                    <p class="text-sm text-white italic">*Format file harus PDF, maks 5MB</p>
                                     @error('work_proposal')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
@@ -375,8 +406,34 @@
                                             {{ $errors->has('work_proposal') ? 'border-red-500' : 'border-blue-quinary' }}
                                             id="team_invoice" name="team_invoice" type="file" accept="image/*" required />
                                     </div>
-                                    <p class="text-sm italic">*Format file img, jpg, jpeg, png</p>
+                                    <p class="text-sm italic">*Format file img, jpg, jpeg, png, maks 5MB</p>
                                     @error('team_invoice')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- Invoice File Upload -->
+                                <div>
+                                    <label for="team_invoice"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Upload Originalitas Karya <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="block text-sm
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-md
+                                            file:text-sm file:font-semibold
+                                            file:text-indigo-700
+                                            cursor-pointer hover:file:bg-indigo-100
+                                            file:border file:border-gray-300
+                                            text-black w-full px-4 py-3 rounded-lg border
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            {{ $errors->has('work_original') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            id="work_original" name="work_original" type="file" accept=".pdf" required />
+                                    </div>
+                                    <p class="text-sm italic">*Format file harus PDF, maks 5MB</p>
+                                    @error('work_original')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>
@@ -461,8 +518,16 @@
                             </button>
                         </form>
                     </div>
-                <!-- Work Submission Section UI/UX PPT & Invoice -->
-                @elseif($team->works[0]->work && $team->works[0]->work_proposal && $team->team_invoice && $team->team_invoice_status == 'accept' && !$team->works[0]->work_ppt && $team->team_final_status == 'Final' && \Carbon\Carbon::parse(now())->format('Y-m-d') >= $ppt->start_date && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $ppt->end_date)
+                <!-- Work Submission Section UI/UX PPT -->
+                @elseif($team->works[0]->work &&
+                $team->works[0]->work_proposal &&
+                $team->team_invoice &&
+                $team->works[0]->work_original &&
+                $team->team_invoice_status == 'accept' &&
+                !$team->works[0]->work_ppt &&
+                $team->team_final_status == 'Final' &&
+                \Carbon\Carbon::parse(now())->format('Y-m-d') >= $ppt->start_date &&
+                \Carbon\Carbon::parse(now())->format('Y-m-d') <= $ppt->end_date)
                     <div class="mt-10 bg-blue-quinary/10 p-6 rounded-xl shadow-lg">
                         <h3 class="text-xl font-bold text-blue-quinary mb-4">Karya & Proposal</h3>
                         <div id="error-container"></div>
@@ -678,13 +743,15 @@
                                     <div class="relative">
                                         <input
                                             class="text-black w-full px-4 py-3 rounded-lg border {{ $errors->has('work_link') ? 'border-red-500' : 'border-blue-quinary' }} focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
-                                            id="work_link" name="work_link" type="text" placeholder="https://contoh.sesuatu/" required />
+                                            id="work_link" name="work_link" type="text" placeholder="https://github.com/.../..." required />
                                     </div>
                                     <p class="text-sm text-white">Demo project harus berupa Link/URL GitHub (contoh: https://github.com/user/repo)</p>
                                     @error('work_link')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>
+
+                                <!-- File project Upload -->
                                 <div>
                                     <label for="work"
                                         class="block mb-6 text-sm font-medium text-white transition-colors">
@@ -707,6 +774,32 @@
                                     </div>
                                     <p class="text-sm text-white italic">*Format file harus ZIP, RAR atau 7z</p>
                                     @error('work')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <!-- original File Upload -->
+                                <div>
+                                    <label for="team_invoice"
+                                        class="block mb-6 text-sm font-medium text-white transition-colors">
+                                        Upload Originalitas Karya <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            class="block text-sm
+                                            file:mr-4 file:py-2 file:px-4
+                                            file:rounded-md
+                                            file:text-sm file:font-semibold
+                                            file:text-indigo-700
+                                            cursor-pointer hover:file:bg-indigo-100
+                                            file:border file:border-gray-300
+                                            text-black w-full px-4 py-3 rounded-lg border
+                                            focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent transition-all bg-white"
+                                            {{ $errors->has('work_original') ? 'border-red-500' : 'border-blue-quinary' }}
+                                            id="work_original" name="work_original" type="file" accept=".pdf" required />
+                                    </div>
+                                    <p class="text-sm italic">*Format file harus PDF, maks 5MB</p>
+                                    @error('work_original')
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>

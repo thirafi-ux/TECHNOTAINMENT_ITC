@@ -23,6 +23,7 @@ class Work extends Model
         'work_abstract',
         'work_proposal',
         'work_ppt',
+        'work_original',
         'team_id',
     ];
 

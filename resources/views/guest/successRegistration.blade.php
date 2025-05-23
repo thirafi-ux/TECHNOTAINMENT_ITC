@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="min-h-screen bg-gradient-to-br from-blue-primary to-blue-secondary md:px-4 sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-gradient-to-br from-blue-primary flex items-center to-blue-secondary md:px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-xl p-8 relative overflow-hidden">
                 <!-- Background Effects -->
@@ -45,6 +45,10 @@
                     <p id="goToLogin" class="text-sm text-slate-300 mt-2">Simpan token ini untuk <a
                             class="text-blue-quaternary underline" href="{{ route('team.login') }}">login</a> ke
                         dashboard</p>
+                    <a href="/"
+                        class="mt-2 mx-auto block w-fit px-4 py-2 bg-blue-primary text-sm md:text-base hover:bg-blue-quinary hover:text-black rounded text-white transition">
+                        Kembali ke Halaman Utama
+                    </a>
                 </div>
             </div>
         </div>

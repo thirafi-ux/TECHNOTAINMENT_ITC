@@ -22,6 +22,7 @@ class WorkResource extends JsonResource
             'work_abstract' => $this->work_abstract,
             'work_proposal' => $this->work_proposal,
             'work_ppt' => $this->work_ppt,
+            'work_original' => $this->work_original,
             'team_id' => $this->team_id,
             'team' => new TeamResource($this->team),
         ];

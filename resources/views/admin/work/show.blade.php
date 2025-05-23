@@ -111,6 +111,7 @@
                 @else
                     <span class="text-gray-400">No PPT</span>
                 @endif
+
             @elseif($work->team->competition->slug == 'I5njJtbe5J')
                 <p class="text-sm font-medium text-gray-700">Work Link Demo</p>
                 @if($work->work_link)
@@ -126,6 +127,22 @@
                 @else
                     <span class="text-gray-400">No Link Demo</span>
                 @endif
+            @endif
+
+            <!-- Work original -->
+            <p class="text-sm font-medium text-gray-700">Work Original</p>
+            @if ($work->work_original)
+                <a href="{{ Storage::url($work->work_original) }}" target="_blank"
+                    class="text-indigo-600 hover:text-indigo-900 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    View Original
+                </a>
+            @else
+                <span class="text-gray-400">No Original</span>
             @endif
 
             <!-- First Regist at -->

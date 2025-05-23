@@ -309,12 +309,12 @@ class GuestController extends Controller
 
         // UI/UX
         if ($competition->slug == '7lTI2n5EDK') {
-            if(isset($request->work) && isset($request->work_proposal)) {
+            if(isset($request->work) && isset($request->work_proposal) && isset($request->work_original)) {
                 $baseRules = [
                     'work' => 'required|string|url|regex:/^https:\/\/(www\.)?figma\.com\/.+$/',
                     'work_title' => 'required|string',
                     'work_proposal' => 'required|file|mimes:pdf|max:5000',
-                    ''
+                    'work_original' => 'required|file|mimes:pdf|max:5000',
                 ];
                 $teamRule = [
                     'team_invoice' => 'required|file|mimes:img,jpg,jpeg,png|max:5000',
@@ -326,6 +326,8 @@ class GuestController extends Controller
                     'work_title' => 'Judul karya harus diisi',
                     'work_proposal.required' => 'Proposal harus diisi',
                     'work_proposal.mimes' => 'Format file harus PDF',
+                    'work_original.required' => 'Original harus diisi',
+                    'work_original.mimes' => 'Format file harus PDF',
                 ];
                 $teamError = [
                     'team_invoice.required' => 'Invoice harus diisi',
@@ -348,6 +350,7 @@ class GuestController extends Controller
                     'work' => 'required|file|mimes:zip,rar,7z',
                     'work_title' => 'required|string',
                     'work_link' => 'required|string|url|regex:/^https?:\/\/(www\.)?github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/',
+                    'work_original' => 'required|file|mimes:pdf|max:5000',
                 ];
                 $errorText = [
                     'work.required' => 'File Project harus diisi',
@@ -355,18 +358,22 @@ class GuestController extends Controller
                     'work_title.required' => 'Judul Project harus diisi',
                     'work_link.required' => 'Link Project harus diisi',
                     'work_link.url' => 'Link Project harus berupa Link/URL',
-                    'work_link.regex' => 'Link Project harus berupa Link Github',
+                    'work_link.regex' => 'Link Project harus berupa Link Github yang valid (misal: https://github.com/...)',
+                    'work_original.required' => 'Original harus diisi',
+                    'work_original.mimes' => 'Format file harus PDF',
                 ];
             }
         }
 
         if($competition->slug == '7lTI2n5EDK') {
-            if ($request->has('work') && $request->hasFile('work_proposal') && $request->hasFile('team_invoice')) {
+            if ($request->has('work') && $request->hasFile('work_proposal') && $request->hasFile('team_invoice') && $request->hasFile('work_original')) {
                 $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
                 $validated['work'] = $request->work;
                 $teamInvoice = Storage::disk('local')->put('works/' . Str::slug($request->team_name) . '/team-invoice', $request->file('team_invoice'));
                 $workProposalPath = $request->file('work_proposal')->store('works/' . Str::slug($team->team_name) . '/work-proposal', 'public');
+                $workOriginalPath = $request->file('work_original')->store('works/' . Str::slug($team->team_name) . '/work-original', 'public');
                 $validated['work_proposal'] = $workProposalPath;
+                $validated['work_original'] = $workOriginalPath;
                 $validatedInvoice['team_invoice'] = $teamInvoice;
                 Team::where('team_id', $team->team_id)->update($validatedInvoice);
                 $work->update($validated);
@@ -380,12 +387,14 @@ class GuestController extends Controller
                 return redirect()->route('team.dashboard')->with('error', 'Dokumen gagal disubmit! Periksa kembali dokumen yang anda submit.');
             }
         }elseif($competition->slug == 'I5njJtbe5J') {
-            if ($request->hasFile('work') && $request->has('work_link')) {
+            if ($request->hasFile('work') && $request->has('work_link') && $request->hasFile('work_original')) {
                 $validated = Validator::make($request->all(), $baseRules, $errorText)->validate();
                 $workPath = $request->file('work')->store('works/' . Str::slug($team->team_name) . '/work-zip', 'public');
+                $workOriginalPath = $request->file('work_original')->store('works/' . Str::slug($team->team_name) . '/work-original', 'public');
                 $validated['work'] = $workPath;
                 $validated['work_link'] = $request->work_link;
                 $validated['work_title'] = $request->work_title;
+                $validated['work_original'] = $workOriginalPath;
                 $work->update($validated);
             } else {
                 return redirect()->route('team.dashboard')->with('error', 'Dokumen gagal disubmit! Periksa kembali dokumen yang anda submit.');
