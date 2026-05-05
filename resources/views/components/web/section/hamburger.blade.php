@@ -50,7 +50,7 @@
                 <a id="nav-link" href="/#announcement" data-section="announcement"
                     class="mobile-link group flex items-center p-5 rounded-2xl hover:bg-white/10 border border-quaternary/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-quaternary/20">
                     <x-icons.announcement class="text-quaternary group-hover:text-quinary mr-4" />
-                    <span class="text-quaternary group-hover:text-quinary text-lg font-medium">Announcement</span>
+                    <span class="text-quaternary group-hover:text-quinary text-lg font-medium">nnouncement</span>
                     <x-icons.arrowRight
                         class="ml-auto text-2xl text-quaternary/50 group-hover:text-quinary group-hover:translate-x-1 transition-transform" />
                 </a>

@@ -33,7 +33,7 @@
             </div>
 
             <!-- Register Button -->
-            @if($competition->competition_status == 'active' && \Carbon\Carbon::parse(now())->format('Y-m-d') <= $competition->competition_end_date)
+            @if($competition->competition_status == 'active')
                 <div class="text-center mt-12">
                     <a href="/registration/{{ $competition->slug }}"
                         class="inline-flex items-center px-12 py-4 bg-gradient-to-r from-tertiary to-quaternary rounded-full text-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-xl group">

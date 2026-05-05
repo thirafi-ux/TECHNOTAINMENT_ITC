@@ -25,6 +25,7 @@ use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\CompetitionResource;
 use App\Http\Resources\AnnouncementResource;
+use Illuminate\Support\Facades\Redirect;
 
 class GuestController extends Controller
 {
@@ -116,8 +117,8 @@ class GuestController extends Controller
 
         if ($competition->competition_status == 'nonactive') {
             abort('404');
-        } elseif($competition->competition_end_date < Carbon::parse(now())->format('Y-m-d')) {
-            abort('404');
+        // } elseif($competition->competition_end_date < Carbon::parse(now())->format('Y-m-d')) {
+        //     abort('404');
         }
 
         $data = [
@@ -132,6 +133,10 @@ class GuestController extends Controller
             return view('guest.uiux', $data);
         } elseif ($competition->slug == 'I5njJtbe5J') {
             return view('guest.webdesign', $data);
+        } elseif ($competition->slug == 'guewgfiuewUGS') {
+            return view('guest.uiux', $data);
+        } elseif ($competition->slug == 'sghqdiuqhTYjbda') {
+            return view('guest.uiux', $data);
         } else {
             abort('404');
         }
@@ -145,7 +150,7 @@ class GuestController extends Controller
 
     public function registrationStore(Request $request)
     {
-        try {
+        // try {
             DB::beginTransaction();
 
             $slug = $request->input('slug');
@@ -277,11 +282,12 @@ class GuestController extends Controller
 
             return redirect()->route('success.registration')
                 ->with('token', $validated['team_token']);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Error storing registration: ' . $e->getMessage());
-            return back()->with('error', 'Terjadi kesalahan saat mendaftar. Mungkin E-Mail yang anda masukkan sudah terdaftar atau file yang anda upload terlalu besar. Silakan coba lagi.');
-        }
+        // } 
+        // catch (\Exception $e) {
+        //     DB::rollBack();
+        //     Log::error('Error storing registration: ' . $e->getMessage());
+        //     return back()->with('error', 'Terjadi kesalahan saat mendaftar. Mungkin E-Mail yang anda masukkan sudah terdaftar atau file yang anda upload terlalu besar. Silakan coba lagi.');
+        // }
     }
 
     public function workStore(Request $request, Team $team)
@@ -414,13 +420,21 @@ class GuestController extends Controller
         ]);
     }
 
-    public function login()
+    
+    public function  login()
     {
+        // dd(session()->all());
         $event = Event::where('event_status', 'active')->first();
         // lewat session
         if(session('Kf92xLmT1aZqW7bY4eU3')) {
             $team = Team::with(['members', 'competition', 'works'])->where('team_token', session('Kf92xLmT1aZqW7bY4eU3'))->first();
             return redirect('/team/dashboard')->with(['team' => new TeamResource($team)]);
+
+            if ($team) {
+                return redirect('/team/dashboard')->with('team', new TeamResource($team));
+            } else {
+                Session::forget('Kf92xLmT1aZqW7bY4eU3');
+            }
         }
 
         return view('guest.login', [
